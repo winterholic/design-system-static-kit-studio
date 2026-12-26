@@ -13,7 +13,7 @@
       51607471930
     ]
   },
-  "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+  "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
   "acceptance": [
     "All existing specialist pages preserved: agent runs, civic, domains, expression, external/native studies, library, purpose recipes, spatial/timeline/topology/trade/visual/workspaces/study-compare; core editor/assemble state, shares, storage + external-entry handoffs; actual local render/availability/native endpoints, no cross-origin iframe; layout/content workbench links belong Layout"
   ],
@@ -82,7 +82,7 @@
     "fontPins": 6,
     "lockEntries": 69,
     "legacyCommonVersionCount": 65,
-    "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+    "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
     "state": "SCOPED_INPUTS_VERIFIED_BUILD_PENDING"
   },
   "focusedUnit": {
@@ -105,7 +105,7 @@
         51607471930
       ]
     },
-    "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+    "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
     "node": "22.24.0",
     "nodeBinarySha256": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e",
     "chromium": "158.0.8127.0",
