@@ -1,0 +1,144 @@
+{
+  "state": "LOCAL_CANDIDATE_VERIFIED_NOT_DEPLOYED",
+  "app": "studio",
+  "source": {
+    "repo": "winterholic/design-system-static-kit",
+    "commit": "58032727dd61ec5ef0f7a96d7652f72eb85fe1a1",
+    "tree": "41c9f0df2365553f86ab5422cd950ad889e050c5",
+    "engineVersion": "0.9.0/1.3.0",
+    "catalogVersion": "2.4.0",
+    "verifiedCandidateCommit": "e6222c69140b2d1a0631d011d43d2947d6fa9282",
+    "verifiedCandidateRuns": [
+      51607471671,
+      51607471930
+    ]
+  },
+  "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+  "acceptance": [
+    "All existing specialist pages preserved: agent runs, civic, domains, expression, external/native studies, library, purpose recipes, spatial/timeline/topology/trade/visual/workspaces/study-compare; core editor/assemble state, shares, storage + external-entry handoffs; actual local render/availability/native endpoints, no cross-origin iframe; layout/content workbench links belong Layout"
+  ],
+  "gates": [
+    "Configured real sibling origins and physical-device visual/keyboard replay separately.",
+    "No remote publication/deployment until approved integration gate."
+  ],
+  "legacyBrowserSpecs": [
+    "apps/web/e2e/agent-run-studio.spec.mjs",
+    "apps/web/e2e/external-study-catalog.spec.mjs",
+    "apps/web/e2e/helpers/select.mjs",
+    "apps/web/e2e/layout-quality.exemptions.mjs",
+    "apps/web/e2e/native-study-registered-bridge.spec.mjs",
+    "apps/web/e2e/native-study.spec.mjs",
+    "apps/web/e2e/purpose-studio-recipes.spec.mjs",
+    "apps/web/e2e/specialist-device-preview.spec.mjs",
+    "apps/web/e2e/studio-click-response.spec.mjs",
+    "apps/web/e2e/studio-domain-context.spec.mjs",
+    "apps/web/e2e/studio-set-truncate.spec.mjs",
+    "apps/web/e2e/studio-type-scenario-handoff.spec.mjs",
+    "apps/web/e2e/studio-ux.spec.mjs",
+    "apps/web/e2e/studio-workflow-ux.spec.mjs",
+    "apps/web/e2e/studio-workspace-panels.spec.mjs",
+    "apps/web/e2e/studio.spec.mjs",
+    "apps/web/e2e/study-compare.spec.mjs",
+    "apps/web/e2e/workspace-library.spec.mjs",
+    "apps/web/e2e/workspace-presets.spec.mjs"
+  ],
+  "verifiedSourceFiles": 244,
+  "studioSourceAdaptation": {
+    "overlaySha256": "0bc7ea42aec0bbd57e1be3236c627ea7c9ac88375f6a2a56b8d2953ac0816634",
+    "state": "SOURCE_ONLY_UNBUILT",
+    "ownerRoutingUnitTests": 6,
+    "originalShareStorageProtectionTests": 25,
+    "node": "24.24.0"
+  },
+  "scope": {
+    "source": {
+      "repo": "winterholic/design-system-static-kit",
+      "commit": "58032727dd61ec5ef0f7a96d7652f72eb85fe1a1",
+      "tree": "41c9f0df2365553f86ab5422cd950ad889e050c5",
+      "engineVersion": "0.9.0/1.3.0",
+      "catalogVersion": "2.4.0",
+      "verifiedCandidateCommit": "e6222c69140b2d1a0631d011d43d2947d6fa9282",
+      "verifiedCandidateRuns": [
+        51607471671,
+        51607471930
+      ]
+    },
+    "selectedSourceBlobs": 248,
+    "manifestInputs": 244,
+    "extraExactTestInputs": 4,
+    "ownedPreviewKinds": {
+      "explore-style": 2,
+      "platform": 6,
+      "type-system": 12,
+      "studio-purpose": 4,
+      "type-compare": 2,
+      "explore-layout": 2,
+      "type-specimen": 2
+    },
+    "ownedPreviews": 30,
+    "retainedStudioRefusals": 31,
+    "excludedPreviewMetadata": 1908,
+    "excludedRefusals": 6,
+    "fontPins": 6,
+    "lockEntries": 69,
+    "legacyCommonVersionCount": 65,
+    "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+    "state": "SCOPED_INPUTS_VERIFIED_BUILD_PENDING"
+  },
+  "focusedUnit": {
+    "node": "22.24.0",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localValidation": {
+    "state": "LOCAL_CANDIDATE_VERIFIED_NOT_DEPLOYED",
+    "source": {
+      "repo": "winterholic/design-system-static-kit",
+      "commit": "58032727dd61ec5ef0f7a96d7652f72eb85fe1a1",
+      "tree": "41c9f0df2365553f86ab5422cd950ad889e050c5",
+      "engineVersion": "0.9.0/1.3.0",
+      "catalogVersion": "2.4.0",
+      "verifiedCandidateCommit": "e6222c69140b2d1a0631d011d43d2947d6fa9282",
+      "verifiedCandidateRuns": [
+        51607471671,
+        51607471930
+      ]
+    },
+    "coreSha256": "9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb",
+    "node": "22.24.0",
+    "nodeBinarySha256": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e",
+    "chromium": "158.0.8127.0",
+    "chromiumBinarySha256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+    "npmCi": "PASS 35 packages",
+    "unit": "32/32 PASS",
+    "typecheck": "PASS npm --noEmit and Next build TS",
+    "productionBuild": "PASS all 17 local Studio pages, exact render/local native/option endpoints only",
+    "inputPins": "32 prepared, 11 exact inputs (6 fonts, 4 original tests, 1 worker), pinned Core",
+    "font": "All three exact WOFF2 NFT trace, public licenses only; 13 actual HTTP integrity/digest/license/fail=1/fail=true/unknown/license checks PASS; real Chromium FontFace route load and failed-font rejection. Valid chunked transport test correction unchanged product route.",
+    "http": "4 groups PASS: all 17 owned pages/root, specialist unowned routes/API refused, local native result/invalid/method, full-page HTML & Blueprint byte parity/recompile and cache, all 30 original SVG HTTP SHA and non-owned preview refusal.",
+    "workerClosureRepair": {
+      "path": "apps/web/features/platform/purpose-handoff-worker.mjs",
+      "blob": "bafb50a8220d4128344577c4a4c299accdd3a070",
+      "size": 1192
+    },
+    "browser": {
+      "actualExecutions": 62,
+      "uniqueTests": 61,
+      "groupPassCounts": {
+        "native": 8,
+        "bridge": 3,
+        "assembly": 7,
+        "editing": 26,
+        "specialist": 18
+      },
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "dedupeReason": "agent-run-studio.spec matched editing wildcard and selected specialist group; counted once in distinct tests",
+      "scope": "Selected owner-specific native/bridge, assembly/share/device, editing/import/export/overwrite, workspace/library/compare/specialist browser scenarios. Not entire monolith or every reference spec. Other cross-owner/legacy layout quality/tracing/performance reference tests not executed. Configured live sibling cross-host replay and physical-device visual review remain separate."
+    },
+    "resetRecovery": "Prior cloud reset interrupted browser group after four passes/missing source. Exact source and pinned tools restored; fresh build/HTTP and every selected browser group rerun successfully, prior interruption report preserved.",
+    "deployment": "No remote write, repo creation, publication or deployment."
+  }
+}

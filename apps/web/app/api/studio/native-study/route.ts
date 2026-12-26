@@ -1,0 +1,7 @@
+import {runOperation} from '@/lib/api/rest.mjs';
+export const dynamic='force-dynamic';
+export const maxDuration=30;
+const handler=(request:Request)=>runOperation('assembleNativeStudy',request);
+export {handler as GET,handler as POST,handler as PUT,handler as PATCH,handler as DELETE};
+
+// Same-origin Studio-only editor path; canonical public REST v1 stays with Developer.

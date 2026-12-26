@@ -1,0 +1,392 @@
+{
+  "source": {
+    "repo": "winterholic/design-system-static-kit",
+    "commit": "58032727dd61ec5ef0f7a96d7652f72eb85fe1a1",
+    "tree": "41c9f0df2365553f86ab5422cd950ad889e050c5",
+    "engineVersion": "0.9.0/1.3.0",
+    "catalogVersion": "2.4.0",
+    "verifiedCandidateCommit": "e6222c69140b2d1a0631d011d43d2947d6fa9282",
+    "verifiedCandidateRuns": [
+      51607471671,
+      51607471930
+    ]
+  },
+  "app": "studio",
+  "originalGeneratedInputs": [
+    {
+      "path": "site/previews/0bd5cd372d559e64f4048d734b7edf37.svg",
+      "sha": "81dfd66a1dcc3c7538655843e33df65c202e20fc",
+      "size": 78982
+    },
+    {
+      "path": "site/previews/14dd9f702755ff1c551eb2fded13e23b.svg",
+      "sha": "a4fb397a0a80a0ecb11e7ef8317024c8d7427da4",
+      "size": 77689
+    },
+    {
+      "path": "site/previews/332438d3d1605341859143d0a27d5b87.svg",
+      "sha": "15c871a1ac4c086467ff4d9639b3b382fda64f53",
+      "size": 71620
+    },
+    {
+      "path": "site/previews/33668a84b9ebfd8b7804aaddf4db20e7.svg",
+      "sha": "619d7a3604d5eb16517918150f4b9b357e0f853c",
+      "size": 102634
+    },
+    {
+      "path": "site/previews/35870df021e03a975959d98bc1a20844.svg",
+      "sha": "7deb38ed52955a3a0e01f705fe6ca50864f1ff2c",
+      "size": 79154
+    },
+    {
+      "path": "site/previews/36ff62f42b812724c88bca14458bf761.svg",
+      "sha": "95993e6170d8bb36f18fd2bc06bcc95297e91d86",
+      "size": 96410
+    },
+    {
+      "path": "site/previews/46f86745c51e48f398771792367f0573.svg",
+      "sha": "0a855889c51226282e0f64f2c1ebd52e8d8f39fc",
+      "size": 70463
+    },
+    {
+      "path": "site/previews/50790117d5bd451bf042438c82674389.svg",
+      "sha": "c5d309465feca8158413db47ce08f42bd9f43d9c",
+      "size": 79156
+    },
+    {
+      "path": "site/previews/5171e9e974626734e70e263d9e5d7ee4.svg",
+      "sha": "c644bcde75953d1d2fbc6247cb19c82bec659a37",
+      "size": 78819
+    },
+    {
+      "path": "site/previews/54a0e8c101669028081069f5fad69087.svg",
+      "sha": "fe5f4768afe912518baf20ce0eb124c8c271fe43",
+      "size": 72138
+    },
+    {
+      "path": "site/previews/5589abb45d905578b86d183f427f0853.svg",
+      "sha": "caff272253842bb157077caa261f56c42a1f4cbc",
+      "size": 79497
+    },
+    {
+      "path": "site/previews/683e3c68e536127f7c51d45bac364e65.svg",
+      "sha": "803f269c42e600503c5bf8ed95ca8388fdd35035",
+      "size": 85477
+    },
+    {
+      "path": "site/previews/74a082263c44953777aa804d6e8ba79f.svg",
+      "sha": "f72a2ad303239d5da7b74504de083f19b88ef744",
+      "size": 128510
+    },
+    {
+      "path": "site/previews/84bc438e32bc2db61df24cd6cad40a4c.svg",
+      "sha": "34c6b9434e01446248780be7af0c9190459b1e89",
+      "size": 70929
+    },
+    {
+      "path": "site/previews/951dc626503883051a03dff4681a60cc.svg",
+      "sha": "c6bb2290ba7e994b78a740ceabe1c52fd4d1122d",
+      "size": 70626
+    },
+    {
+      "path": "site/previews/965fc10a1627b5056586df526e24776a.svg",
+      "sha": "31dc1c46392f45e2e94f6ca1a02acdc87c14ac9b",
+      "size": 79860
+    },
+    {
+      "path": "site/previews/998b99e0c1748eee1ad4d1decb6ee8b6.svg",
+      "sha": "f615eb3b0d5e067577a64350c9b9b7016714509a",
+      "size": 102983
+    },
+    {
+      "path": "site/previews/9ea842c8829704ff9238c31295876df2.svg",
+      "sha": "b3fcd85e2cb22bd395dbfe4d57b8c34ee33a5a99",
+      "size": 70722
+    },
+    {
+      "path": "site/previews/b7ee1ccef24d45fa28807b774ccf9a90.svg",
+      "sha": "c7e5c8f4acfdf256e5777b6bee51312b678016c2",
+      "size": 70949
+    },
+    {
+      "path": "site/previews/b82a29bac335eb8c7dbc447358e04bd5.svg",
+      "sha": "df27e1ecc50d2159c27e6190f7f8e2746347ae00",
+      "size": 70832
+    },
+    {
+      "path": "site/previews/c365146cb1a307be35dede50adb37821.svg",
+      "sha": "a9382641706d31c44b7f10e392781e2306aec515",
+      "size": 128514
+    },
+    {
+      "path": "site/previews/d2d03d8568c000ad6d66e020762c1186.svg",
+      "sha": "eff8d2a13b13ffbb20a0d77ae09b309a736632cf",
+      "size": 79883
+    },
+    {
+      "path": "site/previews/d6cedcde07aa0b3a81219369205909a8.svg",
+      "sha": "d4fb918341326c2a0167a50d4f657b45304aefa3",
+      "size": 71616
+    },
+    {
+      "path": "site/previews/dab6760edb42fbb22b74e6ea87d37fea.svg",
+      "sha": "ed07d7fe23c57ce3fb0b2ec6cd08240c7d0b3949",
+      "size": 99058
+    },
+    {
+      "path": "site/previews/df38a2c34ef69a4b0204694c9a19838f.svg",
+      "sha": "8d5c9e375d00b534fae74d05194f3238c5d7ed0b",
+      "size": 129604
+    },
+    {
+      "path": "site/previews/e4c5e648c6ccaaa08c4383cec9ad8510.svg",
+      "sha": "d09813332132003252f5cfe367d3782ce5e62c7b",
+      "size": 96413
+    },
+    {
+      "path": "site/previews/e7017bf2087074a533768e4046d41d1c.svg",
+      "sha": "e993a49cd9fef3d52d457f02dbb57746533743b0",
+      "size": 70883
+    },
+    {
+      "path": "site/previews/ebcdb80136936d7ed15b0bd182241b25.svg",
+      "sha": "64a742b48aa05788ed4dd13a8c4b2c3872cf4733",
+      "size": 99055
+    },
+    {
+      "path": "site/previews/f17b7ff66dae095cb8e9fc8decfe5743.svg",
+      "sha": "594e32de04f5831a7442c8977209b326aac91384",
+      "size": 70777
+    },
+    {
+      "path": "site/previews/fedf35f38b77b4d11e079a0cedbb28e6.svg",
+      "sha": "c4f0a4c8ce96ad3462d4016dc7bd88766328a8d1",
+      "size": 70699
+    },
+    {
+      "path": "site/previews/previews-data.json",
+      "sha": "958faf322dcffd21b6c1fb5fbfbe84f0ec60ab0b",
+      "size": 803586
+    }
+  ],
+  "additionalInputs": [
+    {
+      "path": "apps/web/features/studio/node-ts-loader.mjs",
+      "sha": "d40ba988d071492e8cde7bcfc6ab12b391f9cb96",
+      "size": 418
+    },
+    {
+      "path": "apps/web/features/studio/protect.unit.mjs",
+      "sha": "b151cd1d1539f0b3b0b268a45fa338faa12ed4fb",
+      "size": 1811
+    },
+    {
+      "path": "apps/web/features/studio/share.unit.mjs",
+      "sha": "479c9303f894cecc7a6a53473a6daf899f862da3",
+      "size": 4496
+    },
+    {
+      "path": "apps/web/features/studio/storage.unit.mjs",
+      "sha": "be870ca901e54215ce20f98aee86b8f49e4b58ec",
+      "size": 9035
+    },
+    {
+      "path": "apps/web/assets/fonts/JetBrainsMono-OFL.txt",
+      "sha": "23a3dca4cc93af62900d5950f8e90e96090ce680",
+      "size": 4398
+    },
+    {
+      "path": "apps/web/assets/fonts/JetBrainsMono-Variable.woff2",
+      "sha": "6dce278e4c76abda2a64fbd19e0c5f7408cd3719",
+      "size": 46944
+    },
+    {
+      "path": "apps/web/assets/fonts/NotoSerifKR-OFL.txt",
+      "sha": "d952d62c065f3f35fb83a173496e90b21525aef3",
+      "size": 4301
+    },
+    {
+      "path": "apps/web/assets/fonts/NotoSerifKR-Variable.woff2",
+      "sha": "fd3f02981faab5c2f48ffb04e76229df16031799",
+      "size": 2057600
+    },
+    {
+      "path": "apps/web/assets/fonts/PretendardGOV-OFL.txt",
+      "sha": "ae8d98d30b254c1895f2693ddc5cc8f9868407f5",
+      "size": 4418
+    },
+    {
+      "path": "apps/web/assets/fonts/PretendardGOVVariable.woff2",
+      "sha": "5598c7d52dc9ecbb5e7c6ee933687b1a4f1dec37",
+      "size": 1753996
+    },
+    {
+      "path": "apps/web/features/platform/purpose-handoff-worker.mjs",
+      "sha": "bafb50a8220d4128344577c4a4c299accdd3a070",
+      "size": 1192
+    }
+  ],
+  "preparedArtifactFiles": [
+    {
+      "path": "site/previews/0bd5cd372d559e64f4048d734b7edf37.svg",
+      "size": 78982,
+      "sha256": "380d6dd1abf99fb8c4a5787ede67ad6f7395acb4e14f7132e69580b67242b308"
+    },
+    {
+      "path": "site/previews/14dd9f702755ff1c551eb2fded13e23b.svg",
+      "size": 77689,
+      "sha256": "2aa81d1c5e7ee504bf5aa9be196f44204c108944da7b045c69c5d3385e9b966e"
+    },
+    {
+      "path": "site/previews/332438d3d1605341859143d0a27d5b87.svg",
+      "size": 71620,
+      "sha256": "ca2b69735581a0bc9b9e575c3535e4239c22a3dd6f2dc34fbe196c84406ff1ed"
+    },
+    {
+      "path": "site/previews/33668a84b9ebfd8b7804aaddf4db20e7.svg",
+      "size": 102634,
+      "sha256": "bd8d244eaa1a1e043a8478b8f23573add49778e8d456397d70813edd0ff28668"
+    },
+    {
+      "path": "site/previews/35870df021e03a975959d98bc1a20844.svg",
+      "size": 79154,
+      "sha256": "ad3f562382a9d08d70186df1548739c8b94bb3ddef23502e798f800e8c8cf81b"
+    },
+    {
+      "path": "site/previews/36ff62f42b812724c88bca14458bf761.svg",
+      "size": 96410,
+      "sha256": "4df913e8db05389c8ab44d45e217b92cbc53ada8bf3f9285bf1d807055f05427"
+    },
+    {
+      "path": "site/previews/46f86745c51e48f398771792367f0573.svg",
+      "size": 70463,
+      "sha256": "72a903bd822ec23ba2ca3e2f11955073175c22518ee9e94f5fe7426c6d73bc19"
+    },
+    {
+      "path": "site/previews/50790117d5bd451bf042438c82674389.svg",
+      "size": 79156,
+      "sha256": "69f9fc474c7b932bbddd9500fcd8ba9140550bc487a0c3ada5899ef095bfb4ad"
+    },
+    {
+      "path": "site/previews/5171e9e974626734e70e263d9e5d7ee4.svg",
+      "size": 78819,
+      "sha256": "43db0d154d11f20282b64b4076fd9274bfe1c1014f2454f568f22954214753d2"
+    },
+    {
+      "path": "site/previews/54a0e8c101669028081069f5fad69087.svg",
+      "size": 72138,
+      "sha256": "5a81d559af613743b89108fd7429c5b7af426b1226e2ce7fa34af7c34bb1d4ce"
+    },
+    {
+      "path": "site/previews/5589abb45d905578b86d183f427f0853.svg",
+      "size": 79497,
+      "sha256": "dcb549922a2f0772a0e1c8c4373e3b191a3e6e86cfbc8321ec7c1e3e8103460a"
+    },
+    {
+      "path": "site/previews/683e3c68e536127f7c51d45bac364e65.svg",
+      "size": 85477,
+      "sha256": "c655786797874cd620983d9577cca1e0b2500b12086c1229aa4986c532afe574"
+    },
+    {
+      "path": "site/previews/74a082263c44953777aa804d6e8ba79f.svg",
+      "size": 128510,
+      "sha256": "e7367b966159c330bf153283c29b26c3ece4494288117ca1794e4471bf365f2d"
+    },
+    {
+      "path": "site/previews/84bc438e32bc2db61df24cd6cad40a4c.svg",
+      "size": 70929,
+      "sha256": "b2ef29ec0aba157c37a8cc9a6d79bbbfbe2f8a043a8261098cf034061ea2d874"
+    },
+    {
+      "path": "site/previews/951dc626503883051a03dff4681a60cc.svg",
+      "size": 70626,
+      "sha256": "f0699c9a78ecff7f68eaa0187c3862a16e3ee96899108b9b4653ce53618457f6"
+    },
+    {
+      "path": "site/previews/965fc10a1627b5056586df526e24776a.svg",
+      "size": 79860,
+      "sha256": "52405b274835c6e4e105d228ebb09b4e44fa0c23a42f83106af443e716b4f602"
+    },
+    {
+      "path": "site/previews/998b99e0c1748eee1ad4d1decb6ee8b6.svg",
+      "size": 102983,
+      "sha256": "39f8ada109f1cf1a0f8d92bcf5f16bd0feb22a082d1e8c3f489a1835ea380ca9"
+    },
+    {
+      "path": "site/previews/9ea842c8829704ff9238c31295876df2.svg",
+      "size": 70722,
+      "sha256": "5df81e28e6886b3d4dfc8563d238ee60202338972de6cdbc7e56fcaf4d721ede"
+    },
+    {
+      "path": "site/previews/app-asset-index.json",
+      "size": 1563,
+      "sha256": "78c201ee82cc61b867e90935148bfcbfa719a8e8928e1d8ab4cad278ee43b39b"
+    },
+    {
+      "path": "site/previews/b7ee1ccef24d45fa28807b774ccf9a90.svg",
+      "size": 70949,
+      "sha256": "a1d62d54d128f6ba46b18c298d3e08115fe454bb5c380368b456fdd3390a3b84"
+    },
+    {
+      "path": "site/previews/b82a29bac335eb8c7dbc447358e04bd5.svg",
+      "size": 70832,
+      "sha256": "6dd1bcfa24fc2d49989c1081472e595d4ca31031d2fd2d389317ea0d58594900"
+    },
+    {
+      "path": "site/previews/c365146cb1a307be35dede50adb37821.svg",
+      "size": 128514,
+      "sha256": "82c3eee2e4a1a24e417466607be9fd0dd4b870936714c885847ab1dde44a7dce"
+    },
+    {
+      "path": "site/previews/d2d03d8568c000ad6d66e020762c1186.svg",
+      "size": 79883,
+      "sha256": "21d21e5f99c0337cc4a53efc06b2cd1a7c5f4ff4fc113fcfd6cce4b7729c834f"
+    },
+    {
+      "path": "site/previews/d6cedcde07aa0b3a81219369205909a8.svg",
+      "size": 71616,
+      "sha256": "7d116e87299e4567604b9392c93e07baaca48bd5b1fd8ae56ab1b6784f4aba9a"
+    },
+    {
+      "path": "site/previews/dab6760edb42fbb22b74e6ea87d37fea.svg",
+      "size": 99058,
+      "sha256": "a227c6b96ce14819061a8837d1ec4b56281d0cdccb094499350521cdad356792"
+    },
+    {
+      "path": "site/previews/df38a2c34ef69a4b0204694c9a19838f.svg",
+      "size": 129604,
+      "sha256": "c8e07bcd49048e3662d93c0fe603d2855f32bbe097356fa3e9a5d569dfa4155e"
+    },
+    {
+      "path": "site/previews/e4c5e648c6ccaaa08c4383cec9ad8510.svg",
+      "size": 96413,
+      "sha256": "8fbbe8902a2dbdd80a12da17bdcb28f57c27f1c8f45d897d45e5e175ebc6e75f"
+    },
+    {
+      "path": "site/previews/e7017bf2087074a533768e4046d41d1c.svg",
+      "size": 70883,
+      "sha256": "f271f118ba9555da3d76b43d9b43e77bd6da2890e4a637820ad0da510a898f61"
+    },
+    {
+      "path": "site/previews/ebcdb80136936d7ed15b0bd182241b25.svg",
+      "size": 99055,
+      "sha256": "ae8975f31ed7ddb3c9b6873c3dc63fcb2f6897f390fd326ca5fb00c22f97fea7"
+    },
+    {
+      "path": "site/previews/f17b7ff66dae095cb8e9fc8decfe5743.svg",
+      "size": 70777,
+      "sha256": "875a80c768634d3183c28ec2250dc78460571d5f14e652a60a639ef07d18fe84"
+    },
+    {
+      "path": "site/previews/fedf35f38b77b4d11e079a0cedbb28e6.svg",
+      "size": 70699,
+      "sha256": "f15f9cc16ab313df0c1f02b9447b7d9bac0ea70039fe2daa15768185af35fac0"
+    },
+    {
+      "path": "site/previews/previews-data.json",
+      "size": 19389,
+      "sha256": "feae83bd38e19d601e51b11e3f39d90a95abf4171a2ca64174044d073283ab70"
+    }
+  ],
+  "note": "Materialize and verify the prepared build artifact before npm ci/build; do not commit the generated site or Core tarball."
+}

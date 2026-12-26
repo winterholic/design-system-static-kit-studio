@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {assembleDesign,compileBlueprint} from '@winterholic/design-system-static-kit/service';
+import {API_WORKSPACE_PRESETS} from '../apps/web/features/platform/workspace-presets.mjs';
+const root=new URL('../',import.meta.url),origin=new URL(process.argv[2]);
+assert.equal(origin.protocol,'http:');assert.ok(['localhost','127.0.0.1','[::1]'].includes(origin.hostname));assert.ok(origin.port&&origin.pathname==='/'&&!origin.search&&!origin.hash&&!origin.username&&!origin.password);
+const req=(path,opts={})=>fetch(new URL(path,origin),{redirect:'manual',...opts});
+async function status(path,code,opts){const r=await req(path,opts);assert.equal(r.status,code,path);return r;}
+const file=p=>readFileSync(new URL(p,root));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const pages=['','assemble','agent-runs','civic-learning','domain-pages','expression','external-study','library','native-study','purpose-recipes','spatial','study-compare','timeline','topology','trade','visual-study','workspaces'];
+for(const page of pages)await status('/studio'+(page?'/'+page:''),200);
+await status('/api/version',200);const entry=await req('/');assert.ok([307,308].includes(entry.status));assert.equal(entry.headers.get('location'),'/studio');
+for(const page of ['layouts','page-compose','layout-parts','layout-primitives','charts','foundations','unknown'])await status('/studio/'+page,404);
+for(const p of ['/api/v1/platform/native-study','/api/studio/layout-edit','/api/studio/chart-edit','/components/button-control','/materials','/explore','/test-lab','/gallery'])await status(p,404);
+console.log('PASS all 17 local Studio pages and root redirect; specialist/unowned pages/API are absent');
+const body={version:1,preset:'angle-slider',mode:'light',content:{value:90}};
+const post=x=>({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(x)});
+const native=await (await status('/api/studio/native-study',200,post(body))).json();
+assert.equal(native.ok,true);assert.equal(native.value.envelope.preset,'angle-slider');assert.match(native.value.standalone,/value="90"/);
+const bad=await req('/api/studio/native-study',post({...body,content:{value:360}}));assert.ok(bad.status>=400&&bad.status<500);assert.equal((await bad.json()).ok,false);
+await status('/api/studio/native-study',405);
+console.log('PASS same-origin native study exact Core result, invalid selection and method rejected');
+const input=API_WORKSPACE_PRESETS.timeout;
+const core=assembleDesign(input,{include:['standalone','blueprint']});assert.ok(core.ok,JSON.stringify(core.errors));
+const expected=core.value.candidates[0].value;
+const base='/platform/render?r='+Buffer.from(JSON.stringify(input)).toString('base64url');
+const html=await status(base,200);assert.equal(await html.text(),expected.standalone);
+assert.equal(html.headers.get('cache-control'),'private, no-cache');await status(base,304,{headers:{'if-none-match':html.headers.get('etag')}});
+const bp=await status(base+'&part=blueprint&download=1',200);assert.match(bp.headers.get('content-disposition')||'',/blueprint\.json/);const blueprint=await bp.json();assert.deepEqual(blueprint,expected.blueprint);
+const replay=compileBlueprint(blueprint,{include:['html']});assert.ok(replay.ok);assert.equal(replay.value.html,expected.standalone);
+await status(base+'&part=nope',400);await status('/platform/render',400);
+console.log('PASS actual full-page assembly HTML/Blueprint export, byte parity and compile replay, cache and malformed input refusal');
+const refs=JSON.parse(file('site/previews/app-asset-index.json'));assert.equal(refs.length,30);
+for(const path of refs){const response=await status(path,200);assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(file('site'+path)));assert.match(response.headers.get('cache-control')||'',/immutable/i);}
+await status('/previews/006b1e2daee813cd06316b723562ca7f.svg',404);
+console.log('PASS all 30 exact original Studio static preview HTTP SHA256 bytes; non-owned preview denied');

@@ -1,0 +1,69 @@
+{
+  "state": "FONT_ROUTE_PATCH_APPLIED_FULL_GATE_PENDING",
+  "legacyAcceptedCommit": "58032727dd61ec5ef0f7a96d7652f72eb85fe1a1",
+  "legacyTree": "41c9f0df2365553f86ab5422cd950ad889e050c5",
+  "app": "studio",
+  "originalMigrationReceiptSha256": "2be883a7ca2fe7709576e47bc13af8ee73f6a4343e2782b63b56466b4a57a50f",
+  "priorMigrationState": "SCOPED_INPUTS_AND_PURE_TESTS_VERIFIED_BUILD_PENDING",
+  "changes": [
+    {
+      "path": "apps/web/scripts/sync-static.mjs",
+      "old": {
+        "sha256": "4c02b4756b316bbc762e2b5908331aad821aa3d1fa8104e93dd62a5469ca9e5d",
+        "gitBlob": "5a341354bb3d73186a12af4887f87081b191057d",
+        "bytes": 635
+      },
+      "new": {
+        "sha256": "1fd8d30cd5bdfd85071de5e2f8606012b4c2d495d78a7d16c5ea8964e220221b",
+        "gitBlob": "956d545762080e3bd06bbfc232b0fcf0acd60f07",
+        "bytes": 801
+      }
+    },
+    {
+      "path": "apps/web/app/fonts/[file]/route.ts",
+      "old": {
+        "sha256": "2b9d904b47a8659d3298753695a37e70b9cb0d447653eddd37b94c384443a598",
+        "gitBlob": "5cb7a52eedd8144645cbcdf6fd26ccfd8d995b71",
+        "bytes": 2851
+      },
+      "new": {
+        "sha256": "076bdb9ca0b7dd9e929f5f01b86d883c1282156b7b013407d1ac1814222980e7",
+        "gitBlob": "0bd05646fcfac596bd92afed538b40898fad6c23",
+        "bytes": 2851
+      }
+    },
+    {
+      "path": "apps/web/next.config.mjs",
+      "old": {
+        "sha256": "a864d4a67e60d14adceab3dcf27a40c0a5f4ea3ccf0644273de400e046b452ac",
+        "gitBlob": "69e77458ede474fc53696d89dd78753a56fcc735",
+        "bytes": 1314
+      },
+      "new": {
+        "sha256": "896cfa816d56dad153aef56465eacf3bd3ef92ebd599fbc7e0e6e27ebeb09120",
+        "gitBlob": "7a61a382295e20efa0fbbbfafd9fe86db9165bab",
+        "bytes": 1388
+      }
+    },
+    {
+      "path": "apps/web/scripts/font-route-guard.mjs",
+      "old": null,
+      "new": {
+        "sha256": "f0141cbe7a282b760ae7d0011aceebb9ddabaaba956385812b77827de20e5a23",
+        "gitBlob": "bee9a91b08bc0124dca6712e4150a3aa92985126",
+        "bytes": 4271
+      }
+    }
+  ],
+  "verification": [
+    "Static/public font duplicate absent and exact license text",
+    "Three original WOFF2 SHA256 + actual Next runtime trace",
+    "Production loopback font success200 digest/license + fail=1/true404 no-store; unknown404",
+    "Retain previous unrelated local gate evidence; strictly recheck full build and focused applicable HTTP/browser."
+  ],
+  "hosting": "NO_CHANGE",
+  "guardTransportUpdate": {
+    "sha256": "ed2f4fc6e0115694ef73223f534e94f625d20d2ee39f3807017b34ef614fbf51",
+    "source": "Components verified actual HTTP/1.1 chunked framing, exact body length and digest. Require declared length when present, valid chunked otherwise; test only."
+  }
+}
