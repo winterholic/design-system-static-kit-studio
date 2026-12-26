@@ -1,9 +1,77 @@
-# Static Kit Studio independent candidate
-Exact accepted Static Kit main 58032727dd61ec5ef0f7a96d7652f72eb85fe1a1, tree 41c9f0df2365553f86ab5422cd950ad889e050c5. Core 2.0.0 exact tar SHA256 9fd00bc04d201ac2e43cc332e42485892c188f7069203add1941376aaaa65dbb.
-Sparse exact source: 248 verified Git blobs (244 manifest inputs and four pinned original tests), 30 original SVGs, no extra checkout paths. Derived preview metadata exactly 30 entries; 31 original type-system/type-compare refusal records retained because those are registered Studio comparison/probe kinds, six non-Studio refusals removed, 1,908 unrelated preview entries excluded. Six exact font + four exact test inputs independently pinned; 32 prepared artifacts and Core verified.
-17 existing workbench pages and actual local render/selected editor endpoints; root redirects to Studio. Explicit sibling routing preserves selected query/hash, fails closed if missing origin. Layout/charts/foundations workbench URLs route to their owner, not duplicate pages. Old canonical public REST v1 native-study is not implemented locally; existing editor uses /api/studio/native-study, original browser request matcher updated (not yet run). Removed irrelevant legacy gallery/examples/test-lab rewrites and output tracing for unowned pages.
-Node22 actual 32/32 owner, share, storage and protection tests. Lock 69 entries agree with verified sibling closure; 65 common exact accepted legacy versions. No npm install/Next/TypeScript/browser proof for this candidate yet.
-Next on Node 22.24.0: npm ci --ignore-scripts, npm --workspace apps/web run typecheck, npm run test:owner, npm run build, npm run start. Test actual selected assembly/Blueprint/export/import/share/workspace and same-origin native study, explicit sibling origins and fail-closed absent origins, responsive keyboard/iframe. Old local storage cannot migrate across origins automatically. Cross-owner E2Es reference only; adapt explicit split hosts before asserting passed. No remote writes.
+# Static Kit Studio
 
-## Final independent local acceptance
-Actual Node22 fresh npm ci35, 32/32 focused unit, strict tsc and production Next succeeded; all four HTTP groups, all three exact font traces and 13 font HTTP checks passed. Actual Chromium 62 selected owner executions / 61 distinct tests, zero fails/skips/flaky; duplicate agent-run matcher counted once. Includes native edit/retry/registered bridge, assembly/share/mobile/desktop, exhaustive selected design options, import/export/undo/storage, workspace/library/replay, specialist and comparison. Earlier reset interrupted a browser test after source disappeared; restored exact source and tools and reran every selected group. All 30 preview SVGs served exact SHA bytes, no non-owned preview. No configured live sibling-host acceptance, physical device, full monolith/performance reference suite or publication.
+재료를 조립하고 Blueprint를 검증·내보내는 작업대
+
+Studio는 템플릿과 재료를 한 문서로 조립하는 작업대입니다. 부품을 넣고 빼고, 테마와 팔레트와 모드를 바꾸고, 결과 Blueprint를 Core로 검증해 HTML과 JSON으로 내보냅니다.
+
+**사이트:** <https://design-system-static-kit-studio.vercel.app>
+
+![Static Kit Studio 화면](docs/screenshots/studio-1440.png)
+
+## 안에 있는 것
+
+- 템플릿 85개, 작업 공간 견본 45개, 레시피 3개(Core 2.0.0 기준).
+- 조립, 가져오기와 내보내기, 실행 취소, 공유 링크를 지원하는 작업대 화면 17종.
+- 라우트: `/studio`와 그 아래의 작업대 화면, 같은 origin 안의 렌더와 편집 엔드포인트(`/api/studio/native-study` 포함).
+- 작업 내용은 브라우저에 저장되며 현재 origin에 한정됩니다. 다른 주소에 저장된 문서는 JSON으로 내려받아 가져오거나 공유 링크로 옮겨야 합니다. 작업대는 JavaScript가 필요합니다.
+
+이 앱은 [Core](https://github.com/winterholic/design-system-static-kit-core)의 공개 진입점(`@winterholic/design-system-static-kit/service`, `/edit`)만 사용합니다. 컴파일, 검증, 조립 로직을 앱 안에 다시 구현하지 않습니다.
+
+## 관련 저장소
+
+| 저장소 | 역할 | 사이트 |
+|---|---|---|
+| [core](https://github.com/winterholic/design-system-static-kit-core) | 컴파일러, 검증기, 카탈로그. 모든 앱이 쓰는 공용 엔진 | 없음 |
+| [hub](https://github.com/winterholic/design-system-static-kit-hub) | 정문. 앱 소개, 시작 경로, AI로 쓰는 법 | [열기](https://design-system-static-kit-hub.vercel.app) |
+| [color](https://github.com/winterholic/design-system-static-kit-color) | 색상 팔레트 탐색과 색 토큰 | [열기](https://design-system-static-kit-color.vercel.app) |
+| [typography](https://github.com/winterholic/design-system-static-kit-typography) | 서체 시스템과 역할별 견본 | [열기](https://design-system-static-kit-typography.vercel.app) |
+| [foundations](https://github.com/winterholic/design-system-static-kit-foundations) | 간격, 모서리, 깊이, 움직임, 아이콘 같은 기초 재료 | [열기](https://design-system-static-kit-foundation.vercel.app) |
+| [components](https://github.com/winterholic/design-system-static-kit-components) | 컴포넌트 카탈로그와 시각 패밀리 | [열기](https://design-system-static-kit-components.vercel.app) |
+| [data-viz](https://github.com/winterholic/design-system-static-kit-data-viz) | 차트 프리셋과 차트 데이터 작업대 | [열기](https://design-system-static-kit-data-viz.vercel.app) |
+| [layout](https://github.com/winterholic/design-system-static-kit-layout) | 레이아웃 재료와 페이지 조립 | [열기](https://design-system-static-kit-layout.vercel.app) |
+| **studio** (이 저장소) | 재료를 조립하고 Blueprint를 검증·내보내는 작업대 | [열기](https://design-system-static-kit-studio.vercel.app) |
+| [explore](https://github.com/winterholic/design-system-static-kit-explore) | 완성된 디자인 탐색 | [열기](https://design-system-static-kit-explore.vercel.app) |
+| [developer](https://github.com/winterholic/design-system-static-kit-developer) | REST API, MCP 서버, CLI와 규약 문서 | [열기](https://design-system-static-kit-developer.vercel.app) |
+| qa (비공개) | 조합 검증과 진단 도구. 비공개, 로컬 전용 | [열기](https://design-system-static-kit-qa.vercel.app) |
+
+처음이라면 [Hub](https://design-system-static-kit-hub.vercel.app)에서 시작하세요.
+
+## 로컬 개발
+
+Node 22.x가 필요합니다. **이 저장소만 clone해서는 빌드되지 않습니다.** 빌드에 필요한 두 입력이 Git에 포함되어 있지 않기 때문입니다.
+
+| 입력 | 내용 | 확인 방법 |
+|---|---|---|
+| `vendor/core.tgz` | Core 2.0.0을 `npm pack`한 tarball | `MIGRATION-RECEIPT.json`의 `coreSha256` |
+| `site/` | 미리 생성한 미리보기와 카탈로그 산출물 | `ARTIFACT-REQUIREMENTS.json`의 파일별 크기와 SHA-256 |
+
+Core는 아직 npm에 게시되지 않았고, `site/`를 만드는 생성기도 공개 저장소에 없습니다. 이 점이 외부 기여자에게 가장 큰 제약이며, 해결 방법(Core 게시, 입력 재생성 도구 공개)은 아직 정해지지 않았습니다.
+
+메인테이너가 입력을 붙이는 순서는 다음과 같습니다.
+
+1. [Core 저장소](https://github.com/winterholic/design-system-static-kit-core)를 2.0.0 커밋으로 checkout하고 `npm pack`을 실행해 나온 tarball을 `vendor/core.tgz`로 복사합니다. 같은 바이트가 나오는지 `shasum -a 256`으로 확인합니다.
+2. 비공개로 보관한 입력 묶음(`build-inputs.tar.gz`)을 저장소 루트에 풉니다. `site/`만 생기며 Git에는 올라가지 않습니다(`.gitignore`).
+3. 아래 명령을 실행합니다.
+
+```sh
+npm run verify:inputs
+npm ci
+npm run test:owner
+npm --workspace apps/web run typecheck
+npm run build
+npm run start
+```
+
+`npm run verify:inputs`는 두 입력이 기대한 바이트와 같은지 먼저 검사하고, 다르면 첫 불일치 파일을 알려 주며 멈춥니다.
+
+HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 테스트는 `npm --workspace apps/web run test:e2e`입니다.
+
+다른 앱으로 이동하는 링크는 빌드와 실행 환경의 `STATIC_KIT_<APP>_ORIGIN` 변수(예: `STATIC_KIT_STUDIO_ORIGIN`)로 켭니다. 값은 HTTPS origin이어야 하고(로컬 테스트에서는 loopback HTTP), 설정하지 않으면 그 링크는 비활성으로 표시됩니다.
+
+## 기여
+
+[CONTRIBUTING.md](CONTRIBUTING.md)를 먼저 읽어 주세요. 이 프로젝트는 카탈로그 밖의 값을 허용하지 않는 것(anti-slop)과 모든 재료를 Core 카탈로그에 두는 것(catalog-only)을 원칙으로 합니다.
+
+## 라이선스
+
+[MIT License](LICENSE)입니다.
