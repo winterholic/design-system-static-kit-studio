@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {assembleAgentRun,compileBlueprint} from '@winterholic/design-system-static-kit/service';
 test('AI workspace interactive preview and download share the exact public service result',async({page,request})=>{
- await page.goto('/studio/assemble');await page.getByRole('link',{name:'AI 실행 작업 공간',exact:true}).click();
+ await page.goto('/studio/assemble');await page.getByTestId('specialist-workspaces').locator('summary').click();await page.getByRole('link',{name:'AI 실행 작업 공간',exact:true}).click();
  await expect(page.getByRole('heading',{name:'AI 실행 작업 공간',exact:true})).toBeVisible();
  const preview=page.getByTestId('agent-preview');
  await page.getByRole('link',{name:'분기 실행 실패',exact:true}).click();

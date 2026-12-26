@@ -7,7 +7,7 @@ export type Decision = {slot: string; id: string; source: 'intent' | 'recommend'
 export type Candidate = {
   id: string; rank: number; score: number; adjustedScore: number;
   selection: Record<string, unknown>; decisions: Decision[]; reasons: string[];
-  quality: {ok: boolean} & Record<string, unknown>; value: Output; fingerprint: string;
+  quality: {ok: boolean} & Record<string, unknown>; value: Output; fingerprint: string; warnings?: Diag[];
 };
 export type Blocked = {id?: string; combination?: unknown; blocked: {code: string; reason: string; with?: string}[]};
 export type AssembleValue = {selected: string; candidates: Candidate[]; blocked: Blocked[]; comparison: {against?: {id: string; sentences?: string[]; summary?: string}[]} | null; plan: Record<string, any>; decisions: Decision[]};

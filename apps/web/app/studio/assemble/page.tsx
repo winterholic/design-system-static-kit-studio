@@ -7,6 +7,7 @@ import {StudioWorkspace} from '@/features/platform/StudioWorkspace';
 import {StudioModeNav} from '@/features/studio/components/StudioModeNav';
 import {AssemblyShare} from '@/features/platform/AssemblyShare';
 import {Unavailable} from '@/features/platform/Unavailable';
+import {AssemblyWarnings} from '@/features/platform/AssemblyWarnings';
 import {AssembleChartForm, type StudioChartOption} from '@/features/platform/AssembleChartForm';
 import {AssembleContentForm} from '@/features/platform/AssembleContentForm';
 import {BackButton} from '@/features/platform/AssembleBackButton';
@@ -111,6 +112,18 @@ export default async function AssemblePage({searchParams}: Props) {
 
 type StepProps = {state: AssembleState; here: (patch: Partial<AssembleState>) => string};
 
+/** 페이지 조립과 별개로 열리는 전문 작업 공간. 목적 카드 아래 접힌 목록으로 둔다. */
+const SPECIALIST_WORKSPACES = [
+  {links: [{href: '/studio/agent-runs', label: 'AI 실행 작업 공간'}, {href: '/studio/topology', label: '서비스 의존 그래프'}, {href: '/studio/timeline', label: '시간축 작업 공간'}], note: '대화·근거·실행 그래프 견본을 검토하고 내보냅니다.'},
+  {links: [{href: '/studio/spatial', label: '공간형 작업 공간'}], note: '좌석·위치·시설 상태 견본'},
+  {links: [{href: '/studio/trade', label: '상거래·금융 작업 공간'}], note: '상품·배송·호가·회계 원장 견본'},
+  {links: [{href: '/studio/civic-learning', label: '교육·의료·인사·공공 작업 공간'}], note: '평가·방문 기록·지원자 비교·단계별 신청 견본'},
+  {links: [{href: '/studio/expression', label: '창작·전문 시각화 작업 공간'}], note: '파형·레이어·인벤토리·작품·분포·관측 행렬'},
+  {links: [{href: '/studio/library', label: '전문 디자인 백과사전 및 조립 보드'}], note: '도메인 과업, 전문 견본, 독립 문서 조합'},
+  {links: [{href: '/studio/domain-pages', label: '도메인별 실제 페이지 견본'}], note: '업무·출판 화면의 정상 및 예외 상황 조립'},
+  {links: [{href: '/studio/visual-study', label: '시각 언어 비교 연구'}], note: '기존 12종과 신규 후보 5종의 동일 조건 비교'},
+] as const;
+
 function PurposeStep({state, edited, here}: StepProps & {edited: boolean}) {
   const pending = state.pending ? purposeOf(state.pending) : null;
   if (pending) {
@@ -140,15 +153,7 @@ function PurposeStep({state, edited, here}: StepProps & {edited: boolean}) {
   return (
     <section aria-labelledby="purpose-title">
       <h2 className="section-title" id="purpose-title">무엇을 만들까요?</h2>
-      <p><Link href="/studio/agent-runs" prefetch={false} className={styles.chipLink}>AI 실행 작업 공간</Link> <Link href="/studio/topology" prefetch={false} className={styles.chipLink}>서비스 의존 그래프</Link> <Link href="/studio/timeline" prefetch={false} className={styles.chipLink}>시간축 작업 공간</Link> <span className={styles.meta}>대화·근거·실행 그래프 견본을 검토하고 내보냅니다.</span></p>
-      <p><Link href="/studio/spatial" prefetch={false} className={styles.chipLink}>공간형 작업 공간</Link> <span className={styles.meta}>좌석·위치·시설 상태 견본</span></p>
-      <p><Link href="/studio/trade" prefetch={false} className={styles.chipLink}>상거래·금융 작업 공간</Link> <span className={styles.meta}>상품·배송·호가·회계 원장 견본</span></p>
-      <p><Link href="/studio/civic-learning" prefetch={false} className={styles.chipLink}>교육·의료·인사·공공 작업 공간</Link> <span className={styles.meta}>평가·방문 기록·지원자 비교·단계별 신청 견본</span></p>
-      <p><Link href="/studio/expression" prefetch={false} className={styles.chipLink}>창작·전문 시각화 작업 공간</Link> <span className={styles.meta}>파형·레이어·인벤토리·작품·분포·관측 행렬</span></p>
-      <p><Link href="/studio/library" prefetch={false} className={styles.chipLink}>전문 디자인 백과사전 및 조립 보드</Link> <span className={styles.meta}>도메인 과업, 전문 견본, 독립 문서 조합</span></p>
-      <p><Link href="/studio/domain-pages" prefetch={false} className={styles.chipLink}>도메인별 실제 페이지 견본</Link> <span className={styles.meta}>업무·출판 화면의 정상 및 예외 상황 조립</span></p>
-      <p><Link href="/studio/visual-study" prefetch={false} className={styles.chipLink}>시각 언어 비교 연구</Link> <span className={styles.meta}>기존 12종과 신규 후보 5종의 동일 조건 비교</span></p>
-      <ul className={styles.grid} data-cols="3" data-testid="purpose-grid">
+      <ul className={styles.grid} data-cols="4" data-testid="purpose-grid">
         {PURPOSES.map(p => {
           const request: AssembleRequest = {purpose: p.id, candidates: 1};
           const next = changePurpose(state, p.id);
@@ -163,6 +168,15 @@ function PurposeStep({state, edited, here}: StepProps & {edited: boolean}) {
           );
         })}
       </ul>
+      <details className={styles.specialist} data-testid="specialist-workspaces">
+        <summary>전문 작업 공간 {SPECIALIST_WORKSPACES.reduce((n, g) => n + g.links.length, 0)}곳 <span className={styles.specialistHint}>페이지 조립이 아니라 특정 업무 견본을 검토하고 내보낼 때 씁니다</span></summary>
+        <ul className={styles.specialistList}>
+          {SPECIALIST_WORKSPACES.map(group => <li key={group.links[0].href}>
+            <span className={styles.specialistLinks}>{group.links.map(l => <Link key={l.href} href={l.href} prefetch={false} className={styles.chipLink}>{l.label}</Link>)}</span>
+            <span className={styles.meta}>{group.note}</span>
+          </li>)}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -208,6 +222,7 @@ function CompareStep({state, here}: StepProps) {
   return (
     <section aria-labelledby="cmp-title">
       <h2 className="section-title" id="cmp-title">후보 {candidates.length}개</h2>
+      <AssemblyWarnings sources={[{items: out.warnings}, ...candidates.map(c => ({from: `후보 ${c.rank}`, items: c.warnings}))]} />
       <ul className={styles.grid} data-cols="3" data-testid="candidates">
         {candidates.map((c, i) => (
           <li key={c.id} className={styles.cell} data-rank={c.rank}>
@@ -327,6 +342,7 @@ function ContentStep({state}: {state: AssembleState}) {
       <StudioWorkspace id="studio-content" controlLabel="콘텐츠 설정"
         controls={<div className={styles.controls}><AssembleContentForm key={JSON.stringify(state.content)} values={state.content} />{state.purpose === 'work-dashboard' || state.chartPreset || state.chartList != null ? <AssembleChartForm state={{chartPreset: state.chartPreset, chartData: state.chartData, chartList: state.chartList}} options={chartOptions()} /> : null}</div>}
         preview={<div className={styles.stage}>
+          {out.ok ? <AssemblyWarnings sources={[{items: out.warnings}, {items: out.value.candidates[0]?.warnings}]} /> : null}
           {out.ok ? <div data-testid="content-preview" data-request={JSON.stringify(request)}><StudioDevicePreview src={renderSrc(request)} title={`${purpose.label} 미리보기`} /></div> : <p role="alert" className="note">{out.errors.map(e => e.message).join(' ')}</p>}
           <p><StudioDeviceLink href={writeState({...state, step: 'export'})} prefetch={false} className={styles.chipLink}>내보내기로</StudioDeviceLink></p>
         </div>}
@@ -345,6 +361,7 @@ function ExportStep({state}: {state: AssembleState}) {
   return (
     <section aria-labelledby="export-title">
       <h2 className="section-title" id="export-title">코드로 가져가기</h2>
+      <AssemblyWarnings sources={[{items: out.warnings}, {items: top.warnings}]} />
       <StudioWorkspace id="studio-export" controlLabel="내려받기" initialInspectorOpen
         preview={<div className={styles.stage}>
           <div data-testid="export-preview" data-request={JSON.stringify(request)}><StudioDevicePreview src={renderSrc(request)} title="내보낼 디자인 미리보기" /></div>
