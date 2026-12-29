@@ -75,3 +75,6 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 ## 라이선스
 
 [MIT License](LICENSE)입니다.
+
+## Material V2 (설계)
+[Material System V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/MATERIAL-SYSTEM-V2.md)의 다면 검색, 점진적 상세 조회, 영역별 레시피/재료 교체, 실제 편집 지원 범위 표기를 연계한다. Strict/Flexible/Creative 별 source/Blueprint 경계를 준수하고 기존 편집 계약을 보존한다. 신규 구현/배포 미완료.
