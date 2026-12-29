@@ -81,3 +81,6 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 
 ## Curated Assembly Presets (설계)
 [Curated Presets](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/intelligence-v2/CURATED-PRESETS.md) 및 [Design Intelligence V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/DESIGN-INTELLIGENCE-V2.md): 소수 검수된 exact preset 선택 → 명시적 콘텐츠 입력 → 실제 preview/검증 → 기존 export/편집으로 이어지는 AI 없는 경로. Manual과 guided 경로 유지. 고정 선택, 허용 변경, 입력/품질 범위, fork/rollback을 명확히 표시한다. 현재 구현/운영 승인 미완료.
+
+## Performance V2 연계 (2026-12-29, 설계)
+[Performance Architecture V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/PERFORMANCE-ARCHITECTURE-V2.md) · [Studio Runtime](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/performance-v2/STUDIO-RUNTIME.md). PF2-05–08: profile existing debounce/cache first; lazy exact dependency loading, optional Worker, latest revision, cleanup, incremental/full compile parity and local backup. No separate backend/DB. 기존 기능과 실제 품질 유지, static-first/local-first, 별도 backend/DB 기본 도입 금지. 제품 구현 및 성능 검증/배포 미완료.
