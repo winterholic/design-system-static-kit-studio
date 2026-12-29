@@ -6,6 +6,9 @@ import {pick} from './helpers/select.mjs';
 
 const STORAGE_KEY = 'winterholic-static-kit.studio.v1';
 
+// revision 은 Core 가 정한다(Core 교체로 0.2.0 → 0.4.0). 기대값을 적어 두지 않고 Core 목록에서 읽는다.
+const presetLabel = id => { const r = listPresets().value.presets.find(p => p.ref.id === id).ref; return `${r.id}@${r.revision}`; };
+
 function demoInputs(id) {
   const ref = listPresets().value.presets.find(p => p.ref.id === id).ref;
   return inspectPreset(ref, {fields: ['manifest']}).value.manifest.fixtures.demo;
@@ -82,7 +85,7 @@ test('P01: inspect → 누락 오류 → 길이 오류 → 올바른 입력 → 
   await expect(page.locator('[data-phase="ready"]')).toBeVisible();
   const notice = page.getByTestId('preset-notice');
   await expect(notice).toHaveAttribute('data-scope', 'unchanged');
-  await expect(notice).toContainText('preset.operational-workspace@0.2.0');
+  await expect(notice).toContainText(presetLabel('preset.operational-workspace'));
   await expect(notice).toContainText('technical-pass');
   await expect(notice).not.toContainText('승인됨');
   await expect.poll(async () => (await page.getByTestId('preview-frame').getAttribute('srcdoc')) ?? '').toContain('골목길 허브');
@@ -142,7 +145,7 @@ test('P02: 입력 → assemble → 열기 → export', async ({page}) => {
   await expect(page.getByTestId('preset-result')).toBeVisible();
   expect(await page.getByTestId('preset-preview-frame').getAttribute('srcdoc')).toContain('봄바람 매거진');
   await page.getByTestId('preset-open').click();
-  await expect(page.getByTestId('preset-notice')).toContainText('preset.editorial-brand@0.2.0');
+  await expect(page.getByTestId('preset-notice')).toContainText(presetLabel('preset.editorial-brand'));
   const pending = page.waitForEvent('download');
   await page.getByRole('button', {name: 'HTML 내보내기'}).click();
   const html = (await readFile(await (await pending).path())).toString('utf8');

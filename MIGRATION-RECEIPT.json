@@ -13,7 +13,7 @@
       51607471930
     ]
   },
-  "coreSha256": "7238bdefaed1a25b74b5ef583d879fb1c8e9ee729827dffa7d1d6d62632dbe99",
+  "coreSha256": "dc76b974599e219a1b372db0c4ab455a759b0b5e897829689ca7c106d143a5ee",
   "acceptance": [
     "All existing specialist pages preserved: agent runs, civic, domains, expression, external/native studies, library, purpose recipes, spatial/timeline/topology/trade/visual/workspaces/study-compare; core editor/assemble state, shares, storage + external-entry handoffs; actual local render/availability/native endpoints, no cross-origin iframe; layout/content workbench links belong Layout"
   ],
@@ -142,9 +142,9 @@
     "deployment": "No remote write, repo creation, publication or deployment."
   },
   "coreUpgrade": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "packageVersion": "2.1.0",
-    "coreMainCommit": "12d03cc",
-    "note": "vendor/core.tgz was re-packed from Core main with npm pack to add ./presets, ./discovery, ./resolve, ./harmony, ./discovery-build. coreSha256 above is the digest of the new tarball."
+    "coreMainCommit": "b36099d",
+    "note": "vendor/core.tgz was re-packed from Core main (tests 615) with npm pack to add ./compose (checkCompose), harmony R2, table paging/anchors/dateline/fold and chart accuracy changes. coreSha256 above is the digest of the new tarball."
   }
 }

@@ -33,6 +33,8 @@ export type Dialog =
   | {kind: 'preset'}
   /** 정확한 재료 검색. 선택한 ref를 resolveSelection으로 확인한 뒤 적용한다. */
   | {kind: 'discover'}
+  /** 내용·조화 대안으로 시작. 입력 → 사전 점검(checkCompose) → 조화 대안 적용 → 미리보기 → 열기. 패널 코드는 열릴 때만 받는다. */
+  | {kind: 'compose'}
   /** 구 문서를 2.6.0 재료로 올리는 변경의 영향 요약. 확인해야 적용한다. */
   | {kind: 'impact'; intent: Intent; report: ImpactReport}
   | null;
@@ -98,12 +100,14 @@ export type Intent =
   | {kind: 'start'; request: StartRequest}
   | {kind: 'openShared'; payload: SharePayload}
   /** assemblePreset 이 낸 Blueprint 를 연다. 문서는 importBlueprint 가 다시 검증하고, 출처(link)는 세션에 붙는다. */
-  | {kind: 'startPreset'; blueprint: Blueprint; link: PresetLink};
+  | {kind: 'startPreset'; blueprint: Blueprint; link: PresetLink}
+  /** 내용으로 시작 패널이 Core 구성(compose)으로 만든 Blueprint 를 연다. 프리셋이 아니므로 출처 기록(preset)은 없다. */
+  | {kind: 'startCompose'; blueprint: Blueprint};
 
 /** 2.6.0 문서의 색은 내부 팔레트에서만 온다. 외부(Coolors) 팔레트는 권리를 확인하지 못해 2.6.0 경로에 쓰지 않는다(docs/materials/audit.md §3). */
 const INTERNAL_COLOR = 'static-kit';
 /** 문서 전체를 새로 세우는 의도. 수정 여부와 기준 문서(baseline)를 새로 잡는다. */
-const FRESH = new Set<Intent['kind']>(['replaceTemplate', 'reset', 'import', 'start', 'openShared', 'startPreset']);
+const FRESH = new Set<Intent['kind']>(['replaceTemplate', 'reset', 'import', 'start', 'openShared', 'startPreset', 'startCompose']);
 export const DEFAULT_TEMPLATE = 'dashboard-overview';
 
 export type Context = {doc: Blueprint | null; origin: Origin; picked: Picks; selection: NodePath};
@@ -277,6 +281,7 @@ export function perform(ctx: Context, intent: Intent): Outcome {
     case 'start':
       return startRequest(ctx, intent.request);
     case 'startPreset':
+    case 'startCompose':
       return keep(op(doc, 'importBlueprint', {blueprint: intent.blueprint, discard: true}), {origin: null, picked: {}, selection: []});
     case 'openShared': {
       const {payload} = intent;

@@ -16,7 +16,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:unit": "node --experimental-strip-types --experimental-loader ./features/studio/node-ts-loader.mjs --test lib/app-route.test.mjs lib/owner-url.test.mjs features/studio/share.unit.mjs features/studio/storage.unit.mjs features/studio/protect.unit.mjs features/studio/compiler.unit.mjs features/platform/assembly-warnings.unit.mjs features/studio/presets/provenance.unit.mjs"
+    "test:unit": "node --experimental-strip-types --experimental-loader ./features/studio/node-ts-loader.mjs --test lib/app-route.test.mjs lib/owner-url.test.mjs features/studio/share.unit.mjs features/studio/storage.unit.mjs features/studio/protect.unit.mjs features/studio/compiler.unit.mjs features/platform/assembly-warnings.unit.mjs features/studio/presets/provenance.unit.mjs features/studio/compose/compose.unit.mjs"
   },
   "dependencies": {
     "@winterholic/design-system-static-kit": "file:../../vendor/core.tgz",

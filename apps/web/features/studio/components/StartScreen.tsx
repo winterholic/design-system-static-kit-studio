@@ -30,6 +30,7 @@ export function StartScreen({assembleEnabled = false}: {assembleEnabled?: boolea
         <Button variant="primary" onClick={() => api.withCore(() => api.edit({kind: 'start', request: {}}))}>기본 템플릿으로 시작</Button>
         <Button variant="secondary" onClick={() => api.withCore(() => api.openDialog({kind: 'template'}))}>템플릿 고르기</Button>
         <Button variant="secondary" onClick={() => api.withCore(() => api.openDialog({kind: 'preset'}))}>프리셋으로 시작</Button>
+        <Button variant="secondary" onClick={() => api.withCore(() => api.openDialog({kind: 'compose'}))}>내용으로 시작(조화 대안)</Button>
         <Button variant="secondary" onClick={() => api.withCore(() => api.openDialog({kind: 'import'}))}>JSON 가져오기</Button>
       </div>
       <details className={styles.startAdvanced}><summary>고급 시작 옵션</summary><p className={styles.startLead}>특정 문서 계약이나 등록된 Design Profile이 필요할 때 씁니다.</p>
