@@ -2,7 +2,7 @@
 // 정확한 재료 선택: 빌드 시 만든 정적 색인(public/discovery)을 브라우저에서 createDiscovery 로 질의하고,
 // 고른 exact ref 를 resolveSelection 으로 "지금 문서에 반영할 길이 있는가" 확인한 뒤에만 적용한다. 반영할 길이 없는 kind 는 Core 가 준 이유를 그대로 보인다.
 import {useMemo, useRef, useState} from 'react';
-import {createDiscovery} from '@winterholic/design-system-static-kit/discovery';
+import {makeDiscovery} from './discovery-client';
 import {resolveSelection} from '@winterholic/design-system-static-kit/resolve';
 import {Button, Input, Segmented} from '@/ui';
 import {useStudio} from '../context';
@@ -22,15 +22,6 @@ type Plan = {
 };
 
 const KINDS = [['', '전체'], ['theme', '테마'], ['axis-value', '스타일 축 값'], ['type-preset', '글자 조합'], ['palette', '팔레트'], ['type-system', '타입 시스템']];
-
-function makeDiscovery() {
-  const loader = async (path: string, opts?: {signal?: AbortSignal}) => {
-    const res = await fetch(`/discovery/${path}`, {signal: opts?.signal});
-    if (!res.ok) throw new Error(`색인 파일을 받지 못했습니다(${res.status}): ${path}`);
-    return res.text();
-  };
-  return createDiscovery(loader);
-}
 
 export function DiscoverDialog() {
   const api = useStudio();

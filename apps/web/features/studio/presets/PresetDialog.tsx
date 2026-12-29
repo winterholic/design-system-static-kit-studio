@@ -2,7 +2,7 @@
 // 프리셋으로 시작(CURATED-PRESETS §4): browse → inspect → prepare → assemble → review → Studio 로 열기.
 // 모든 값은 Core 프리셋 API(listPresets/inspectPreset/preparePreset/assemblePreset)가 낸 그대로이며, 이 파일은 표시와 입력 수집만 한다.
 // 승인 상태는 Core 가 준 status 를 옮겨 적는다(승인됨 표기 금지). 미리보기는 assemblePreset 이 낸 html 이다(정적 이미지가 아니다).
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useMemo, useState} from 'react';
 import {inspectPreset, listPresets, preparePreset, assemblePreset} from '@winterholic/design-system-static-kit/presets';
 import {Button, Segmented} from '@/ui';
 import {useStudio} from '../context';
@@ -10,6 +10,7 @@ import {needsConfirm} from '../model';
 import {DiagnosticList} from '../components/Banners';
 import {Modal} from '../components/Dialogs';
 import type {Diagnostic} from '../types';
+import {PreviewFrame} from './PreviewFrame';
 import {FieldEditor, type Constraint, type FieldError} from './FieldEditor';
 import {docFingerprint, skeletonSig, STATUS_LABEL, VISUAL_LABEL, type ExactRef, type PresetLink} from './provenance';
 import styles from './presets.module.css';
@@ -28,28 +29,6 @@ type Assembled = {html: string; blueprint: Record<string, any>; demo: boolean; p
 
 const call = <T,>(fn: () => unknown) => fn() as Envelope<T>;
 const stripInputs = (p: string) => p.replace(/^\$args\.inputs\.?/, '');
-
-/** 미리보기 iframe. 배율은 칸 폭에 맞추고, 문서는 sandbox="" 로 렌더만 한다. */
-function Frame({html, device}: {html: string; device: 390 | 1280}) {
-  const host = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    setW(el.clientWidth);
-    return () => ro.disconnect();
-  }, []);
-  const scale = w > 0 ? Math.min(1, w / device) : 1, height = 1600;
-  return (
-    <div ref={host} className={styles.frameHost} style={{maxHeight: '70vh', overflowY: 'auto'}} data-testid="preset-preview-host">
-      <div style={{width: device * scale, height: height * scale}}>
-        <iframe title="프리셋 조립 미리보기" sandbox="" srcDoc={html} className={styles.frame} style={{width: device, height, transform: `scale(${scale})`}} data-testid="preset-preview-frame" data-device={device} />
-      </div>
-    </div>
-  );
-}
 
 export function PresetDialog() {
   const api = useStudio();
@@ -84,9 +63,10 @@ export function PresetDialog() {
     setAssembleErrors([]);
     if (!ref) return;
     const p = call<Prepared>(() => preparePreset({presetRef: ref, inputs: cleanInputs, demo, ...(Object.keys(cleanOverrides).length ? {overrides: cleanOverrides} : {})}));
-    if (!p.ok) { setAssembled(null); return; }
+    // 오류가 나도 마지막 정상 결과는 지우지 않는다(미리보기 칸이 비지 않게). 열기는 fresh 가 아니면 막힌다.
+    if (!p.ok) return;
     const a = call<Assembled>(() => assemblePreset(p.value));
-    if (!a.ok) { setAssembled(null); setAssembleErrors(a.errors); return; }
+    if (!a.ok) { setAssembleErrors(a.errors); return; }
     setAssembled({out: a.value, at: p.value.inputDigest});
   };
 
@@ -155,19 +135,19 @@ export function PresetDialog() {
               <h4 className={styles.sub} style={{marginTop: 0}}>입력 (Core 입력 계약)</h4>
               <div className={styles.note} data-testid="preset-demo-note">
                 <p>빈 칸을 샘플 글로 자동 채우지 않습니다. 필수 입력이 비면 Core가 거부합니다.</p>
-                <Button size="sm" aria-pressed={demo} onClick={() => { setDemo(v => !v); setAssembled(null); }} data-testid="preset-demo-toggle">{demo ? '데모 데이터 끄기' : '데모 데이터 사용(비워 둔 입력을 선언된 데모 fixture로 채움)'}</Button>
+                <Button size="sm" aria-pressed={demo} onClick={() => setDemo(v => !v)} data-testid="preset-demo-toggle">{demo ? '데모 데이터 끄기' : '데모 데이터 사용(비워 둔 입력을 선언된 데모 fixture로 채움)'}</Button>
                 {demo ? <p data-testid="preset-demo-on"><strong>데모 모드</strong>: 비워 둔 입력은 Core가 선언한 데모 fixture로 채워집니다. 결과는 production-ready가 아니며 문서에도 데모로 기록됩니다.</p> : null}
               </div>
               {errors.length ? <div role="alert" data-testid="preset-errors"><p className={styles.fieldErr}>Core가 입력을 거부했습니다({errors.length}건). 값은 자르거나 고치지 않았습니다.</p><DiagnosticList items={errors} /></div> : null}
               <div className={styles.fields} data-testid="preset-form">
                 {summary.editable.map(f => (
                   <FieldEditor key={f.key} c={f.constraints} label={f.label} path={f.key} idBase="preset" required={f.required} errors={fieldErrors}
-                    value={inputs[f.key]} onChange={v => { setInputs(s => ({...s, [f.key]: v})); setAssembled(null); }} />
+                    value={inputs[f.key]} onChange={v => setInputs(s => ({...s, [f.key]: v}))} />
                 ))}
                 {summary.overrides.map(o => (
                   <div key={o.bindingKey} className={styles.group} data-testid={`preset-override-${o.bindingKey}`}>
                     <p className={styles.constraint}>허용된 override: <code>{o.bindingKey}</code>. 비워 두면 프리셋 잠금값을 씁니다.</p>
-                    <Segmented label={`${o.bindingKey} override`} value={overrides[o.bindingKey] ?? ''} options={[{value: '', label: '잠금값'}, ...o.allowedValues.map(v => ({value: v, label: v}))]} onChange={v => { setOverrides(s => ({...s, [o.bindingKey]: v})); setAssembled(null); }} />
+                    <Segmented label={`${o.bindingKey} override`} value={overrides[o.bindingKey] ?? ''} options={[{value: '', label: '잠금값'}, ...o.allowedValues.map(v => ({value: v, label: v}))]} onChange={v => setOverrides(s => ({...s, [o.bindingKey]: v}))} />
                   </div>
                 ))}
               </div>
@@ -180,13 +160,14 @@ export function PresetDialog() {
           {assembled ? (
             <section className={styles.previewBox} style={{marginTop: 'var(--space-4)'}} aria-label="조립 결과" data-testid="preset-result">
               <div className={styles.previewHead}>
-                <span>assemblePreset 결과{assembled.out.demo ? ' · 데모 데이터' : ''}{fresh ? '' : ' · 입력이 바뀌어 오래된 결과'}</span>
+                <span data-testid="preset-result-label">assemblePreset 결과{assembled.out.demo ? ' · 데모 데이터' : ''}{fresh ? '' : errors.length || assembleErrors.length ? ' · 마지막 정상 결과(지금 입력은 오류라 반영되지 않았습니다)' : ' · 입력이 바뀌어 오래된 결과'}</span>
                 <Segmented label="미리보기 폭" value={String(device)} options={[{value: '1280', label: '1280'}, {value: '390', label: '390'}]} onChange={v => setDevice(Number(v) as 390 | 1280)} />
               </div>
               <p className={styles.status} style={{margin: 'var(--space-1) var(--space-3)'}}>글꼴을 받는 동안(첫 조립은 몇 초 걸릴 수 있음) 화면이 비어 보일 수 있습니다.</p>
-              <Frame html={assembled.out.html} device={device} />
+              <PreviewFrame html={assembled.out.html} device={device} title="프리셋 조립 미리보기" testId="preset-preview" />
             </section>
           ) : null}
+          {!assembled && (errors.length || assembleErrors.length) ? <p className={styles.note} role="status" data-testid="preset-preview-empty">아직 정상 미리보기가 없습니다. 위 오류를 고치고 다시 조립하면 이 자리에 나타납니다.</p> : null}
           {assembled ? (
             <div className={styles.note} style={{marginTop: 'var(--space-3)'}} data-testid="preset-review">
               <p><strong>검토</strong>: {STATUS_LABEL[assembled.out.review.status] ?? assembled.out.review.status} · {VISUAL_LABEL[assembled.out.review.visual] ?? assembled.out.review.visual}. 범위 판정은 <code>{assembled.out.review.envelope}</code>(입력이 선언된 제약 안이라는 뜻이며 이 입력의 시각 품질이 승인된 것은 아닙니다).</p>

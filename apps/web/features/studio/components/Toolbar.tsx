@@ -24,6 +24,7 @@ export function Toolbar() {
     <>
       <Button size="sm" onClick={close(() => api.withCore(() => api.openDialog({kind: 'template'})))}>템플릿 바꾸기</Button>
       <Button size="sm" onClick={close(() => api.withCore(() => api.openDialog({kind: 'preset'})))}>프리셋으로 시작</Button>
+      <Button size="sm" onClick={close(() => api.withCore(() => api.openDialog({kind: 'compose'})))}>내용으로 시작(조화 대안)</Button>
       <Button size="sm" onClick={close(() => api.withCore(() => api.openDialog({kind: 'import'})))}>JSON 가져오기</Button>
       <Button size="sm" disabled={!hasDoc} onClick={close(api.copyLink)}>링크 복사</Button>
       <Button size="sm" disabled={!hasDoc} onClick={close(() => api.requestAction({kind: 'reset'}))}>초기화</Button>

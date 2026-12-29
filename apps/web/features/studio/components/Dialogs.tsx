@@ -171,6 +171,7 @@ function TemplateDialog() {
 
 // 프리셋·재료 검색 패널은 대화상자가 열릴 때만 받는다(시작 번들에 넣지 않는다).
 const PresetDialog = lazy(() => import('../presets/PresetDialog').then(m => ({default: m.PresetDialog})));
+const ComposeDialog = lazy(() => import('../compose/ComposeDialog').then(m => ({default: m.ComposeDialog})));
 const DiscoverDialog = lazy(() => import('../presets/DiscoverDialog').then(m => ({default: m.DiscoverDialog})));
 
 export function Dialogs() {
@@ -181,6 +182,7 @@ export function Dialogs() {
   if (d.kind === 'import') return <ImportDialog />;
   if (d.kind === 'impact') return <ImpactDialog intent={d.intent} report={d.report} />;
   if (d.kind === 'preset') return <Suspense fallback={<p role="status">프리셋 패널을 불러오는 중입니다…</p>}><PresetDialog /></Suspense>;
+  if (d.kind === 'compose') return <Suspense fallback={<p role="status">내용으로 시작 패널을 불러오는 중입니다…</p>}><ComposeDialog /></Suspense>;
   if (d.kind === 'discover') return <Suspense fallback={<p role="status">재료 검색을 불러오는 중입니다…</p>}><DiscoverDialog /></Suspense>;
   return <TemplateDialog />;
 }
