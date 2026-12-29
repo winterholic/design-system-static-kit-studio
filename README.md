@@ -78,3 +78,6 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 
 ## Material V2 (설계)
 [Material System V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/MATERIAL-SYSTEM-V2.md)의 다면 검색, 점진적 상세 조회, 영역별 레시피/재료 교체, 실제 편집 지원 범위 표기를 연계한다. Strict/Flexible/Creative 별 source/Blueprint 경계를 준수하고 기존 편집 계약을 보존한다. 신규 구현/배포 미완료.
+
+## Curated Assembly Presets (설계)
+[Curated Presets](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/intelligence-v2/CURATED-PRESETS.md) 및 [Design Intelligence V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/DESIGN-INTELLIGENCE-V2.md): 소수 검수된 exact preset 선택 → 명시적 콘텐츠 입력 → 실제 preview/검증 → 기존 export/편집으로 이어지는 AI 없는 경로. Manual과 guided 경로 유지. 고정 선택, 허용 변경, 입력/품질 범위, fork/rollback을 명확히 표시한다. 현재 구현/운영 승인 미완료.
