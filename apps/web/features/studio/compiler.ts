@@ -267,6 +267,8 @@ export class StudioCompileManager {
   private readonly onCompile?: () => void;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private currentRequestId = 0;
+  // 첫 예약은 기다릴 입력이 아직 없어 디바운스 없이 바로 컴파일한다(문서를 연 직후의 첫 미리보기 지연). 이후 편집은 그대로 디바운스한다.
+  private firstScheduled = false;
   private inflight = new Map<string, Promise<CompileResult>>();
 
   constructor(core: Core | null = null, options?: {debounceMs?: number; compile?: CompileFn; engineVersion?: string; cache?: LRUCache<CompileResult>; onCompile?: () => void}) {
@@ -291,7 +293,9 @@ export class StudioCompileManager {
     this.clearTimer();
     const reqId = ++this.currentRequestId;
     const run = () => { void this.execute(doc, scheme, reqId, onResult); };
-    if (this.debounceMs <= 0) run();
+    const first = !this.firstScheduled;
+    this.firstScheduled = true;
+    if (first || this.debounceMs <= 0) run();
     else this.timer = setTimeout(() => { this.timer = null; run(); }, this.debounceMs);
   }
 
