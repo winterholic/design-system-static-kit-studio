@@ -1,6 +1,6 @@
 'use client';
 
-import {lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState} from 'react';
+import {lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type ComponentType} from 'react';
 import {computeBoot} from './boot';
 import {analyzeImpact, needsImpact} from './impact';
 import {loadCatalog, type Catalog} from './catalog';
@@ -23,8 +23,21 @@ import styles from './studio.module.css';
 import {STUDIO_PROBE} from './probe';
 
 // 편집하지 않는 대형 패널 및 다이얼로그 지연 로딩 (초기 JS 전송량 절감)
-const EditPane = lazy(() => import('./components/EditPane').then(m => ({default: m.EditPane})));
-const PreviewPane = lazy(() => import('./components/PreviewPane').then(m => ({default: m.PreviewPane})));
+// 작업대(편집창+미리보기)는 별도 청크다. 시작 화면은 문서가 없어 받지 않는다.
+// React.lazy 로 두면 첫 렌더가 반드시 Suspense 대체 화면을 한 번 거치고, React 가 대체 화면 뒤 내용 공개를 300ms 늦춘다(측정: docs/perf/runtime-2026-12-29.md).
+// 그래서 문서를 여는 시작에서는 Core와 같은 시점에 받아 두고, 둘 다 준비된 뒤에 부팅 상태를 넣는다. 다른 경로(시작 화면에서 문서 열기)는 로딩 문구를 거쳐 받는다.
+type Workbench = {EditPane: ComponentType; PreviewPane: ComponentType};
+let workbench: Workbench | null = null;
+let workbenchLoading: Promise<Workbench> | null = null;
+const loadWorkbench = (): Promise<Workbench> => {
+  workbenchLoading ??= Promise.all([import('./components/EditPane'), import('./components/PreviewPane'), import('./components/StructurePanel')])
+    .then(([e, p]) => (workbench = {EditPane: e.EditPane, PreviewPane: p.PreviewPane}), err => { workbenchLoading = null; throw err; });
+  return workbenchLoading;
+};
+/** 부팅에서 문서가 필요한가(저장된 작업, 옛 조립기 작업, URL 시작 인자, 공유 링크). 아니면 Core를 불러오지 않는다. */
+const bootNeedsCore = (parsed: ReturnType<typeof parseUrl>, stored: ReturnType<typeof readStored>, token: string | null) =>
+  stored.kind === 'saved' || stored.kind === 'legacy' || parsed.start !== null || parsed.problems.length > 0 || token !== null;
+
 const Dialogs = lazy(() => import('./components/Dialogs').then(m => ({default: m.Dialogs})));
 
 const OWN_TOKENS_KEY = 'winterholic-static-kit.studio.own-share-tokens';
@@ -44,6 +57,7 @@ const isTextTarget = (t: EventTarget | null) => {
 export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [coreReady, setCoreReady] = useState(false);
+  const [bench, setBench] = useState<Workbench | null>(workbench);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [compileCount, setCompileCount] = useState(0);
   const stateRef = useRef(state);
@@ -89,7 +103,7 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
     // 새로고침·뒤로 가기로 다시 연 것이면 저장된 작업이 이 세션의 원본이다. 링크를 새로 연 것(navigate)과 구분한다.
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const sameSession = nav?.type === 'reload' || nav?.type === 'back_forward';
-    const needsCore = stored.kind === 'saved' || stored.kind === 'legacy' || parsed.start !== null || parsed.problems.length > 0 || token !== null;
+    const needsCore = bootNeedsCore(parsed, stored, token);
     const finish = (shared: ShareDecoded | null) => {
       const boot = computeBoot(parsed, stored, {shared, sameSession});
       if (stored.kind === 'saved') knownSavedAt.current = (stored.data as {savedAt?: string} | null)?.savedAt ?? null;
@@ -107,9 +121,17 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
       return;
     }
     let live = true;
-    Promise.all([loadCore(), token ? decodeShare(token) : Promise.resolve(null)]).then(([, shared]) => { if (live) { setCoreReady(true); finish(shared); } });
+    // 작업대 청크 실패는 부팅을 막지 않는다(아래 effect가 작업대가 필요해질 때 다시 시도한다).
+    Promise.all([loadCore(), loadWorkbench().catch(() => null), token ? decodeShare(token) : Promise.resolve(null)]).then(([, bench, shared]) => { if (live) { if (bench) setBench(bench); setCoreReady(true); finish(shared); } });
     return () => { live = false; };
   }, [rememberToken]);
+
+  useEffect(() => {
+    if (state.phase !== 'ready' || bench) return;
+    let live = true;
+    loadWorkbench().then(b => { if (live) setBench(b); }, () => { /* 다음 phase 변화 때 다시 시도한다 */ });
+    return () => { live = false; };
+  }, [state.phase, bench]);
 
   useEffect(() => {
     if (coreReady) setCatalog(loadCatalog(getCore()));
@@ -372,12 +394,12 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
             <Toolbar />
             <Banners />
             {phase === 'start' ? <StartScreen assembleEnabled={assembleEnabled} /> : (
-              <Suspense fallback={<div className={styles.loadingPanel}><p className={styles.muted}>작업대를 불러오는 중입니다…</p></div>}>
+              bench ? (
                 <div className={styles.workspace} data-pane={view.pane}>
-                  <EditPane />
-                  <PreviewPane />
+                  <bench.EditPane />
+                  <bench.PreviewPane />
                 </div>
-              </Suspense>
+              ) : <div className={styles.loadingPanel}><p className={styles.muted}>작업대를 불러오는 중입니다…</p></div>
             )}
             <Suspense fallback={null}>
               <Dialogs />
