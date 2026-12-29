@@ -8,6 +8,7 @@ import {clampPath, nodeAt, pathExists} from './paths';
 import type {ImpactReport} from './impact';
 import {isDisposable} from './protect';
 import type {SharePayload} from './share';
+import type {PresetLink} from './presets/provenance';
 import type {Blueprint, Device, Diagnostic, Node, NodePath, OpResult, Origin, Pane, Picks, PreviewScheme, ScaleMode, StartRequest, Tab} from './types';
 
 // ---------------------------------------------------------------- 상태 타입
@@ -28,6 +29,10 @@ export type Dialog =
   | {kind: 'template'}
   | {kind: 'import'}
   | {kind: 'confirm'; action: PendingAction}
+  /** 프리셋으로 시작(목록·입력·조립 미리보기). 패널 코드는 이 대화상자가 열릴 때만 받는다. */
+  | {kind: 'preset'}
+  /** 정확한 재료 검색. 선택한 ref를 resolveSelection으로 확인한 뒤 적용한다. */
+  | {kind: 'discover'}
   /** 구 문서를 2.6.0 재료로 올리는 변경의 영향 요약. 확인해야 적용한다. */
   | {kind: 'impact'; intent: Intent; report: ImpactReport}
   | null;
@@ -55,6 +60,8 @@ export type StudioState = {
     notices: Notice[];
     storage: StorageStatus;
     recovery: Recovery | null;
+    /** 프리셋으로 연 문서의 출처. 템플릿·가져오기·공유 링크로 새 문서를 열면 null 이 된다. */
+    preset: PresetLink | null;
     /** 주소 해시에 작업을 담을 수 있는가. 문서가 너무 크면 false 이고 그 이유가 있다. */
     shareUrl: {ok: boolean; reason?: string};
     seq: number;
@@ -65,7 +72,7 @@ export type StudioState = {
 export const initialState: StudioState = {
   phase: 'loading',
   document: {doc: null, validity: {ok: false, errors: [], warnings: []}},
-  session: {origin: null, picked: {}, selection: [], undo: [], redo: [], modified: false, baseline: null, lastValid: null, compileErrors: [], error: null, warnings: [], notices: [], storage: {status: 'idle'}, recovery: null, shareUrl: {ok: true}, seq: 0},
+  session: {origin: null, picked: {}, selection: [], undo: [], redo: [], modified: false, baseline: null, lastValid: null, compileErrors: [], error: null, warnings: [], notices: [], storage: {status: 'idle'}, recovery: null, preset: null, shareUrl: {ok: true}, seq: 0},
   view: {tab: 'structure', pane: 'split', device: 1280, scaleMode: 'fit', scheme: 'document', dialog: null, focusRequest: null},
 };
 
@@ -89,12 +96,14 @@ export type Intent =
   | {kind: 'reset'; template?: string}
   | {kind: 'import'; text: string; upgrade?: boolean}
   | {kind: 'start'; request: StartRequest}
-  | {kind: 'openShared'; payload: SharePayload};
+  | {kind: 'openShared'; payload: SharePayload}
+  /** assemblePreset 이 낸 Blueprint 를 연다. 문서는 importBlueprint 가 다시 검증하고, 출처(link)는 세션에 붙는다. */
+  | {kind: 'startPreset'; blueprint: Blueprint; link: PresetLink};
 
 /** 2.6.0 문서의 색은 내부 팔레트에서만 온다. 외부(Coolors) 팔레트는 권리를 확인하지 못해 2.6.0 경로에 쓰지 않는다(docs/materials/audit.md §3). */
 const INTERNAL_COLOR = 'static-kit';
 /** 문서 전체를 새로 세우는 의도. 수정 여부와 기준 문서(baseline)를 새로 잡는다. */
-const FRESH = new Set<Intent['kind']>(['replaceTemplate', 'reset', 'import', 'start', 'openShared']);
+const FRESH = new Set<Intent['kind']>(['replaceTemplate', 'reset', 'import', 'start', 'openShared', 'startPreset']);
 export const DEFAULT_TEMPLATE = 'dashboard-overview';
 
 export type Context = {doc: Blueprint | null; origin: Origin; picked: Picks; selection: NodePath};
@@ -267,6 +276,8 @@ export function perform(ctx: Context, intent: Intent): Outcome {
       return keep(op(doc, 'importBlueprint', {blueprint: intent.text, upgrade: intent.upgrade === true, discard: true}), {origin: null, picked: {}, selection: []});
     case 'start':
       return startRequest(ctx, intent.request);
+    case 'startPreset':
+      return keep(op(doc, 'importBlueprint', {blueprint: intent.blueprint, discard: true}), {origin: null, picked: {}, selection: []});
     case 'openShared': {
       const {payload} = intent;
       return keep(op(doc, 'importBlueprint', {blueprint: payload.doc, discard: true}), {origin: payload.origin, picked: payload.picked, selection: [], modified: payload.modified});
@@ -298,6 +309,7 @@ export type BootState = {
   doc: Blueprint | null; origin: Origin; picked: Picks; selection: NodePath; modified: boolean;
   /** 저장된 기준 문서와 실행 취소 기록. 없으면 이전 규칙(수정 없는 문서만 기준으로 삼고 기록은 비운다)을 쓴다. */
   baseline?: Blueprint | null;
+  preset?: PresetLink | null;
   undo?: HistoryEntry[];
   redo?: HistoryEntry[];
   view: Partial<StudioState['view']>;
@@ -338,7 +350,7 @@ export function reducer(s: StudioState, a: Action): StudioState {
         ...s,
         phase: b.phase,
         document: {doc: b.doc, validity: validity(b.doc)},
-        session: {...s.session, origin: b.origin, picked: b.picked, selection: b.doc ? clampPath(b.doc, b.selection) : [], modified: b.modified, baseline, undo: b.undo ?? [], redo: b.redo ?? [], notices, recovery: b.recovery, storage: b.storage, seq},
+        session: {...s.session, origin: b.origin, picked: b.picked, selection: b.doc ? clampPath(b.doc, b.selection) : [], modified: b.modified, baseline, undo: b.undo ?? [], redo: b.redo ?? [], notices, recovery: b.recovery, storage: b.storage, preset: b.preset ?? null, seq},
         view: {...s.view, ...b.view},
       };
     }
@@ -361,7 +373,8 @@ export function reducer(s: StudioState, a: Action): StudioState {
         else undo = [...undo, {...prev, coalesceKey: a.coalesce, at: a.at}].slice(-HISTORY_LIMIT);
       }
       const next: Snapshot = {doc: res.doc, origin: out.origin, picked: out.picked, selection: out.selection, modified: out.modified ?? (fresh ? false : true), baseline: fresh ? res.doc : s.session.baseline};
-      return {...withDoc(s, next, {undo, redo: [], warnings: res.warnings, seq}), phase: 'ready'};
+      const preset = a.intent.kind === 'startPreset' ? a.intent.link : fresh ? null : s.session.preset;
+      return {...withDoc(s, next, {undo, redo: [], warnings: res.warnings, seq, preset}), phase: 'ready'};
     }
     case 'undo': {
       const entry = s.session.undo.at(-1);

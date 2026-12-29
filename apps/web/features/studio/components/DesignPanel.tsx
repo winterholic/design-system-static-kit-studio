@@ -91,6 +91,12 @@ export function DesignPanel() {
           : <Select id="d-palette" className={styles.field} label="팔레트" value={String(doc.palette)} onChange={value => api.edit({kind: 'setPalette', palette: value})} options={paletteOptions} />}
       </section>
 
+      <section className={styles.section} aria-labelledby="d-discover">
+        <h3 id="d-discover" className={styles.sectionTitle}>재료 검색</h3>
+        <p className={styles.muted}>이름·종류로 재료를 찾아 정확한 버전(ref)을 고릅니다. 이 문서에 반영할 수 있는지는 적용 전에 확인합니다.</p>
+        <Button size="sm" onClick={() => api.openDialog({kind: 'discover'})} data-testid="open-discover">재료 검색</Button>
+      </section>
+
       <section className={styles.section} aria-labelledby="d-mode">
         <h3 id="d-mode" className={styles.sectionTitle}>문서 색 모드</h3>
         <p className={styles.muted}>문서에 저장되고 내보내기 결과에 반영됩니다. 미리보기에서만 어둡게 보는 설정은 미리보기 위쪽에 따로 있습니다.</p>

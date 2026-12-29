@@ -65,7 +65,7 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
   // 이 세션이 마지막으로 읽었거나 쓴 저장 기록의 시각. 이것과 다른 기록이 저장소에 있으면 다른 탭이 쓴 것이다.
   const knownSavedAt = useRef<string | null>(null);
   // 마지막으로 저장한 상태. 바뀐 것이 없으면 다시 쓰지 않는다(화면을 떠날 때마다 오래된 상태로 덮어쓰는 일을 막는다).
-  const lastWritten = useRef<{doc: unknown; origin: unknown; picked: unknown; selection: unknown; modified: boolean; undo: unknown; redo: unknown; baseline: unknown} | null>(null);
+  const lastWritten = useRef<{doc: unknown; origin: unknown; picked: unknown; selection: unknown; modified: boolean; undo: unknown; redo: unknown; baseline: unknown; preset: unknown} | null>(null);
   // 이 세션이 주소에 쓴(또는 처음 받은) 해시 토큰들. 뒤로 가기·앞으로 가기로 생기는 해시 변경과 새 링크를 구별한다.
   // 주소 항목을 오가는 것도 fragment 이동이라 popstate 와 hashchange 가 같이 오므로 이벤트 종류로는 가를 수 없다.
   // 토큰 전체를 들고 있지 않고 지문만 둔다. 새로고침 뒤에도 옛 주소 항목으로 돌아갈 수 있어 sessionStorage 에 같이 남긴다.
@@ -181,20 +181,20 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
   // ---- 저장: 문서·출처·선택이 바뀌면 잠깐 모아 쓴다. 손상된 저장값이 있으면 사용자가 정할 때까지 덮어쓰지 않는다.
   // 다른 탭이 저장한 작업이 저장소에 있으면(버려도 되는 문서가 아니면) 덮어쓰지 않고 멈춘 뒤 사용자가 고르게 한다.
   const blocked = state.session.recovery !== null || state.session.storage.status === 'unavailable' || state.session.storage.status === 'conflict';
-  const {origin, picked, selection, modified, undo: undoStack, redo: redoStack, baseline} = state.session;
+  const {origin, picked, selection, modified, undo: undoStack, redo: redoStack, baseline, preset} = state.session;
   const persist = useCallback((force = false) => {
     const s = stateRef.current;
     if (s.phase !== 'ready' || !s.document.doc || s.session.recovery) return;
     if (!force && s.session.storage.status === 'conflict') return;
-    const now = {doc: s.document.doc, origin: s.session.origin, picked: s.session.picked, selection: s.session.selection, modified: s.session.modified, undo: s.session.undo, redo: s.session.redo, baseline: s.session.baseline};
+    const now = {doc: s.document.doc, origin: s.session.origin, picked: s.session.picked, selection: s.session.selection, modified: s.session.modified, undo: s.session.undo, redo: s.session.redo, baseline: s.session.baseline, preset: s.session.preset};
     const last = lastWritten.current;
-    if (!force && last && last.doc === now.doc && last.origin === now.origin && last.picked === now.picked && last.selection === now.selection && last.modified === now.modified && last.undo === now.undo && last.redo === now.redo && last.baseline === now.baseline) return;
+    if (!force && last && last.doc === now.doc && last.origin === now.origin && last.picked === now.picked && last.selection === now.selection && last.modified === now.modified && last.undo === now.undo && last.redo === now.redo && last.baseline === now.baseline && last.preset === now.preset) return;
     if (!force && !mayOverwriteStored(knownSavedAt.current, peekSaved())) {
       dispatch({type: 'storage', storage: {status: 'conflict', message: '다른 탭에서 이 문서를 저장했습니다. 이 탭의 내용으로 덮어쓰면 그 탭의 작업이 사라집니다.'}});
       return;
     }
     // 실행 취소 기록도 함께 저장한다. 새로고침 뒤에도 되돌릴 수 있다(web-audit B7).
-    const r = writeSaved({doc: now.doc, origin: now.origin, picked: now.picked, selection: now.selection, modified: now.modified}, {undo: now.undo, redo: now.redo, baseline: now.baseline});
+    const r = writeSaved({doc: now.doc, origin: now.origin, picked: now.picked, selection: now.selection, modified: now.modified, ...(now.preset ? {preset: now.preset} : {})}, {undo: now.undo, redo: now.redo, baseline: now.baseline});
     if (r.ok) { knownSavedAt.current = r.savedAt; lastWritten.current = now; }
     const status = r.ok ? 'saved' : 'error';
     if (s.session.storage.status !== status || (!r.ok && s.session.storage.message !== r.message)) dispatch({type: 'storage', storage: r.ok ? {status: 'saved', savedAt: r.savedAt} : {status: 'error', message: r.message}});
@@ -203,7 +203,7 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
     if (blocked || state.phase !== 'ready' || !doc) return;
     const timer = setTimeout(() => persist(), 250);
     return () => clearTimeout(timer);
-  }, [doc, origin, picked, selection, modified, undoStack, redoStack, baseline, blocked, state.phase, persist]);
+  }, [doc, origin, picked, selection, modified, undoStack, redoStack, baseline, preset, blocked, state.phase, persist]);
 
   // ---- 주소 동기화: 문서가 바뀌면 주소 해시(#d=)를 현재 문서로 다시 쓴다. replace 라서 history 항목이 늘지 않고,
   // 주소를 복사하면 다른 브라우저에서도 같은 작업이 열린다. 링크를 열지 말지 묻는 동안에는 링크의 해시를 그대로 둔다.

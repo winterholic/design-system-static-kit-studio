@@ -1,5 +1,6 @@
 // 브라우저 저장소(03-interfaces.md 5.3절). 새 키는 스키마 버전을 가지고, 옛 조립기 키는 처음 한 번 읽기만 한다.
 import type {Work} from './protect';
+import {isPresetLink, type PresetLink} from './presets/provenance';
 import type {Blueprint, NodePath, Origin, Picks} from './types';
 
 export const STORAGE_KEY = 'winterholic-static-kit.studio.v1';
@@ -15,7 +16,7 @@ export type SavedHistory = {undo: SavedSnapshot[]; redo: SavedSnapshot[]; baseli
 export type LiveSnapshot = {doc: Blueprint; origin: Origin; picked: Picks; selection: NodePath; modified: boolean; baseline: Blueprint | null; coalesceKey?: string; at: number};
 export type LiveHistory = {undo: LiveSnapshot[]; redo: LiveSnapshot[]; baseline: Blueprint | null};
 
-export type Saved = {schema: number; savedAt: string; doc: Blueprint; origin: Origin; picked: Picks; selection: NodePath; modified: boolean; history?: SavedHistory};
+export type Saved = {schema: number; savedAt: string; doc: Blueprint; origin: Origin; picked: Picks; selection: NodePath; modified: boolean; history?: SavedHistory; preset?: PresetLink};
 
 /** 새로고침 뒤에도 되돌릴 수 있게 저장하는 최근 단계 수와 크기(문자 수) 상한. 저장소는 도메인당 약 5MB를 다른 작업과 나눠 쓴다. */
 export const HISTORY_MAX_ENTRIES = 50;
@@ -183,7 +184,7 @@ export function clearSaved(): boolean {
 const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object' && !Array.isArray(x);
 const isStr = (x: unknown): x is string => typeof x === 'string';
 
-export type Parsed = {doc: unknown; origin: Origin; picked: Picks; selection: NodePath; modified: boolean; history: LiveHistory | null; problems: string[]} | {error: string};
+export type Parsed = {doc: unknown; preset: PresetLink | null; origin: Origin; picked: Picks; selection: NodePath; modified: boolean; history: LiveHistory | null; problems: string[]} | {error: string};
 
 /** 저장된 값의 모양을 확인한다. 문서 자체의 유효성은 Core(importBlueprint)가 판정한다. 나머지 필드는 어긋나면 기본값으로 대체하고 알린다. */
 export function parseSaved(data: unknown, opts: {history?: boolean} = {}): Parsed {
@@ -204,7 +205,12 @@ export function parseSaved(data: unknown, opts: {history?: boolean} = {}): Parse
     history = parseHistory(data.history);
     if (!history) problems.push('저장된 실행 취소 기록을 읽지 못해 기록 없이 엽니다.');
   }
-  return {doc: data.doc, origin, picked, selection, modified: data.modified === true, history, problems};
+  let preset: PresetLink | null = null;
+  if (data.preset !== undefined && data.preset !== null) {
+    if (isPresetLink(data.preset)) preset = data.preset;
+    else problems.push('프리셋 출처 정보를 읽지 못해 프리셋 표시 없이 엽니다.');
+  }
+  return {doc: data.doc, preset, origin, picked, selection, modified: data.modified === true, history, problems};
 }
 
 function parseOrigin(o: unknown): Origin {

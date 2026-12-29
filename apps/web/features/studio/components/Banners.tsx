@@ -2,6 +2,8 @@
 import type {Diagnostic} from '../types';
 import {useStudio} from '../context';
 import {Button} from '@/ui';
+import {useMemo} from 'react';
+import {presetScope, STATUS_LABEL, VISUAL_LABEL} from '../presets/provenance';
 import styles from '../studio.module.css';
 
 export function DiagnosticList({items, onJump}: {items: Diagnostic[]; onJump?: (d: Diagnostic) => boolean | void}) {
@@ -16,6 +18,29 @@ export function DiagnosticList({items, onJump}: {items: Diagnostic[]; onJump?: (
         </li>
       ))}
     </ul>
+  );
+}
+
+/** 프리셋에서 연 문서의 출처와 범위. 승인 여부는 Core manifest 가 말한 상태만 옮기고 "승인됨"으로 바꿔 쓰지 않는다. */
+function PresetNotice() {
+  const api = useStudio();
+  const link = api.state.session.preset, doc = api.state.document.doc, core = api.core;
+  const scope = useMemo(() => (link && doc && core ? presetScope(core, link, doc) : null), [link, doc, core]);
+  if (!link || !scope) return null;
+  const ref = `${link.presetRef.id}@${link.presetRef.revision}`;
+  const status = `${STATUS_LABEL[link.status] ?? link.status} · ${VISUAL_LABEL[link.visualReview] ?? link.visualReview}`;
+  return (
+    <section className={styles.banner} data-level={scope === 'outside' ? 'warning' : 'info'} data-testid="preset-notice" data-scope={scope} role="status" aria-labelledby="preset-notice-title">
+      <h3 id="preset-notice-title" className={styles.bannerTitle}>
+        {scope === 'outside' ? '프리셋 범위를 벗어남' : scope === 'content-only' ? '프리셋 콘텐츠를 수정함' : '프리셋으로 연 문서'}
+        {link.demo ? ' · 데모 데이터' : ''}
+      </h3>
+      <p>{link.title} <code>{ref}</code> · {status}</p>
+      {scope === 'unchanged' ? <p>입력 digest <code>{link.inputDigest.slice(0, 12)}</code> · 출력 digest <code>{link.outputDigest.slice(0, 12)}</code>. 글만 고치면 프리셋의 재료 선택이 유지됩니다.</p> : null}
+      {scope === 'content-only' ? <p>콘텐츠만 바뀌어 선택 재료는 프리셋 그대로입니다. 바꾼 내용이 프리셋의 입력 제약(길이·개수)을 지키는지는 다시 검증하지 않았고, 이 내용의 시각 품질은 검수를 받지 않았습니다.</p> : null}
+      {scope === 'outside' ? <p>구성·재료·테마가 프리셋과 달라져 이 문서에는 프리셋의 기술 검증과 검수 상태가 적용되지 않습니다. 출처 기록(<code>{link.inputDigest.slice(0, 12)}</code>)만 남습니다.</p> : null}
+      {link.demo ? <p>데모 fixture로 만든 문서입니다. 실제 서비스 콘텐츠가 아니며 production-ready가 아닙니다.</p> : null}
+    </section>
   );
 }
 
@@ -58,6 +83,7 @@ export function Banners() {
           </div>
         </section>
       ) : null}
+      <PresetNotice />
       {notices.map(n => (
         <section key={n.id} className={styles.banner} data-level={n.level} role={n.level === 'error' ? 'alert' : 'status'}>
           <p>{n.text}</p>

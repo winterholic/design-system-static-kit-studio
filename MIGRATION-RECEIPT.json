@@ -13,7 +13,7 @@
       51607471930
     ]
   },
-  "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
+  "coreSha256": "7238bdefaed1a25b74b5ef583d879fb1c8e9ee729827dffa7d1d6d62632dbe99",
   "acceptance": [
     "All existing specialist pages preserved: agent runs, civic, domains, expression, external/native studies, library, purpose recipes, spatial/timeline/topology/trade/visual/workspaces/study-compare; core editor/assemble state, shares, storage + external-entry handoffs; actual local render/availability/native endpoints, no cross-origin iframe; layout/content workbench links belong Layout"
   ],
@@ -82,7 +82,7 @@
     "fontPins": 6,
     "lockEntries": 69,
     "legacyCommonVersionCount": 65,
-    "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
+    "coreSha256": "7238bdefaed1a25b74b5ef583d879fb1c8e9ee729827dffa7d1d6d62632dbe99",
     "state": "SCOPED_INPUTS_VERIFIED_BUILD_PENDING"
   },
   "focusedUnit": {
@@ -105,7 +105,7 @@
         51607471930
       ]
     },
-    "coreSha256": "e895e00d22f049480aadb7315853fed3a525083c4f07f5606fab4e22a2bc4ba9",
+    "coreSha256": "7238bdefaed1a25b74b5ef583d879fb1c8e9ee729827dffa7d1d6d62632dbe99",
     "node": "22.24.0",
     "nodeBinarySha256": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e",
     "chromium": "158.0.8127.0",
@@ -140,5 +140,11 @@
     },
     "resetRecovery": "Prior cloud reset interrupted browser group after four passes/missing source. Exact source and pinned tools restored; fresh build/HTTP and every selected browser group rerun successfully, prior interruption report preserved.",
     "deployment": "No remote write, repo creation, publication or deployment."
+  },
+  "coreUpgrade": {
+    "date": "2026-12-29",
+    "packageVersion": "2.1.0",
+    "coreMainCommit": "12d03cc",
+    "note": "vendor/core.tgz was re-packed from Core main with npm pack to add ./presets, ./discovery, ./resolve, ./harmony, ./discovery-build. coreSha256 above is the digest of the new tarball."
   }
 }
