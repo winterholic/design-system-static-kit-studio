@@ -8,14 +8,15 @@
   },
   "scripts": {
     "sync-static": "node scripts/sync-static.mjs",
-    "predev": "npm run sync-static",
+    "build-discovery": "node scripts/build-discovery.mjs",
+    "predev": "npm run sync-static && npm run build-discovery",
     "dev": "next dev",
-    "prebuild": "npm run sync-static",
+    "prebuild": "npm run sync-static && npm run build-discovery",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:unit": "node --experimental-strip-types --experimental-loader ./features/studio/node-ts-loader.mjs --test lib/app-route.test.mjs lib/owner-url.test.mjs features/studio/share.unit.mjs features/studio/storage.unit.mjs features/studio/protect.unit.mjs features/studio/compiler.unit.mjs features/platform/assembly-warnings.unit.mjs"
+    "test:unit": "node --experimental-strip-types --experimental-loader ./features/studio/node-ts-loader.mjs --test lib/app-route.test.mjs lib/owner-url.test.mjs features/studio/share.unit.mjs features/studio/storage.unit.mjs features/studio/protect.unit.mjs features/studio/compiler.unit.mjs features/platform/assembly-warnings.unit.mjs features/studio/presets/provenance.unit.mjs"
   },
   "dependencies": {
     "@winterholic/design-system-static-kit": "file:../../vendor/core.tgz",

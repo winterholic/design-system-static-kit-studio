@@ -27,6 +27,7 @@ export function computeBoot(parsed: ParsedUrl, stored: Loaded, options: BootOpti
   let recovery: BootState['recovery'] = null, storage: BootState['storage'] = {status: 'idle'};
   let dialog: BootState['view']['dialog'] = null;
   let history: LiveHistory | null = null;
+  let preset: BootState['preset'] = null;
   let replaced = false;
 
   if (stored.kind === 'unavailable') {
@@ -40,7 +41,7 @@ export function computeBoot(parsed: ParsedUrl, stored: Loaded, options: BootOpti
       const r = core().edit.applyOp(null, 'importBlueprint', {blueprint: p.doc});
       if (!r.ok) recovery = {raw: stored.raw, reason: '저장된 문서가 검증을 통과하지 못했습니다: ' + summarize(r.errors)};
       else {
-        doc = r.doc; origin = p.origin; picked = p.picked; selection = p.selection; modified = p.modified;
+        doc = r.doc; origin = p.origin; picked = p.picked; selection = p.selection; modified = p.modified; preset = p.preset;
         if (p.history) history = p.history;
         for (const problem of p.problems) notices.push({level: 'warning', text: problem});
       }
@@ -69,7 +70,7 @@ export function computeBoot(parsed: ParsedUrl, stored: Loaded, options: BootOpti
         // 이 브라우저에 작업 중인 문서가 있으면 덮어쓰기 전에 묻는다. 확인 전에는 링크의 문서를 적용하지 않는다.
         dialog = {kind: 'confirm', action: {kind: 'shared', payload: {...incoming, doc: r.doc}}};
       } else {
-        doc = r.doc; origin = incoming.origin; picked = incoming.picked; selection = []; modified = incoming.modified;
+        doc = r.doc; origin = incoming.origin; picked = incoming.picked; selection = []; modified = incoming.modified; preset = null;
         replaced = true;
       }
     }
@@ -86,7 +87,7 @@ export function computeBoot(parsed: ParsedUrl, stored: Loaded, options: BootOpti
     } else {
       const out = perform({doc, origin, picked, selection}, {kind: 'start', request: parsed.start});
       if (out.res.ok) {
-        doc = out.res.doc; origin = out.origin; picked = out.picked; selection = out.selection; modified = false;
+        doc = out.res.doc; origin = out.origin; picked = out.picked; selection = out.selection; modified = false; preset = null;
         replaced = true;
       } else notices.push({level: 'error', text: 'URL로 요청한 시작 상태를 열 수 없어 적용하지 않았습니다.', details: out.res.errors});
     }
@@ -94,5 +95,5 @@ export function computeBoot(parsed: ParsedUrl, stored: Loaded, options: BootOpti
 
   // 문서를 이 부팅에서 바꿨다면 저장된 기록은 다른 문서의 것이다. 기록을 비우고 새 문서를 기준으로 삼는다.
   const restored = !replaced && history ? {baseline: history.baseline, undo: history.undo, redo: history.redo} : replaced ? {baseline: doc, undo: [], redo: []} : {};
-  return {phase: doc ? 'ready' : 'start', doc, origin, picked, selection, modified, ...restored, view: {...parsed.view, dialog}, notices, recovery, storage};
+  return {phase: doc ? 'ready' : 'start', doc, origin, picked, selection, modified, preset, ...restored, view: {...parsed.view, dialog}, notices, recovery, storage};
 }

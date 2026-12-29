@@ -1,5 +1,5 @@
 'use client';
-import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
+import {lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import {useStudio} from '../context';
 import type {Intent, PendingAction} from '../model';
 import type {ImpactReport} from '../impact';
@@ -9,7 +9,7 @@ import {Button, Checkbox, Input, Textarea} from '@/ui';
 import styles from '../studio.module.css';
 
 /** 네이티브 <dialog>(showModal): 뒤쪽을 비활성으로 만들고, 초점을 가두고, Esc로 닫는다. 닫으면 열기 전 초점으로 돌려 준다. */
-function Modal({title, onClose, children}: {title: string; onClose: () => void; children: ReactNode}) {
+export function Modal({title, onClose, children, className}: {title: string; onClose: () => void; children: ReactNode; className?: string}) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -19,7 +19,7 @@ function Modal({title, onClose, children}: {title: string; onClose: () => void; 
     return () => { if (before && document.contains(before)) before.focus(); };
   }, []);
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby={titleId} onCancel={e => { e.preventDefault(); onClose(); }}
+    <dialog ref={ref} className={className ? `${styles.dialog} ${className}` : styles.dialog} aria-labelledby={titleId} onCancel={e => { e.preventDefault(); onClose(); }}
       onClick={e => { if (e.target === ref.current) onClose(); }}>
       <div className={styles.dialogBody}>
         <h2 id={titleId} className={styles.dialogTitle}>{title}</h2>
@@ -169,6 +169,10 @@ function TemplateDialog() {
   );
 }
 
+// 프리셋·재료 검색 패널은 대화상자가 열릴 때만 받는다(시작 번들에 넣지 않는다).
+const PresetDialog = lazy(() => import('../presets/PresetDialog').then(m => ({default: m.PresetDialog})));
+const DiscoverDialog = lazy(() => import('../presets/DiscoverDialog').then(m => ({default: m.DiscoverDialog})));
+
 export function Dialogs() {
   const {state} = useStudio();
   const d = state.view.dialog;
@@ -176,5 +180,7 @@ export function Dialogs() {
   if (d.kind === 'confirm') return <ConfirmDialog action={d.action} />;
   if (d.kind === 'import') return <ImportDialog />;
   if (d.kind === 'impact') return <ImpactDialog intent={d.intent} report={d.report} />;
+  if (d.kind === 'preset') return <Suspense fallback={<p role="status">프리셋 패널을 불러오는 중입니다…</p>}><PresetDialog /></Suspense>;
+  if (d.kind === 'discover') return <Suspense fallback={<p role="status">재료 검색을 불러오는 중입니다…</p>}><DiscoverDialog /></Suspense>;
   return <TemplateDialog />;
 }
