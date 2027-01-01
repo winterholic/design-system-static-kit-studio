@@ -84,3 +84,9 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 
 ## Performance V2 연계 (2026-12-29, 설계)
 [Performance Architecture V2](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/PERFORMANCE-ARCHITECTURE-V2.md) · [Studio Runtime](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/performance-v2/STUDIO-RUNTIME.md). PF2-05–08: profile existing debounce/cache first; lazy exact dependency loading, optional Worker, latest revision, cleanup, incremental/full compile parity and local backup. No separate backend/DB. 기존 기능과 실제 품질 유지, static-first/local-first, 별도 backend/DB 기본 도입 금지. 제품 구현 및 성능 검증/배포 미완료.
+
+## Material-first Presentation 연계 (2027-01-01)
+
+[Material-first Presentation 공통 실행 규약](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/MATERIAL-SYSTEM-V2.md)의 해당 owner 실행 범위 및 MPP-00~06을 적용한다. 재료 선택기·검색·교체에서는 P1 단독 실물, 상세에서 P2 상태/변형과 P3 맥락, 편집 결과에서는 P4 전체 화면을 구분한다. 선택기에서 전체 페이지를 작게 축소해 부품을 대신하지 않는다. 각 owner의 승인된 artifact와 동일 exact ref/fixture/digest를 사용하며 선택→비교→조립→실제 preview→export를 검증한다. 신규 Core release를 받는 것에 그치지 않고 UI에서 실제 선택 가능해야 한다. legacy 주소·기존 문서 재현을 유지한다.
+
+사용자 승인 방향에 따른 P0 공개 게이트이며, 구현·실측·시각 승인·배포 완료를 의미하지 않는다.
