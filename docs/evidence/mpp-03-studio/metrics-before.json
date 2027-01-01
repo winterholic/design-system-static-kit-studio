@@ -1,0 +1,97 @@
+{
+ "label": "before",
+ "when": "2027-01-01T17:16:16.553Z",
+ "scenarios": {},
+ "studioEditor": {
+  "load": {
+   "requests": 23,
+   "transferBytes": 956844,
+   "js": 951240,
+   "images": 0,
+   "imageBytes": 0,
+   "fonts": 0
+  },
+  "afterOpen": {
+   "requests": 0,
+   "transferBytes": 0,
+   "js": 0,
+   "images": 0,
+   "imageBytes": 0,
+   "fonts": 0
+  },
+  "totalAfterOpen": {
+   "requests": 23,
+   "transferBytes": 956844,
+   "js": 951240,
+   "images": 0,
+   "imageBytes": 0,
+   "fonts": 0
+  },
+  "imgsInList": 0,
+  "iframes": 1
+ },
+ "swapStep": {
+  "load": {
+   "requests": 12,
+   "transferBytes": 213488,
+   "js": 160668,
+   "images": 1,
+   "imageBytes": 16017,
+   "fonts": 0
+  },
+  "afterOpen": {
+   "requests": 1,
+   "transferBytes": 1106,
+   "js": 0,
+   "images": 0,
+   "imageBytes": 0,
+   "fonts": 0
+  },
+  "totalAfterOpen": {
+   "requests": 13,
+   "transferBytes": 214594,
+   "js": 160668,
+   "images": 1,
+   "imageBytes": 16017,
+   "fonts": 0
+  },
+  "imgsInList": 0,
+  "iframes": 0
+ },
+ "chunks": {
+  "count": 34,
+  "totalRaw": 4357662,
+  "top": [
+   {
+    "file": "1a4jt-vy51j4g.js",
+    "raw": 2290220,
+    "gzip": 640535
+   },
+   {
+    "file": "1u3p08o333pj1.js",
+    "raw": 789100,
+    "gzip": 209593
+   },
+   {
+    "file": "39_j1bdzreq0m.js",
+    "raw": 229288,
+    "gzip": 71762
+   },
+   {
+    "file": "2gkwz_54yjacr.js",
+    "raw": 174685,
+    "gzip": 57597
+   },
+   {
+    "file": "1kto4gk5c7e25.js",
+    "raw": 169320,
+    "gzip": 46308
+   },
+   {
+    "file": "0cz1d0mv5g_q7.js",
+    "raw": 112594,
+    "gzip": 39473
+   }
+  ]
+ }
+}
