@@ -1,0 +1,1643 @@
+{
+ "schemaVersion": "1.0.0",
+ "rulesRevision": "mpp-2",
+ "items": [
+  {
+   "ref": "base-component:button-control",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 81,
+    "height": 40
+   },
+   "intrinsic": {
+    "width": 129,
+    "height": 88
+   },
+   "safeInset": 24,
+   "asset": "/specimens/fc1e3438aacba927d34c.webp",
+   "assetSha256": "fc1e3438aacba927d34c8f1a31a4bb180e56235128e1d17eae4025867d1bcb63",
+   "inputDigest": "b9dfee7719f00ede",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:card-surface",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 141
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 190
+   },
+   "safeInset": 24,
+   "asset": "/specimens/f70fabcfb6bfc968e907.webp",
+   "assetSha256": "f70fabcfb6bfc968e907a85606fd4b592b76dfd446b5fcfeae6cb1863f2852b4",
+   "inputDigest": "ade5982824e342c3",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:data-table",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 85
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 134
+   },
+   "safeInset": 24,
+   "asset": "/specimens/cd700698377d2eb34a7b.webp",
+   "assetSha256": "cd700698377d2eb34a7baa5f9ac20842e6a7b7c5752553fed3836d8f696e1f30",
+   "inputDigest": "7fcd83d5871e137a",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:feedback-message",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 55
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 103
+   },
+   "safeInset": 24,
+   "asset": "/specimens/08583b12a7d8613c16cf.webp",
+   "assetSha256": "08583b12a7d8613c16cf1c5e2606f4b1cd99b8cbd7e2f0ab4557e16321fb1972",
+   "inputDigest": "d3520020729db266",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:input-control",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 93
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 141
+   },
+   "safeInset": 24,
+   "asset": "/specimens/c47a92e710804e8a44f8.webp",
+   "assetSha256": "c47a92e710804e8a44f87188ba62f6295b49eaa061d38608750e18d0684d2f45",
+   "inputDigest": "caf1acd5942b308a",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:modal-dialog",
+   "role": "P1",
+   "sizingPolicy": "contextual",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 768,
+    "height": 480
+   },
+   "intrinsic": {
+    "width": 768,
+    "height": 480
+   },
+   "safeInset": 24,
+   "asset": "/specimens/8e2c283b6fd7f8230375.webp",
+   "assetSha256": "8e2c283b6fd7f82303758d2cadc2bfc92719a7b10be10bd14bf3b67e8522d12b",
+   "inputDigest": "94bbea5e8d3408e5",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:navigation-menu",
+   "role": "P1",
+   "sizingPolicy": "horizontal",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1040,
+    "height": 40
+   },
+   "intrinsic": {
+    "width": 1088,
+    "height": 88
+   },
+   "safeInset": 24,
+   "asset": "/specimens/ce12081743963690bcf4.webp",
+   "assetSha256": "ce12081743963690bcf4ec83ff7e2083aa0b5e94ceec951143eabae487ca5d9b",
+   "inputDigest": "bc1fe0eaed5d2ea8",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:select-control",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 75
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 124
+   },
+   "safeInset": 24,
+   "asset": "/specimens/413a2ee0df3990ef9f37.webp",
+   "assetSha256": "413a2ee0df3990ef9f37a340a37298fe4611b99ae43b58310d27a6413226b808",
+   "inputDigest": "c517e28b5e00c87b",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:tabs-control",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 73
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 122
+   },
+   "safeInset": 24,
+   "asset": "/specimens/300faded01c939c6a039.webp",
+   "assetSha256": "300faded01c939c6a0394bd4c455c7720620905141eddcfd03059fe51a76cb66",
+   "inputDigest": "bbab5bcf5fcf8b93",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "base-component:tooltip",
+   "role": "P1",
+   "sizingPolicy": "contextual",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 164,
+    "height": 81
+   },
+   "intrinsic": {
+    "width": 213,
+    "height": 130
+   },
+   "safeInset": 24,
+   "asset": "/specimens/439f8f17b7e87c4748df.webp",
+   "assetSha256": "439f8f17b7e87c4748dfa969bb1c16ff951993ec63b1bfc95b2d6c6af0f40e8f",
+   "inputDigest": "30dbffcdad1fe36d",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:actions",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 296,
+    "height": 44
+   },
+   "intrinsic": {
+    "width": 345,
+    "height": 92
+   },
+   "safeInset": 24,
+   "asset": "/specimens/cbb221002114f08554e6.webp",
+   "assetSha256": "cbb221002114f08554e6b219d1166a07c5905f77c796a4f5ef0914844335b838",
+   "inputDigest": "b6c0450d973a2122",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:aside",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:aside 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:bento",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:bento 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:breadcrumb",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 90,
+    "height": 18
+   },
+   "intrinsic": {
+    "width": 138,
+    "height": 66
+   },
+   "safeInset": 24,
+   "asset": "/specimens/6c4f0210cb97b9de87c4.webp",
+   "assetSha256": "6c4f0210cb97b9de87c4d48fbddecc8f8c81bef619dd87f2f6881d08dc721ce2",
+   "inputDigest": "327b8c975564e1fa",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:button-control",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 81,
+    "height": 40
+   },
+   "intrinsic": {
+    "width": 129,
+    "height": 88
+   },
+   "safeInset": 24,
+   "asset": "/specimens/fc1e3438aacba927d34c.webp",
+   "assetSha256": "fc1e3438aacba927d34c8f1a31a4bb180e56235128e1d17eae4025867d1bcb63",
+   "inputDigest": "a80127ff7f783b5a",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:buy-box",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 270
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 318
+   },
+   "safeInset": 24,
+   "asset": "/specimens/74490a28c64129ce8e86.webp",
+   "assetSha256": "74490a28c64129ce8e86ceab1a68cbd6bc30d3e9cef91058db5f86f137a1fe19",
+   "inputDigest": "9b837316be587049",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:calendar",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 625
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 673
+   },
+   "safeInset": 24,
+   "asset": "/specimens/6088d2ba60b077990aac.webp",
+   "assetSha256": "6088d2ba60b077990aac974c908a363497109e284d743c6f535ae673e11cef82",
+   "inputDigest": "7ab4b831541afcf3",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:card-surface",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 141
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 190
+   },
+   "safeInset": 24,
+   "asset": "/specimens/f70fabcfb6bfc968e907.webp",
+   "assetSha256": "f70fabcfb6bfc968e907a85606fd4b592b76dfd446b5fcfeae6cb1863f2852b4",
+   "inputDigest": "396a2a163d3dd083",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:card",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 108
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 156
+   },
+   "safeInset": 24,
+   "asset": "/specimens/74b74635b5fe4bf7eeed.webp",
+   "assetSha256": "74b74635b5fe4bf7eeed8049c35639055951bdb17facd4cfa34630bf6c9dc50a",
+   "inputDigest": "132cedda8659f684",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:chart",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 657
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 706
+   },
+   "safeInset": 24,
+   "asset": "/specimens/64a7d590fae620584f2f.webp",
+   "assetSha256": "64a7d590fae620584f2f3fd6a6bc09cd024eace1b7dc175c2bc62e88f5c5df18",
+   "inputDigest": "62162a19a04e91d1",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:chat",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 202
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 251
+   },
+   "safeInset": 24,
+   "asset": "/specimens/decf14348778774f845d.webp",
+   "assetSha256": "decf14348778774f845df9ca8201e04a3e7f724359d9bef580a2a470c7a8a706",
+   "inputDigest": "ecdab264d52c795e",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:code",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 125
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 173
+   },
+   "safeInset": 24,
+   "asset": "/specimens/463810679d1425a71bcc.webp",
+   "assetSha256": "463810679d1425a71bccbdef52e98b47f185645340cc98a1c7e30ec74522f692",
+   "inputDigest": "d58302d9986148cc",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:cta",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 212
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 212
+   },
+   "safeInset": 0,
+   "asset": "/specimens/1133db89c7246f6282d3.webp",
+   "assetSha256": "1133db89c7246f6282d366602be0ab87b2b89417e041a01adadf2930fa484cda",
+   "inputDigest": "692914cb03d9f98c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:data-table",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 85
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 134
+   },
+   "safeInset": 24,
+   "asset": "/specimens/cd700698377d2eb34a7b.webp",
+   "assetSha256": "cd700698377d2eb34a7baa5f9ac20842e6a7b7c5752553fed3836d8f696e1f30",
+   "inputDigest": "59ae69816efa4027",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:divider",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 1
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 49
+   },
+   "safeInset": 24,
+   "asset": "/specimens/1b43eea162b71b221cb5.webp",
+   "assetSha256": "1b43eea162b71b221cb5398cee333a0e5d3f9f7b586feb5b656bf6db15d283a1",
+   "inputDigest": "dd77b74597b293e2",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:empty-state",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 560,
+    "height": 406
+   },
+   "intrinsic": {
+    "width": 608,
+    "height": 454
+   },
+   "safeInset": 24,
+   "asset": "/specimens/71f4274ece6eb6bf2574.webp",
+   "assetSha256": "71f4274ece6eb6bf2574f62bc36ecac298c3da7b964bc263dc5080ccbe4c07f2",
+   "inputDigest": "3107faa87ce612c8",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:faq",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 202
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 251
+   },
+   "safeInset": 24,
+   "asset": "/specimens/841f4008f636680ba809.webp",
+   "assetSha256": "841f4008f636680ba8090326cf26b2ed43208b84cbc2b9880a1f74276a819a33",
+   "inputDigest": "8a72e827e448da1e",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:feature-list",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 156
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 157
+   },
+   "safeInset": 0,
+   "asset": "/specimens/16a8bc92e1cba8bb5be1.webp",
+   "assetSha256": "16a8bc92e1cba8bb5be127289f04b8a2f1ea588b7be60c67cb158a4f998ee054",
+   "inputDigest": "a2e6725650711382",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:feedback-message",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 55
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 103
+   },
+   "safeInset": 24,
+   "asset": "/specimens/08583b12a7d8613c16cf.webp",
+   "assetSha256": "08583b12a7d8613c16cf1c5e2606f4b1cd99b8cbd7e2f0ab4557e16321fb1972",
+   "inputDigest": "84714a9a3f271b5d",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:filter-bar",
+   "role": "P1",
+   "sizingPolicy": "horizontal",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1040,
+    "height": 44
+   },
+   "intrinsic": {
+    "width": 1088,
+    "height": 92
+   },
+   "safeInset": 24,
+   "asset": "/specimens/ae2f297dce5ed6442276.webp",
+   "assetSha256": "ae2f297dce5ed64422769df5e36236b9bbb690f2a6757d0b50505716e2e85277",
+   "inputDigest": "453800b40ced82ee",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:form",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 271
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 319
+   },
+   "safeInset": 24,
+   "asset": "/specimens/45c17acf1c6ee7278ff3.webp",
+   "assetSha256": "45c17acf1c6ee7278ff3f8311f8b32033912046db007426ded3910a69c90fca2",
+   "inputDigest": "eb0c5795302ab0d0",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:gallery",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 270
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 318
+   },
+   "safeInset": 24,
+   "asset": "/specimens/be45a91d41e8890578d5.webp",
+   "assetSha256": "be45a91d41e8890578d5d026147da9aee783db0aecb91d1cb12a7a383eb3709f",
+   "inputDigest": "21c8aa38a4ed3e67",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:grid",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:grid 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:hero",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 310
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 310
+   },
+   "safeInset": 0,
+   "asset": "/specimens/4714a9df9febe6404aef.webp",
+   "assetSha256": "4714a9df9febe6404aef0f6437ad263caa62aab80022b3129d6f50dec6c26840",
+   "inputDigest": "41026d1e2b69701e",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:input-control",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 93
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 141
+   },
+   "safeInset": 24,
+   "asset": "/specimens/c47a92e710804e8a44f8.webp",
+   "assetSha256": "c47a92e710804e8a44f87188ba62f6295b49eaa061d38608750e18d0684d2f45",
+   "inputDigest": "7748c4c3826b5318",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:kanban",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 368
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 416
+   },
+   "safeInset": 24,
+   "asset": "/specimens/32d1ffe37add8f419108.webp",
+   "assetSha256": "32d1ffe37add8f41910814ba283d2cfa047b733a9f4bc0bec820384fbc55b9d6",
+   "inputDigest": "63d9a63657cf2d09",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:lane",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:lane 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: kanban 안의 레인"
+  },
+  {
+   "ref": "component:links",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 205
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 253
+   },
+   "safeInset": 24,
+   "asset": "/specimens/3a0806150f0473cdfe34.webp",
+   "assetSha256": "3a0806150f0473cdfe34080ee0de354b8acc979808a159925efc753e8c5ea469",
+   "inputDigest": "edd1a7c74c45716d",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:list",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 165
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 214
+   },
+   "safeInset": 24,
+   "asset": "/specimens/f2745cc877cf6f069c6c.webp",
+   "assetSha256": "f2745cc877cf6f069c6c6b1b859be3f496b58f9a0b65dcbc55e82ab63e6b0c72",
+   "inputDigest": "3a3cf7d8858057e1",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:logo-cloud",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 123
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 123
+   },
+   "safeInset": 0,
+   "asset": "/specimens/89dc814d4b685cc3a25a.webp",
+   "assetSha256": "89dc814d4b685cc3a25af88e109f952f84ed0d57493b5d88c53bb2d82323bc29",
+   "inputDigest": "859a20224f6d982c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:master-detail",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:master-detail 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:media",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 391
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 440
+   },
+   "safeInset": 24,
+   "asset": "/specimens/2d55388894119690d891.webp",
+   "assetSha256": "2d55388894119690d8916b836915a28a9d41dc153af44aa904e9a9c12fdd1b53",
+   "inputDigest": "3b6fedcf657b6c1d",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:menu",
+   "role": "P1",
+   "sizingPolicy": "vertical",
+   "display": "tall",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 300,
+    "height": 160
+   },
+   "intrinsic": {
+    "width": 348,
+    "height": 209
+   },
+   "safeInset": 24,
+   "asset": "/specimens/d9dd441a9b37663cf222.webp",
+   "assetSha256": "d9dd441a9b37663cf222ea9f9689d4a83df9618bab05893d9af6c3d872f9c5e5",
+   "inputDigest": "25c78d592aa7017e",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:metric",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 156
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 204
+   },
+   "safeInset": 24,
+   "asset": "/specimens/cfa6e52d2a01d370af6d.webp",
+   "assetSha256": "cfa6e52d2a01d370af6dddbdc2535e85ba1a96d2b47f84443832929b3ad50d6c",
+   "inputDigest": "67840e3650bd71c1",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:modal-dialog",
+   "role": "P1",
+   "sizingPolicy": "contextual",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 768,
+    "height": 480
+   },
+   "intrinsic": {
+    "width": 768,
+    "height": 480
+   },
+   "safeInset": 24,
+   "asset": "/specimens/8e2c283b6fd7f8230375.webp",
+   "assetSha256": "8e2c283b6fd7f82303758d2cadc2bfc92719a7b10be10bd14bf3b67e8522d12b",
+   "inputDigest": "4c09402b4b27af15",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:navigation-menu",
+   "role": "P1",
+   "sizingPolicy": "horizontal",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1040,
+    "height": 40
+   },
+   "intrinsic": {
+    "width": 1088,
+    "height": 88
+   },
+   "safeInset": 24,
+   "asset": "/specimens/ce12081743963690bcf4.webp",
+   "assetSha256": "ce12081743963690bcf4ec83ff7e2083aa0b5e94ceec951143eabae487ca5d9b",
+   "inputDigest": "2cb8f9354a7ca2b0",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:notice",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 83
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 132
+   },
+   "safeInset": 24,
+   "asset": "/specimens/ecef7a6b2ae26daf98c7.webp",
+   "assetSha256": "ecef7a6b2ae26daf98c76d44feaa74fde21c62261e5a1ff89659513aa192c962",
+   "inputDigest": "a7257a0dbabeb298",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:page-header",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 121
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 121
+   },
+   "safeInset": 0,
+   "asset": "/specimens/77e5339773e0964b8237.webp",
+   "assetSha256": "77e5339773e0964b8237d7f40b57bbdd5dfaab4b34d4c1a94e15ac6c5166376b",
+   "inputDigest": "2430e074f9a883af",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:pagination",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 326,
+    "height": 40
+   },
+   "intrinsic": {
+    "width": 374,
+    "height": 88
+   },
+   "safeInset": 24,
+   "asset": "/specimens/595114a5e89ee7f336c3.webp",
+   "assetSha256": "595114a5e89ee7f336c3e90dac79eb33d2df2594cce65387858340458783523e",
+   "inputDigest": "124d4d2c6d5cbb4b",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:plan",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:plan 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: pricing 안의 요금제 한 칸"
+  },
+  {
+   "ref": "component:pricing",
+   "role": "P1",
+   "sizingPolicy": "section",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1200,
+    "height": 367
+   },
+   "intrinsic": {
+    "width": 1200,
+    "height": 368
+   },
+   "safeInset": 0,
+   "asset": "/specimens/65a516743690797bf194.webp",
+   "assetSha256": "65a516743690797bf194d3caea71f3fed0e7124a2dad32c235b445d92c783887",
+   "inputDigest": "c6819606dfd5ce3c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:progress",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 124
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 173
+   },
+   "safeInset": 24,
+   "asset": "/specimens/aaf58a99aa1d33c10d9d.webp",
+   "assetSha256": "aaf58a99aa1d33c10d9d496bc3a8e2ca22c82ea7ecfb605a569119cbff209b32",
+   "inputDigest": "de15decdd0cbf8ee",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:properties",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 244
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 292
+   },
+   "safeInset": 24,
+   "asset": "/specimens/1f530b3c6ba7e33e45a3.webp",
+   "assetSha256": "1f530b3c6ba7e33e45a3e80577d504271cc2b18372428f4e641e9c7d7201d649",
+   "inputDigest": "d6de6d29ff19fc5f",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:prose",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 134
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 183
+   },
+   "safeInset": 24,
+   "asset": "/specimens/6b5b71641f704b23ea67.webp",
+   "assetSha256": "6b5b71641f704b23ea679ad6b329ebf4f0ec95a916ce7302621eecce78ac6aa7",
+   "inputDigest": "304b73853803d21c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:quote",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 167
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 215
+   },
+   "safeInset": 24,
+   "asset": "/specimens/beff361ccea2164a743f.webp",
+   "assetSha256": "beff361ccea2164a743f17ce418fa55b979231403151d4c09aca73a2310677eb",
+   "inputDigest": "d516de32ad256b4c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:reel",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:reel 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:reviews",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 257
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 306
+   },
+   "safeInset": 24,
+   "asset": "/specimens/10397acdae5808066c48.webp",
+   "assetSha256": "10397acdae5808066c48ceb97d8bd45173eb8784c66c76d7fbee094c7f97730a",
+   "inputDigest": "74c982f966e5410c",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:section",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:section 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:select-control",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 75
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 124
+   },
+   "safeInset": 24,
+   "asset": "/specimens/413a2ee0df3990ef9f37.webp",
+   "assetSha256": "413a2ee0df3990ef9f37a340a37298fe4611b99ae43b58310d27a6413226b808",
+   "inputDigest": "ccb31c45550aebe3",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:skeleton",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 142
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 190
+   },
+   "safeInset": 24,
+   "asset": "/specimens/c8532acbf921e60d5d0b.webp",
+   "assetSha256": "c8532acbf921e60d5d0b5468d0e3fa955715dfcde9dc0e985e198c8d41dd63b1",
+   "inputDigest": "485ba67b62d3bba0",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:split",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:split 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:stepper",
+   "role": "P1",
+   "sizingPolicy": "horizontal",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1040,
+    "height": 32
+   },
+   "intrinsic": {
+    "width": 1088,
+    "height": 80
+   },
+   "safeInset": 24,
+   "asset": "/specimens/6dcd1fc2eded0a6659e9.webp",
+   "assetSha256": "6dcd1fc2eded0a6659e96b000cb3dc95bba71e303c7b24572fb9859fcae51546",
+   "inputDigest": "680aac57c0ef61e7",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:steps",
+   "role": "P1",
+   "sizingPolicy": "horizontal",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 1040,
+    "height": 95
+   },
+   "intrinsic": {
+    "width": 1088,
+    "height": 144
+   },
+   "safeInset": 24,
+   "asset": "/specimens/aa8c04313bea55b8cc02.webp",
+   "assetSha256": "aa8c04313bea55b8cc021e6da2b9324013c40569d7c2f181c73e795d70325713",
+   "inputDigest": "bf24e41c7813e943",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:summary",
+   "role": "P1",
+   "sizingPolicy": "field",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 400,
+    "height": 178
+   },
+   "intrinsic": {
+    "width": 448,
+    "height": 227
+   },
+   "safeInset": 24,
+   "asset": "/specimens/8790f047138284c78b98.webp",
+   "assetSha256": "8790f047138284c78b980743dff3097aa3cc0607c3f1a400f337c3a8decb4699",
+   "inputDigest": "3e37072344875849",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:tab",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:tab 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: tabs 안의 탭 패널"
+  },
+  {
+   "ref": "component:table",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 257
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 306
+   },
+   "safeInset": 24,
+   "asset": "/specimens/ca663630d039c1ebd279.webp",
+   "assetSha256": "ca663630d039c1ebd2798380d4bfca0278224084f6fb4d14b68d2f395ee0d7ee",
+   "inputDigest": "3f4757fb414dbd44",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:tabs-control",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 73
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 122
+   },
+   "safeInset": 24,
+   "asset": "/specimens/300faded01c939c6a039.webp",
+   "assetSha256": "300faded01c939c6a0394bd4c455c7720620905141eddcfd03059fe51a76cb66",
+   "inputDigest": "15823768e7f69a4a",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:tabs",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:tabs 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
+  },
+  {
+   "ref": "component:tags",
+   "role": "P1",
+   "sizingPolicy": "compact",
+   "display": "compact",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 203,
+    "height": 41
+   },
+   "intrinsic": {
+    "width": 251,
+    "height": 90
+   },
+   "safeInset": 24,
+   "asset": "/specimens/fa3fc80c25a92dd43774.webp",
+   "assetSha256": "fa3fc80c25a92dd43774ed0e02e7a67eccb32ea1bae8c2a0433fd75fee28c4b9",
+   "inputDigest": "31c14d9118da130e",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:task",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:task 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: kanban 레인 안의 작업 카드"
+  },
+  {
+   "ref": "component:team",
+   "role": "P1",
+   "sizingPolicy": "wide",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 960,
+    "height": 197
+   },
+   "intrinsic": {
+    "width": 1008,
+    "height": 246
+   },
+   "safeInset": 24,
+   "asset": "/specimens/a213df584990beb7651d.webp",
+   "assetSha256": "a213df584990beb7651dae1fdfbc2c088e84e6c09b1bc82dbad2ad03a082389f",
+   "inputDigest": "895f4bbb038d0a8f",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:timeline",
+   "role": "P1",
+   "sizingPolicy": "panel",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 640,
+    "height": 162
+   },
+   "intrinsic": {
+    "width": 688,
+    "height": 211
+   },
+   "safeInset": 24,
+   "asset": "/specimens/1626bff64f948afc1231.webp",
+   "assetSha256": "1626bff64f948afc1231a68a5d6f0a92c3a2fae4b4fdfff41424752f0a49059c",
+   "inputDigest": "f763f9762bee1f94",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "component:toc",
+   "role": "P1",
+   "mode": "light",
+   "status": "unsupported",
+   "rulesRevision": "mpp-2",
+   "reason": "component:toc 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: anchor 섹션이 2개 이상 있어야 성립하는 목차"
+  },
+  {
+   "ref": "component:tooltip",
+   "role": "P1",
+   "sizingPolicy": "contextual",
+   "display": "medium",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 164,
+    "height": 81
+   },
+   "intrinsic": {
+    "width": 213,
+    "height": 130
+   },
+   "safeInset": 24,
+   "asset": "/specimens/439f8f17b7e87c4748df.webp",
+   "assetSha256": "439f8f17b7e87c4748dfa969bb1c16ff951993ec63b1bfc95b2d6c6af0f40e8f",
+   "inputDigest": "b8919b0c820baed6",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:bold",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 571
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 620
+   },
+   "safeInset": 24,
+   "asset": "/specimens/d36598d566106925c93f.webp",
+   "assetSha256": "d36598d566106925c93f2fbf4548a0a54571d98a77e907e31aad8820ba1b9b32",
+   "inputDigest": "512add7c77a3d688",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:corporate-formal",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 575
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 624
+   },
+   "safeInset": 24,
+   "asset": "/specimens/a5857d2d34f0eeaa9d63.webp",
+   "assetSha256": "a5857d2d34f0eeaa9d6317b1c9ebcb415df9591b6cfde4be0483bc908696ad7c",
+   "inputDigest": "44012a7d50ed7b8a",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:dense-enterprise",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 555
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 604
+   },
+   "safeInset": 24,
+   "asset": "/specimens/7abea6214dd47e41f353.webp",
+   "assetSha256": "7abea6214dd47e41f353e14c55f9b6294a5221d0a6292454b5e7a119712c1344",
+   "inputDigest": "dbecc6c0ab176ede",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:editorial",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 567
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 616
+   },
+   "safeInset": 24,
+   "asset": "/specimens/a61755d42d8d7ff428af.webp",
+   "assetSha256": "a61755d42d8d7ff428af5ed2a5b7d0b7c313d8e3bbbfdd411ddaab3c9d93e5ea",
+   "inputDigest": "53b679ed5782b3d6",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:elevated-material",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 571
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 620
+   },
+   "safeInset": 24,
+   "asset": "/specimens/4aa8cdee4ff482c9d53e.webp",
+   "assetSha256": "4aa8cdee4ff482c9d53e9663c488f45be0a606ed940a767809101bc05d281878",
+   "inputDigest": "658bfa65c6eeb413",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:expressive",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 583
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 632
+   },
+   "safeInset": 24,
+   "asset": "/specimens/0a6bcd603fff0e85d113.webp",
+   "assetSha256": "0a6bcd603fff0e85d113ca3907662d55a2a70c7ac88244835c2fe31c367090e9",
+   "inputDigest": "4af85d88d0fe940d",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:glass",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 575
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 624
+   },
+   "safeInset": 24,
+   "asset": "/specimens/95e89844aed21a0e673a.webp",
+   "assetSha256": "95e89844aed21a0e673a12484c733a8064c191be265d7aab1be56beea02d8694",
+   "inputDigest": "e8abc39134ba17cf",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:luxury",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 583
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 632
+   },
+   "safeInset": 24,
+   "asset": "/specimens/7f51af39db69fc82b2d4.webp",
+   "assetSha256": "7f51af39db69fc82b2d487eb285404c1dd736a9841c173a204c3803100c5d47a",
+   "inputDigest": "5733f8a0e3131efa",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:outline-precise",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 563
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 612
+   },
+   "safeInset": 24,
+   "asset": "/specimens/b55325d3810fd91a468b.webp",
+   "assetSha256": "b55325d3810fd91a468bb5c4eee9752107d7a5f52f3d48021649797cc5fe3b92",
+   "inputDigest": "db8c19ab6eda5d31",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:quiet",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 567
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 616
+   },
+   "safeInset": 24,
+   "asset": "/specimens/9982e03de3d9cef06c0e.webp",
+   "assetSha256": "9982e03de3d9cef06c0ec05ebd45862b76e3473352cb7424d711d7d8f937e9e4",
+   "inputDigest": "6df721fadee5859b",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:soft",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 575
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 624
+   },
+   "safeInset": 24,
+   "asset": "/specimens/7175f90e4e7da02ea6fc.webp",
+   "assetSha256": "7175f90e4e7da02ea6fc96ede5f006cf2560c2af82fb237d5cda23c5976134af",
+   "inputDigest": "4c6d368dd70297d7",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  },
+  {
+   "ref": "family:tonal-layered",
+   "role": "P1",
+   "sizingPolicy": "system",
+   "display": "wide",
+   "mode": "light",
+   "subjectBounds": {
+    "width": 880,
+    "height": 583
+   },
+   "intrinsic": {
+    "width": 928,
+    "height": 632
+   },
+   "safeInset": 24,
+   "asset": "/specimens/88f9a4dd0870553d303f.webp",
+   "assetSha256": "88f9a4dd0870553d303fda627953696ee16b60aa954f2aa6d268d90c37430d3e",
+   "inputDigest": "2fb7c8df9c50f7da",
+   "rulesRevision": "mpp-2",
+   "status": "generated"
+  }
+ ]
+}

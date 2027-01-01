@@ -19,5 +19,6 @@ export default {
       ...(app==='qa'?[{key:'X-Robots-Tag',value:'noindex, nofollow'}]:[])]},
     {source:'/previews/:key([0-9a-f]{32}).svg',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
     {source:'/chart-catalog-previews/:key([0-9a-f]{64}).svg',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
+    {source:'/specimens/:key([0-9a-f]{20}).webp',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
   ];},
 };
