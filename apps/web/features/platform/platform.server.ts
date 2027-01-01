@@ -39,7 +39,7 @@ export const assembleDesign = (request: AssembleRequest): Envelope<AssembleValue
   recordCompile('assembleDesign');
   const result = call<AssembleValue>('assembleDesign', request, {include: WEB_INCLUDE});
   if (result.ok) previewCache.set(key, result);
-  else if (!result.errors.some(error => error.code === 'INTERNAL' || error.code === 'SERVICE_MISSING')) probeCache.set(key, {ok: false, reason: result.errors.map(error => error.message).join(' ')});
+  else if (!result.errors.some(error => error.code === 'INTERNAL' || error.code === 'SERVICE_MISSING')) probeCache.set(key, {ok: false, reason: uniqueMessages(result.errors)});
   return result;
 };
 
@@ -157,6 +157,9 @@ export function typographyControls(typeSystem: string, contexts: string[]): Typo
   });
 }
 
+/** Core 가 같은 문장의 오류를 후보마다 되풀이해 내도 한 번만 보인다(방향 선택 화면에서 같은 AXIS_BAN 이 5번 나열되던 것). */
+const uniqueMessages = (errors: {message: string}[]) => [...new Set(errors.map(e => e.message))].join(' ');
+
 /** 선택지 시험용 조립: 거부 여부와 이유만 남기고(본문은 버린다) 같은 요청은 서버 프로세스 안의 상한 있는 캐시를 거친다. */
 export function probeDesign(request: AssembleRequest, {retainOutput = false} = {}): {ok: true} | {ok: false; reason: string} {
   const req = {...request, candidates: 1} as Record<string, unknown>;
@@ -183,7 +186,7 @@ export function probeDesign(request: AssembleRequest, {retainOutput = false} = {
   // output only for a live interactive cache miss; ordinary probes stay compact.
   const r = call<AssembleValue>('assembleDesign', req, {include: retainOutput ? WEB_INCLUDE : []});
   if (retainOutput && r.ok) recentAssemblies.record(key, r);
-  const out = r.ok ? {ok: true as const} : {ok: false as const, reason: r.errors.map(e => e.message).join(' ')};
+  const out = r.ok ? {ok: true as const} : {ok: false as const, reason: uniqueMessages(r.errors)};
   if (r.ok || !r.errors.some(error => error.code === 'INTERNAL' || error.code === 'SERVICE_MISSING')) probeCache.set(key, out);
   return out;
 }
