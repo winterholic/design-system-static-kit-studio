@@ -56,7 +56,10 @@ test('내용 입력 → 오류 안내와 마지막 정상 미리보기 유지 �
   expect(await srcdoc(page)).not.toContain('정적 데모');
   await warnings.getByTestId('issue-fix').filter({hasText: '모든 행을 문서에 두기'}).click();
   await settle(page);
-  await expect(page.getByTestId('compose-warnings')).toHaveCount(0);
+  // Core 2.2.0 부터 content.actions 를 주지 않으면 W_ACTION_DEFAULT 를 낸다(2.1.0 에는 없던 경고). 이 폼에는 행동 입력 칸이 없으므로 그 한 건만 남고, 고친 두 경고는 사라져야 한다.
+  await expect(page.getByTestId('compose-warnings')).toContainText('W_ACTION_DEFAULT');
+  await expect(page.getByTestId('compose-warnings')).not.toContainText('W_TABLE_PAGED');
+  await expect(page.getByTestId('compose-warnings')).not.toContainText('W_FOOTER_DEFAULT');
   // 앱 자체 문구에는 제작 메타("정적 데모")가 없다(미리보기 iframe 안은 결과물이다).
   expect(await page.locator('dialog').innerText()).not.toContain('정적 데모');
   const before = await srcdoc(page);

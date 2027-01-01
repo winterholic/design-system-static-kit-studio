@@ -6,19 +6,19 @@ import {useNav} from './use-assemble-nav';
 import {studioOptionQuery} from './studio-device-state.mjs';
 import {completeOptionBatch, splitOptionBatches, createVisibleOptionQueue, optionVerdictForScope, pendingOptionVerdict, settleOptionVerdict, settleVisibleOptionVerdict} from './studio-option-verdict.mjs';
 
-type SwapSelectProps = {id: string; label: string; param: string; value: string; options: SelectOption[]; placeholder?: string; hint?: string; className?: string; validateBeforeSelect?: boolean};
+type SwapSelectProps = {id: string; label: string; param: string; value: string; options: SelectOption[]; placeholder?: string; hint?: string; className?: string; validateBeforeSelect?: boolean; listNote?: string};
 
 export function SwapSelect({validateBeforeSelect = false, ...props}: SwapSelectProps) {
   // Unvalidated domain/icon controls need no verdict state, request queue or effects.
   return validateBeforeSelect ? <ValidatedSwapSelect {...props} /> : <BasicSwapSelect {...props} />;
 }
 
-function BasicSwapSelect({id, label, param, value, options, placeholder, hint, className}: Omit<SwapSelectProps, 'validateBeforeSelect'>) {
+function BasicSwapSelect({id, label, param, value, options, placeholder, hint, className, listNote}: Omit<SwapSelectProps, 'validateBeforeSelect'>) {
   const nav = useNav();
-  return <Select id={id} data-verdict-status="ready" label={label} hint={hint} value={value} options={options} placeholder={placeholder} onChange={v => nav.set({[param]: v || null})} className={className} />;
+  return <Select id={id} data-verdict-status="ready" label={label} hint={hint} value={value} options={options} placeholder={placeholder} listNote={listNote} onChange={v => nav.set({[param]: v || null})} className={className} />;
 }
 
-function ValidatedSwapSelect({id, label, param, value, options, placeholder, hint, className}: Omit<SwapSelectProps, 'validateBeforeSelect'>) {
+function ValidatedSwapSelect({id, label, param, value, options, placeholder, hint, className, listNote}: Omit<SwapSelectProps, 'validateBeforeSelect'>) {
   const nav = useNav();
   const params = useSearchParams();
   const query = useMemo(() => studioOptionQuery(params.toString()), [params]);
@@ -112,6 +112,6 @@ function ValidatedSwapSelect({id, label, param, value, options, placeholder, hin
   const statusHint = currentVerdict.status === 'checking' || (currentVerdict?.status === 'pending' && currentVerdict.sequence > 0)
     ? '현재 선택 조합으로 Core가 선택지를 확인하고 있습니다.'
     : currentVerdict?.status === 'failed' ? 'Core 판정을 완료하지 못했습니다. 목록을 다시 열어 재시도하세요.' : hint;
-  return <Select id={id} data-verdict-status={currentVerdict?.status ?? 'ready'} label={label} hint={statusHint} value={value} options={selectedOptions} placeholder={placeholder} onOpen={visibleQueue ? visibleQueue.reopen : validate} onOptionsInView={visibleQueue ? validateVisible : undefined} onChange={v => nav.set({[param]: v || null})} className={className} />;
+  return <Select id={id} data-verdict-status={currentVerdict?.status ?? 'ready'} label={label} hint={statusHint} value={value} options={selectedOptions} placeholder={placeholder} listNote={listNote} onOpen={visibleQueue ? visibleQueue.reopen : validate} onOptionsInView={visibleQueue ? validateVisible : undefined} onChange={v => nav.set({[param]: v || null})} className={className} />;
 }
 

@@ -16,6 +16,8 @@ import {STEPS, STEP_LABEL, changePurpose, chartListInput, purposeContentReady, p
 import {assembleDesign, domainContextsForPurpose, material, materials, platformReady, probeDesign, purposeFamilies, recommend} from '@/features/platform/platform.server';
 import {renderSrc, encodeRequest, MAX_REQUEST_TOKEN} from '@/features/platform/render-url';
 import {LAYOUT_PAGE_PATTERN} from '@/features/platform/material-library.mjs';
+import {P1_STATUS, specimenState} from '@/features/studio/specimen-index.mjs';
+import specimenIndex from '@/specimens/index.json';
 import {PURPOSES, purposeOf, shortId} from '@/features/platform/labels';
 import type {AssembleRequest, Candidate, Material} from '@/features/platform/types';
 import styles from '@/features/platform/platform.module.css';
@@ -23,6 +25,13 @@ import styles from '@/features/platform/platform.module.css';
 export const metadata = {title: '조립 | Studio', description: '페이지 유형을 고르고 디자인 방향, 후보, 재료를 바꿔 가며 실행 가능한 코드로 조립합니다.'};
 type Props = {searchParams: Promise<Record<string, string | string[] | undefined>>};
 const text = (r: {reason?: string}[] | undefined) => (r ?? []).map(x => x.reason).filter(Boolean) as string[];
+/** 실물(P1) 견본을 아직 만들지 않은 종류는 P3/P4 그림으로 대신하지 않고 목록 위에 한 줄로 밝힌다. */
+const pending = (kind: string) => (P1_STATUS[kind]?.ready === false ? '실물 견본 준비 중 · 이 종류는 이름만 보입니다' : undefined);
+/** 고르는 값이 곧 exact ref(`material.id`)다. 견본은 같은 ref 의 독립 실물만 쓰고, 단독 선택 단위가 아닌 재료는 이유를 보인다. */
+const withSpecimens = (kind: string) => materials(kind).map(m => {
+  const st = specimenState(specimenIndex as never, m.id);
+  return {value: shortId(m.id), label: m.label, ...(st.state === 'ready' ? {specimen: {src: st.src, w: st.w, h: st.h}} : {specimenNote: st.state === 'contextual' ? `단독 견본 없음 · 맥락 전용: ${st.reason}` : '실물 견본이 아직 없습니다'})};
+});
 const label = (id: string | null | undefined) => (id ? material(id)?.label ?? shortId(id) : '자동');
 function StepBar({state}: {state: AssembleState}) {
   const at = STEPS.indexOf(state.step);
@@ -189,13 +198,14 @@ function DirectionStep({state, here}: StepProps) {
     <section aria-labelledby="dir-title">
       <h2 className="section-title" id="dir-title">어떤 분위기로 만들까요?</h2>
       <p className="prose">{purpose.label}에 어울리는 스타일 맥락을 추천 순서로 보여 줍니다. 방향을 고르면 모서리, 그림자, 모션, 셸이 함께 정해집니다.</p>
+      <p className={styles.meta} data-testid="direction-example-note">아래 그림은 방향 자체가 아니라 그 방향을 적용한 전체 화면 예시입니다. 방향의 실물 견본은 준비 중입니다.</p>
       <ul className={styles.grid} data-cols="3" data-testid="direction-grid">
         {ranked.map(r => {
           const request = {...requestOf({...state, style: shortId(r.id)})!, candidates: 1};
           const probe = probeDesign(request);
           return (
             <li key={r.id} className={styles.cell} data-style={shortId(r.id)}>
-              {probe.ok ? <Thumb src={renderSrc(request)} title={`${label(r.id)} 방향`} /> : <p className="note">{probe.reason}</p>}
+              {probe.ok ? <Thumb src={renderSrc(request)} title={`${label(r.id)} 방향을 적용한 전체 화면 예시`} /> : <p className="note">{probe.reason}</p>}
               <h3>{label(r.id)}</h3>
               <p className={styles.meta}>{((material(r.id)?.mood as string[] | undefined) ?? []).join(' · ')}</p>
               <ul className={styles.reasons}>{(text(r.reasons).length ? text(r.reasons).slice(0, 2) : [`${purpose.label}의 맥락(${purpose.context})에 맞는 스타일입니다.`]).map(t => <li key={t}>{t}</li>)}</ul>
@@ -262,7 +272,7 @@ function SwapStep({state, here}: StepProps) {
     return {value: id, label: m.label};
   });
   const contextOptions = choices('style-context');
-  const componentOptions = choices('base-component');
+  const componentOptions = withSpecimens('base-component');
   const stateOptions = choices('state-pattern');
   const spacingOptions = materials('spacing').map(m => {
     const density = typeof m.density === 'string' ? m.density : shortId(m.id);
@@ -271,7 +281,7 @@ function SwapStep({state, here}: StepProps) {
   const iconOptions = materials('icon').map(m => ({value: shortId(m.id), label: m.label, disabled: true, reason: 'Core assembleDesign 요청에는 아이콘 영역 선택 필드가 없어 결과에 반영할 수 없습니다.'}));
   const materialOptions = {
     palette: choices('palette'), set: choices('subtoken-set'), type: choices('type-system'),
-    family: choices('family'), surface: choices('surface'), motion: choices('motion'),
+    family: withSpecimens('family'), surface: choices('surface'), motion: choices('motion'),
     background: choices('background'), media: choices('media'),
   };
   return (
@@ -289,34 +299,34 @@ function SwapStep({state, here}: StepProps) {
         </div>} controls={<div className={`${styles.controls} ${styles.studioSwapControls}`} data-testid="swap-controls" data-style-scope="studio-swap">
           <fieldset className={styles.studioControlGroup}><legend>색상·타이포그래피</legend>
           {/* Defer candidate checks until a control opens; palettes are viewport-prioritized in every context. */}
-          <SwapSelect id="s-palette" label="팔레트" param="palette" value={state.palette ?? ''} placeholder="추천에 맡김" options={materialOptions.palette} validateBeforeSelect />
-          <SwapSelect id="s-set" label="서브토큰 세트" param="set" value={state.set ?? ''} placeholder="추천에 맡김" options={materialOptions.set} className={styles.studioSetControl} validateBeforeSelect />
-          <SwapSelect id="s-type" label="타이포 시스템" param="type" value={state.type ?? ''} placeholder="추천에 맡김" options={materialOptions.type} validateBeforeSelect />
+          <SwapSelect id="s-palette" label="팔레트" param="palette" value={state.palette ?? ''} placeholder="추천에 맡김" options={materialOptions.palette} validateBeforeSelect  listNote={pending('palette')} />
+          <SwapSelect id="s-set" label="서브토큰 세트" param="set" value={state.set ?? ''} placeholder="추천에 맡김" options={materialOptions.set} className={styles.studioSetControl} validateBeforeSelect  listNote={pending('subtoken-set')} />
+          <SwapSelect id="s-type" label="타이포 시스템" param="type" value={state.type ?? ''} placeholder="추천에 맡김" options={materialOptions.type} validateBeforeSelect  listNote={pending('type-system')} />
           <ul className={styles.chips} aria-label="색 모드">{(['light', 'dark'] as const).map(m => <li key={m}><StudioDeviceLink href={here({mode: m})} prefetch={false} aria-current={(state.mode ?? 'light') === m ? 'true' : undefined}>{m === 'dark' ? '다크' : '라이트'}</StudioDeviceLink></li>)}</ul>
           </fieldset>
           <fieldset className={styles.studioControlGroup}><legend>페이지 구조·컴포넌트</legend>
           <SwapSelect id="s-domain-context" label="제품 맥락" param="domainContext" value={state.domainContext ?? ''}
             options={[{value: '', label: '페이지 유형 기본값'}, ...domainContextsForPurpose(purpose.id).map(domain => ({value: domain.id, label: domain.label}))]} />
           <SwapSelect id="s-family" label="컴포넌트 패밀리" param="family" value={state.family ?? ''} placeholder="추천에 맡김" hint={state.component ? undefined : '컴포넌트를 함께 고르면 미리보기에 반영됩니다.'} options={materialOptions.family} validateBeforeSelect />
-          <SwapSelect id="s-style-context" label="디자인 맥락" param="style" value={state.style ?? ''} placeholder="Core 추천" options={contextOptions} validateBeforeSelect />
-          <SwapSelect id="s-layout" label="레이아웃" param="layout" value={state.layout ?? ''} placeholder="Core 추천" options={layoutOptions} validateBeforeSelect />
+          <SwapSelect id="s-style-context" label="디자인 맥락" param="style" value={state.style ?? ''} placeholder="Core 추천" options={contextOptions} validateBeforeSelect  listNote={pending('style-context')} />
+          <SwapSelect id="s-layout" label="레이아웃" param="layout" value={state.layout ?? ''} placeholder="Core 추천" options={layoutOptions} validateBeforeSelect  listNote={pending('layout')} />
           <SwapSelect id="s-component" label="컴포넌트" param="component" value={state.component ?? ''} placeholder="Core 추천" options={componentOptions} validateBeforeSelect />
           </fieldset>
           <fieldset className={styles.studioControlGroup}><legend>표면·동작·상태</legend>
-          <SwapSelect id="s-surface" label="표면" param="surface" value={state.surface ?? ''} placeholder="방향에 맡김" options={materialOptions.surface} validateBeforeSelect />
-          <SwapSelect id="s-motion" label="모션" param="motion" value={state.motion ?? ''} placeholder="방향에 맡김" options={materialOptions.motion} validateBeforeSelect />
-          <SwapSelect id="s-background" label="배경" param="background" value={state.background ?? ''} placeholder="방향에 맡김" options={materialOptions.background} validateBeforeSelect />
-          <SwapSelect id="s-media" label="미디어" param="media" value={state.media ?? ''} placeholder="방향에 맡김" options={materialOptions.media} validateBeforeSelect />
-          <SwapSelect id="s-state-pattern" label="상태 패턴" param="state" value={state.state ?? ''} placeholder="Core 추천" options={stateOptions} validateBeforeSelect />
+          <SwapSelect id="s-surface" label="표면" param="surface" value={state.surface ?? ''} placeholder="방향에 맡김" options={materialOptions.surface} validateBeforeSelect  listNote={pending('surface')} />
+          <SwapSelect id="s-motion" label="모션" param="motion" value={state.motion ?? ''} placeholder="방향에 맡김" options={materialOptions.motion} validateBeforeSelect  listNote={pending('motion')} />
+          <SwapSelect id="s-background" label="배경" param="background" value={state.background ?? ''} placeholder="방향에 맡김" options={materialOptions.background} validateBeforeSelect  listNote={pending('background')} />
+          <SwapSelect id="s-media" label="미디어" param="media" value={state.media ?? ''} placeholder="방향에 맡김" options={materialOptions.media} validateBeforeSelect  listNote={pending('media')} />
+          <SwapSelect id="s-state-pattern" label="상태 패턴" param="state" value={state.state ?? ''} placeholder="Core 추천" options={stateOptions} validateBeforeSelect  listNote={pending('state-pattern')} />
           </fieldset>
           <fieldset className={styles.studioControlGroup}><legend>배치·밀도</legend>
           <ul className={styles.chips} aria-label="렌더링 버전"><li><StudioDeviceLink href={here({renderRevision: undefined})} prefetch={false} aria-current={state.renderRevision === undefined ? 'true' : undefined}>기존 렌더링</StudioDeviceLink></li>{RENDER_REVISIONS.map((revision:string)=><li key={revision}><StudioDeviceLink href={here({renderRevision: revision})} prefetch={false} aria-current={state.renderRevision === revision ? 'true' : undefined}>{revision==='responsive-1'?'반응형 개정판':revision==='responsive-2'?'템플릿 품질 개선판':revision==='responsive-3'?'이미지 구도 개선판':'KPI 추세선 개선판'}</StudioDeviceLink></li>)}</ul>
-          <SwapSelect id="s-shell" label="셸" param="shell" value={state.shell ?? ''} placeholder="방향에 맡김" options={axisOptions('shell')} validateBeforeSelect />
-          <SwapSelect id="s-width" label="폭" param="width" value={state.width ?? ''} placeholder="방향에 맡김" options={axisOptions('width')} validateBeforeSelect />
-          <SwapSelect id="s-density" label="간격 토큰·밀도" param="density" value={state.density ?? ''} placeholder="방향에 맡김" options={spacingOptions} validateBeforeSelect />
+          <SwapSelect id="s-shell" label="셸" param="shell" value={state.shell ?? ''} placeholder="방향에 맡김" options={axisOptions('shell')} validateBeforeSelect  listNote={pending('axis-value')} />
+          <SwapSelect id="s-width" label="폭" param="width" value={state.width ?? ''} placeholder="방향에 맡김" options={axisOptions('width')} validateBeforeSelect  listNote={pending('axis-value')} />
+          <SwapSelect id="s-density" label="간격 토큰·밀도" param="density" value={state.density ?? ''} placeholder="방향에 맡김" options={spacingOptions} validateBeforeSelect  listNote={pending('spacing')} />
           </fieldset>
           <fieldset className={styles.studioControlGroup}><legend>추가 재료</legend>
-          <SwapSelect id="s-icon-area" label="아이콘 영역" param="icon" value="" placeholder="Core 연결 대기" options={iconOptions} />
+          <SwapSelect id="s-icon-area" label="아이콘 영역" param="icon" value="" placeholder="Core 연결 대기" options={iconOptions}  listNote={pending('icon')} />
           </fieldset>
         </div>} />
     </section>

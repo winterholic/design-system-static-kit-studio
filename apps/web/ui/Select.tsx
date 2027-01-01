@@ -3,7 +3,7 @@ import {memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState
 import {createPortal} from 'react-dom';
 import {Field, describedBy, useFieldIds, type FieldChrome} from './Field';
 import {cx} from './cx';
-import {sameSelectPlacement, groupSelectOptions} from './select-layout.mjs';
+import {sameSelectPlacement, groupSelectOptions, specimenSize} from './select-layout.mjs';
 import styles from './ui.module.css';
 
 export type SelectOption = {
@@ -22,6 +22,10 @@ export type SelectOption = {
   immutable?: boolean;
   /** Pending/failed transport is distinct from an actual Core rejection. */
   verdictState?: string;
+  /** P1 단독 실물 견본(CSS px 크기). 행에 비례를 지켜 놓는다. 전체 페이지 그림은 여기에 쓰지 않는다. */
+  specimen?: {src: string; w: number; h: number};
+  /** 견본이 없을 때 그 자리를 채우는 정직한 빈 상태(예: 단독 선택 단위가 아님). specimen 과 함께 쓰지 않는다. */
+  specimenNote?: string;
 };
 
 // Memoized rows isolate hover/focus updates and partial Core verdict changes.
@@ -29,10 +33,11 @@ const SelectRow = memo(function SelectRow({option:o,index,id,active,selected,onA
   option:SelectOption; index:number; id:string; active:boolean; selected:boolean; onActivate:(i:number)=>void; onCommit:(i:number)=>void;
 }) {
   return (<div id={id} role="option" aria-selected={selected} aria-disabled={o.disabled || undefined} data-value={o.value} data-option-verdict={o.verdictState}
-                className={cx(styles.option, active && styles.activeOption, o.disabled && styles.disabledOption)} title={o.reason}
+                className={cx(styles.option, active && styles.activeOption, o.disabled && styles.disabledOption, (o.specimen || o.specimenNote) && styles.optionRich)} title={o.reason}
                 onMouseMove={() => {if (!active) onActivate(index);}} onMouseDown={e => e.preventDefault()} onClick={() => onCommit(index)}>
                 <span className={styles.optionText}>
                   <span>{o.label}</span>
+                  {o.specimen ? <span className={styles.specimenStage} data-specimen="ready"><img src={o.specimen.src} alt="" loading="lazy" decoding="async" className={styles.specimenImg} style={{width: specimenSize(o.specimen.w, o.specimen.h).width, aspectRatio: specimenSize(o.specimen.w, o.specimen.h).aspect}} /></span> : o.specimenNote ? <span className={styles.specimenEmpty} data-specimen="empty">{o.specimenNote}</span> : null}
                   {o.disabled && (o.reasonCode || o.reason) ? <span className={styles.optionSub}>{o.verdictState === 'pending' ? '확인 대기' : o.verdictState === 'failed' ? '확인 실패 · 다시 열기' : '쓸 수 없음'}{o.reasonCode ? ` · ${o.reasonCode}` : ''}</span> : o.hint ? <span className={styles.optionSub}>{o.hint}</span> : null}
                 </span>
                 {selected ? <span className={styles.tick} aria-hidden="true" /> : null}
@@ -51,7 +56,9 @@ type Placement = {mode: 'sheet'} | {mode: 'popover'; top?: number; bottom?: numb
  * 열림: ↑↓ 이동, Home·End 처음·끝, PageUp·PageDown 열 칸 이동, Enter·Space 선택, Esc 닫기(선택 취소), Tab은 선택 없이 닫고 다음으로 넘어간다.
  * 초점은 열고 닫는 내내 버튼을 떠나지 않으므로 선택하거나 닫은 뒤에도 버튼에 남는다.
  */
-export function Select({label, hideLabel, hint, error, required, className, id, value, options, onChange, onOpen, onOptionsInView, placeholder = '고르세요', disabled, ...rest}: FieldChrome & {
+export function Select({label, hideLabel, hint, error, required, className, id, value, options, onChange, onOpen, onOptionsInView, placeholder = '고르세요', disabled, listNote, ...rest}: FieldChrome & {
+  /** 목록 위에 한 줄로 보이는 안내(예: 이 종류의 실물 견본은 준비 중). 선택지가 아니므로 listbox 밖에 둔다. */
+  listNote?: string;
   id?: string; value: string; options: SelectOption[]; onChange: (value: string) => void; onOpen?: () => void; onOptionsInView?: (values: string[]) => void; placeholder?: string; disabled?: boolean; 'data-field'?: string; 'data-verdict-status'?: string;
 }) {
   const ids = useFieldIds(id);
@@ -97,6 +104,7 @@ export function Select({label, hideLabel, hint, error, required, className, id, 
     };
   }, [observePopup, observedValues]);
 
+  const rich = useMemo(() => options.some(o => o.specimen || o.specimenNote), [options]);
   const selected = options.findIndex(o => o.value === value);
   const shown = selected >= 0 ? options[selected].label : value !== '' ? value : null;
   const groups = useMemo(() => open ? groupSelectOptions(options) as {name: string | null; items: {option: SelectOption; index: number}[]}[] : [], [open, options]);
@@ -133,10 +141,10 @@ export function Select({label, hideLabel, hint, error, required, className, id, 
       if (mq.matches) { commitPlacement({mode: 'sheet'}); return; }
       const r = triggerRef.current?.getBoundingClientRect();
       if (!r) return;
-      const gap = 4, margin = 8, want = 320;
+      const gap = 4, margin = 8, want = rich ? 520 : 320;
       const below = window.innerHeight - r.bottom - gap - margin, above = r.top - gap - margin;
       const up = below < Math.min(want, 200) && above > below;
-      const width = Math.min(Math.max(r.width, 200), window.innerWidth - 2 * margin);
+      const width = Math.min(Math.max(r.width, rich ? 560 : 200), window.innerWidth - 2 * margin);
       const left = Math.min(Math.max(r.left, margin), window.innerWidth - width - margin);
       commitPlacement({mode: 'popover', left, width, maxHeight: Math.max(120, Math.min(want, up ? above : below)), ...(up ? {bottom: window.innerHeight - r.top + gap} : {top: r.bottom + gap})});
     };
@@ -155,7 +163,7 @@ export function Select({label, hideLabel, hint, error, required, className, id, 
       mq.removeEventListener('change', schedule);
       window.removeEventListener('scroll', placeOnScroll, true);
     };
-  }, [open]);
+  }, [open, rich]);
 
   const placementMode = placement?.mode;
   useEffect(() => {
@@ -240,6 +248,7 @@ export function Select({label, hideLabel, hint, error, required, className, id, 
             <button type="button" tabIndex={-1} className={styles.sheetClose} onMouseDown={e => e.preventDefault()} onClick={() => { close(); triggerRef.current?.focus(); }}>닫기</button>
           </div>
         ) : null}
+        {listNote ? <p className={styles.listNote} data-testid="select-list-note">{listNote}</p> : null}
         <div id={listId} role="listbox" aria-labelledby={ids.labelId} className={styles.list}>
           {groups.map((g, gi) => {
             const gid = `${ids.id}-grp-${gi}`;

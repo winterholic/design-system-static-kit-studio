@@ -1,7 +1,9 @@
 import {expect, test} from '@playwright/test';
-import {assembleDesign, compileBlueprint, DOMAIN_CONTEXTS} from '@winterholic/design-system-static-kit/service';
+import {assembleDesign, compileBlueprint, DOMAIN_CONTEXTS, listPlatformMaterials} from '@winterholic/design-system-static-kit/service';
 import {performance} from 'node:perf_hooks';
 
+// 팔레트 수는 Core 릴리스가 정한다(2.1.0 은 210, 2.2.0 은 245). 숫자를 적어 두지 않고 고정한 Core 의 등록 재료 수를 읽는다.
+const PALETTE_COUNT = (() => { let n = 0, cursor; do { const r = listPlatformMaterials({kind: 'palette', limit: 200, ...(cursor ? {cursor} : {})}).value; n += r.items.length; cursor = r.nextCursor; } while (cursor); return n; })();
 const contexts = ['saas-landing', 'erp', 'finance', 'commerce', 'editorial', 'mobile-app'];
 
 for (const id of contexts) {
@@ -218,7 +220,7 @@ test('ERP palette checks visible rows first and later rows on keyboard navigatio
   const rows = popup.locator('[role="option"][data-value]:not([data-value=""])');
   await trigger.click();
   try {
-    await expect(rows).toHaveCount(210);
+    await expect(rows).toHaveCount(PALETTE_COUNT);
     await expect.poll(() => requests.length).toBe(1);
     expect(requests[0].values.length).toBeGreaterThan(0);
     expect(requests[0].values.length).toBeLessThanOrEqual(12);
@@ -241,7 +243,7 @@ test('ERP palette checks visible rows first and later rows on keyboard navigatio
   await expect.poll(() => requests.some(batch => batch.values.includes(lastValue))).toBe(true);
   await expect(rows.last()).not.toHaveAttribute('aria-disabled', 'true');
   await expect(rows.first()).not.toHaveAttribute('aria-disabled', 'true');
-  await expect(rows).toHaveCount(210);
+  await expect(rows).toHaveCount(PALETTE_COUNT);
   for (const batch of requests) {
     const query = new URLSearchParams(batch.query);
     expect(query.get('domainContext')).toBe('erp');

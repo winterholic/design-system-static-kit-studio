@@ -10,6 +10,7 @@ import {DiagnosticList} from '../components/Banners';
 import {Modal} from '../components/Dialogs';
 import type {Diagnostic} from '../types';
 import type {ExactRef} from './provenance';
+import {P1_STATUS} from '../specimen-index.mjs';
 import styles from './presets.module.css';
 
 type Item = {ref: ExactRef; title: string; kind: string; reasons: string[]; facets: {registry?: string; quality?: string; group?: string | null}};
@@ -84,6 +85,7 @@ export function DiscoverDialog() {
             <li key={it.ref.id} className={styles.result} aria-current={picked?.ref.id === it.ref.id} data-ref={it.ref.id}>
               <strong>{it.title}</strong> <span className={styles.badge}>{it.kind}</span>
               <div className={styles.status}>{it.ref.id}@{it.ref.revision} · {it.ref.digest.slice(0, 19)} · 일치: {it.reasons.join(', ')}</div>
+              {P1_STATUS[it.kind]?.ready === false ? <div className={styles.status} data-testid="discover-p1-pending">실물 견본 준비 중 · 이름과 ref만 보입니다</div> : null}
               <Button size="sm" onClick={() => pick(it)}>이 ref 고르기</Button>
             </li>
           ))}

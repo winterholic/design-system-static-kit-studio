@@ -6,6 +6,8 @@ import type {PartChoice} from '../core';
 import type {Node, NodePath} from '../types';
 import {NodeForm} from './NodeForm';
 import {Button, Select} from '@/ui';
+import {partRef, specimenState} from '../specimen-index.mjs';
+import specimenIndex from '../../../specimens/index.json';
 import styles from '../studio.module.css';
 
 export function StructurePanel() {
@@ -100,6 +102,14 @@ function AddNode({selection, act}: {selection: NodePath; act: (fn: () => void) =
   );
 }
 
+/** 고르는 값은 노드 type 이고 exact ref 는 `component:<type>` 이다. 견본은 같은 ref 의 독립 실물(P1)만 쓰고, 단독 선택 단위가 아닌 부품은 이유를 보인다. */
+function partOption(p: PartChoice) {
+  const st = specimenState(specimenIndex as never, partRef(p.type));
+  const base = {value: p.type, label: p.label, group: GROUP_LABEL[p.group] ?? p.group};
+  if (st.state === 'ready') return {...base, specimen: {src: st.src, w: st.w, h: st.h}};
+  return {...base, specimenNote: st.state === 'contextual' ? `단독 견본 없음 · 맥락 전용: ${st.reason}` : '실물 견본이 아직 없습니다'};
+}
+
 function AddGroup({where, title, button, parts, empty, onAdd}: {where: 'inside' | 'after'; title: string; button: string; parts: PartChoice[]; empty: string; onAdd: (type: string) => void}) {
   const [picked, setPicked] = useState('');
   // 선택을 옮겨 후보가 바뀌면 이미 고른 부품이 더는 후보가 아닐 수 있다. 그때는 선택을 비운다.
@@ -111,7 +121,7 @@ function AddGroup({where, title, button, parts, empty, onAdd}: {where: 'inside' 
       {parts.length ? (
         <>
           <Select id={id} label={`${where === 'inside' ? '안에 넣을 부품' : '뒤에 넣을 부품'} (${parts.length}개)`} value={type} placeholder="부품 고르기" onChange={setPicked}
-            options={parts.map(p => ({value: p.type, label: p.label, group: GROUP_LABEL[p.group] ?? p.group}))} />
+            options={parts.map(p => partOption(p))} />
         </>
       ) : <p className={styles.muted}>{empty}</p>}
       <Button size="sm" disabled={!type} onClick={() => onAdd(type)}>{button}</Button>
