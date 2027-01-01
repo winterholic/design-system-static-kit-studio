@@ -90,3 +90,9 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 [Material-first Presentation 공통 실행 규약](https://github.com/winterholic/design-system-static-kit-core/blob/main/docs/MATERIAL-SYSTEM-V2.md)의 해당 owner 실행 범위 및 MPP-00~06을 적용한다. 재료 선택기·검색·교체에서는 P1 단독 실물, 상세에서 P2 상태/변형과 P3 맥락, 편집 결과에서는 P4 전체 화면을 구분한다. 선택기에서 전체 페이지를 작게 축소해 부품을 대신하지 않는다. 각 owner의 승인된 artifact와 동일 exact ref/fixture/digest를 사용하며 선택→비교→조립→실제 preview→export를 검증한다. 신규 Core release를 받는 것에 그치지 않고 UI에서 실제 선택 가능해야 한다. legacy 주소·기존 문서 재현을 유지한다.
 
 사용자 승인 방향에 따른 P0 공개 게이트이며, 구현·실측·시각 승인·배포 완료를 의미하지 않는다.
+
+### 재료 선택기의 P1 견본 (MPP-03, 2027-01-02)
+부품 추가(`component:<type>`)와 조립 4단계의 컴포넌트·컴포넌트 패밀리(`base-component:*`, `family:*`) 선택 목록은 같은 ref의 독립 실물(P1) 견본을 보입니다. 견본은 고정한 Core의 `./specimens` 정본 렌더를 개발 기계에서 찍어 `apps/web/specimens/`에 커밋한 WebP이고, 빌드(`sync-static`)는 manifest 검사와 복사만 합니다. 견본이 없는 재료(색·서체·레이아웃·표면 등)는 이름만 보이고 목록 위에 "실물 견본 준비 중"이라고 밝히며, 전체 페이지 그림으로 대신하지 않습니다.
+
+- 다시 만들기: `npm --workspace apps/web run produce-specimens`(Playwright 기본 Chromium 필요, 약 7초). Core를 바꾼 뒤에는 이 명령을 다시 돌려야 `specimen-index.unit.mjs`(입력 digest 대조)가 통과합니다.
+- 기록: [docs/evidence/mpp-03-studio-2027-01-02.md](docs/evidence/mpp-03-studio-2027-01-02.md)
