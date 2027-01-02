@@ -346,7 +346,7 @@ test('390px ERP palette retries a failed visible verdict after closing and reope
   await expect(outsideVisibleRange).toHaveAttribute('aria-disabled', 'true');
 });
 
-test('Studio opens, restores and exports the dense table detail placement', async ({page, request}) => {
+test('Studio opens, restores and exports the dense table detail placement @integration', async ({page, request}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/components/purpose/table/dense?visual=dense-enterprise&device=390&p_sortable=false&p_selectable=true');
   const sortableChoice = page.locator('[data-axis="p_sortable"]');

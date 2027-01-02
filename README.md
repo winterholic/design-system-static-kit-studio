@@ -64,7 +64,12 @@ npm run start
 
 `npm run verify:inputs`는 두 입력이 기대한 바이트와 같은지 먼저 검사하고, 다르면 첫 불일치 파일을 알려 주며 멈춥니다.
 
-HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 테스트는 `npm --workspace apps/web run test:e2e`입니다.
+HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 테스트는 `npm --workspace apps/web run test:e2e`입니다. 단독 주소(`DSK_TEST_BASE_URL`)로는 다른 앱이 소유한 경로(Components 상세, Typography 비교)에서 출발하는 `@integration` 시험이 실패합니다. 그 시험까지 포함한 전체는 아래 통합 실행으로 돌립니다.
+
+### 통합 e2e (형제 앱 포함)
+`DSK_CHROMIUM_EXECUTABLE=<Chromium 경로> npm run test:integration -- [--옵션] [-- playwright 인자]`
+
+Components·Typography를 각 저장소 `main` 커밋에서 `git archive`로 임시 폴더에 풀어(저장소는 읽기만) 로컬 빌드하고, Studio와 함께 loopback에 띄운 뒤 한 주소(기본 `http://127.0.0.1:4640`) 뒤에서 경로 소유자별로 나눠 줍니다. 나머지 형제 origin은 운영 주소를 그대로 씁니다. 시험 기대값은 바꾸지 않습니다. 기본 포트는 Studio 4838, Components 4842, Typography 4846(Explore의 형제 고정 표와 같은 번호)이고 `--studio-port`·`--components-port`·`--typography-port`·`--gateway-port`로 바꿉니다. 형제 빌드는 커밋·origin별로 재사용하고, `--reuse-studio-build`는 같은 origin 설정의 Studio 빌드를 재사용하며, `--serve`는 시험 없이 서버만 띄웁니다. 형제 저장소 `site/`(비공개 입력)와 `core/release/`가 같은 작업 디렉터리 아래 있어야 합니다.
 
 다른 앱으로 이동하는 링크는 빌드와 실행 환경의 `STATIC_KIT_<APP>_ORIGIN` 변수(예: `STATIC_KIT_STUDIO_ORIGIN`)로 켭니다. 값은 HTTPS origin이어야 하고(로컬 테스트에서는 loopback HTTP), 설정하지 않으면 그 링크는 비활성으로 표시됩니다.
 
@@ -96,3 +101,6 @@ HTTP 스모크는 `node scripts/studio-http-smoke.mjs <base-url>`, 브라우저 
 
 - 다시 만들기: `npm --workspace apps/web run produce-specimens`(Playwright 기본 Chromium 필요, 약 7초). Core를 바꾼 뒤에는 이 명령을 다시 돌려야 `specimen-index.unit.mjs`(입력 digest 대조)가 통과합니다.
 - 기록: [docs/evidence/mpp-03-studio-2027-01-02.md](docs/evidence/mpp-03-studio-2027-01-02.md)
+
+### 시작 화면 페이지 유형 카드 (MPP Wave C)
+"새 디자인 조립"의 페이지 유형 4개 카드는 조립 1단계와 같은 Core 조립 결과(P4)의 정적 미리보기를 720×450 webp로 줄여 보입니다(`apps/web/specimens/purposes/`). 새 HTML은 만들지 않습니다. 원본 SVG가 바뀌면 `purpose-specimens.unit.mjs`가 실패하며, `npm --workspace apps/web run produce-purpose-thumbs`로 다시 만듭니다.

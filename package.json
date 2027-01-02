@@ -15,6 +15,7 @@
     "verify:inputs": "node scripts/verify-build-inputs.mjs",
     "prebuild": "npm run verify:inputs",
     "predev": "npm run verify:inputs",
-    "test:owner": "npm --workspace apps/web run test:unit"
+    "test:owner": "npm --workspace apps/web run test:unit",
+    "test:integration": "node scripts/e2e-integration.mjs"
   }
 }

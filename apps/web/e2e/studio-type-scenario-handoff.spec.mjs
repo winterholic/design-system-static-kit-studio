@@ -7,7 +7,7 @@ const ERP_TYPE = 'type-system:tech-erp';
 const MOBILE_TYPE = 'type-system:mobile-friendly';
 const ERP_REJECTED_TYPE = 'type-system:doc-edu-friendly';
 
-test('ERP 390px comparison opens Studio with the exact public scenario request and export', async ({page}) => {
+test('ERP 390px comparison opens Studio with the exact public scenario request and export @integration', async ({page}) => {
   const scenario = SCENARIOS.erp;
   const typeSystem = ERP_TYPE;
   await page.setViewportSize({width: 390, height: 844});
@@ -52,7 +52,7 @@ test('ERP 390px comparison opens Studio with the exact public scenario request a
   expect(await readFile(await download.path(), 'utf8')).toContain('Studio 직접 편집 제목');
 });
 
-test('ERP 1280px comparison opens a desktop-sized Studio preview with the same sample', async ({page}) => {
+test('ERP 1280px comparison opens a desktop-sized Studio preview with the same sample @integration', async ({page}) => {
   const scenario = SCENARIOS.erp;
   const typeSystem = ERP_TYPE;
   await page.setViewportSize({width: 1280, height: 900});
@@ -66,7 +66,7 @@ test('ERP 1280px comparison opens a desktop-sized Studio preview with the same s
   await expect(page.getByTestId('swap-preview').locator('img')).toHaveAttribute('width', '1280');
 });
 
-test('mobile comparison opens Studio with its registered pattern and the same 390px viewport', async ({page}) => {
+test('mobile comparison opens Studio with its registered pattern and the same 390px viewport @integration', async ({page}) => {
   const scenario = SCENARIOS.mobile;
   const typeSystem = MOBILE_TYPE;
   await page.setViewportSize({width: 390, height: 844});
@@ -89,7 +89,7 @@ test('mobile comparison opens Studio with its registered pattern and the same 39
   await expect(page.getByTestId('swap-preview').locator('img')).toHaveAttribute('width', '390');
 });
 
-test('Core-rejected comparison combinations remain unavailable for Studio', async ({page}) => {
+test('Core-rejected comparison combinations remain unavailable for Studio @integration', async ({page}) => {
   await page.goto(`/materials/typography?scenario=erp&width=390&with=${ERP_REJECTED_TYPE.slice('type-system:'.length)}`);
   const card = page.locator(`[data-testid="type-grid"] [data-system="${ERP_REJECTED_TYPE.slice('type-system:'.length)}"]`);
   await expect(card.getByTestId('type-compare-studio-unavailable')).toBeVisible();
