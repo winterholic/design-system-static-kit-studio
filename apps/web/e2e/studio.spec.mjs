@@ -1,6 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {optionStates, pick} from './helpers/select.mjs';
+import {clickToolbar} from './helpers/toolbar.mjs';
 
 const STORAGE_KEY = 'winterholic-static-kit.studio.v1';
 
@@ -79,7 +80,7 @@ test('WB-04/WB-05: invalid JSON reports Core diagnostics without changing the do
     return {doc: saved.doc, origin: saved.origin, picked: saved.picked, selection: saved.selection, modified: saved.modified};
   }, STORAGE_KEY);
 
-  await page.getByRole('button', {name: 'JSON 가져오기'}).click();
+  await clickToolbar(page, 'JSON 가져오기');
   await page.locator('#import-text').fill('{}');
   await page.getByRole('button', {name: '가져오기', exact: true}).click();
   const importErrors = page.getByTestId('import-errors');
@@ -101,7 +102,7 @@ test('WB-04/WB-05: invalid JSON reports Core diagnostics without changing the do
     doc.tree.children[0].title = '가져온 제목';
     return JSON.stringify(doc);
   }, STORAGE_KEY);
-  await page.getByRole('button', {name: 'JSON 가져오기'}).click();
+  await clickToolbar(page, 'JSON 가져오기');
   await page.locator('#import-text').fill(importText);
   await page.getByRole('button', {name: '가져오기', exact: true}).click();
   await expect(page.getByRole('dialog', {name: '가져온 JSON으로 바꿀까요?'})).toBeVisible();
@@ -125,7 +126,7 @@ test('WB-04/WB-05: invalid JSON reports Core diagnostics without changing the do
   expect(restoredExport.download.suggestedFilename()).toBe('studio-document-blueprint.json');
   expect(JSON.parse(restoredExport.bytes.toString('utf8')).tree.children[0].title).toBe('가져온 제목');
 
-  await page.getByRole('button', {name: '템플릿 바꾸기'}).click();
+  await clickToolbar(page, '템플릿 바꾸기');
   await page.getByRole('radio', {name: /saas-landing/}).check();
   await page.getByRole('button', {name: '이 템플릿으로 바꾸기'}).click();
   // 가져온 문서는 수정 전이어도 사용자의 작업이라 확인을 받고서야 바뀐다.
@@ -170,7 +171,7 @@ test('modified work is saved, restored, and protected by overwrite confirmation'
   await expect(page.locator('[data-phase="ready"]')).toBeVisible();
   await page.getByRole('treeitem', {name: /페이지 제목/}).click();
   await expect(page.locator('#f-title')).toHaveValue('저장 복원 왕복');
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   await expect(page.getByRole('dialog', {name: '초기화할까요?'})).toBeVisible();
   await page.getByRole('button', {name: '취소', exact: true}).click();
   await expect(page.locator('#f-title')).toHaveValue('저장 복원 왕복');
@@ -227,7 +228,7 @@ async function seedImportedDocument(page) {
     doc.tree.children[0].title = title;
     return JSON.stringify(doc);
   }, [STORAGE_KEY, importedTitle]);
-  await page.getByRole('button', {name: 'JSON 가져오기'}).click();
+  await clickToolbar(page, 'JSON 가져오기');
   await page.locator('#import-text').fill(text);
   await page.getByRole('button', {name: '가져오기', exact: true}).click();
   await expect.poll(() => savedSummary(page)).toEqual({origin: null, modified: false, title: importedTitle});
@@ -302,7 +303,7 @@ test('수정한 문서의 템플릿 교체는 확인을 받고, 실행 취소·�
   await expect(previewRoot).toHaveAttribute('data-theme', 'dark');
 
   const pickSaas = async () => {
-    await page.getByRole('button', {name: '템플릿 바꾸기'}).click();
+    await clickToolbar(page, '템플릿 바꾸기');
     await page.getByRole('radio', {name: /saas-landing/}).check();
     await page.getByRole('button', {name: '이 템플릿으로 바꾸기'}).click();
   };

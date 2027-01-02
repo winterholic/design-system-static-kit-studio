@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {optionStates, pick} from './helpers/select.mjs';
+import {clickToolbar} from './helpers/toolbar.mjs';
 
 // Studio 정상 조작 규약: 화면이 고르게 해 주는 선택은 오류 없이 적용되고, 사용자 작업은 확인 없이 교체되지 않는다.
 const STORAGE_KEY = 'winterholic-static-kit.studio.v1';
@@ -22,7 +23,7 @@ async function importDocument(page, {name, title}) {
     doc.tree.children[0].title = t;
     return JSON.stringify(doc);
   }, [STORAGE_KEY, name, title]);
-  await page.getByRole('button', {name: 'JSON 가져오기'}).click();
+  await clickToolbar(page, 'JSON 가져오기');
   await page.locator('#import-text').fill(text);
   await page.getByRole('button', {name: '가져오기', exact: true}).click();
 }
@@ -158,7 +159,7 @@ test('JSON 직접 편집은 충돌하는 조합에 정확한 진단을 보여 �
     return JSON.stringify(doc);
   }, STORAGE_KEY);
   const before = await summary(page);
-  await page.getByRole('button', {name: 'JSON 가져오기'}).click();
+  await clickToolbar(page, 'JSON 가져오기');
   await page.locator('#import-text').fill(text);
   await page.getByRole('button', {name: '가져오기', exact: true}).click();
   const errors = page.getByTestId('import-errors');
@@ -177,7 +178,7 @@ test('가져온 문서(수정 전)는 템플릿 바꾸기·초기화·다시 가
   expect(await selectedTitle(page)).toBe('가져온 제목');
 
   // 템플릿 바꾸기
-  await page.getByRole('button', {name: '템플릿 바꾸기'}).click();
+  await clickToolbar(page, '템플릿 바꾸기');
   await page.getByRole('radio', {name: /saas-landing/}).check();
   await page.getByRole('button', {name: '이 템플릿으로 바꾸기'}).click();
   const replace = page.getByRole('dialog', {name: '템플릿을 바꿀까요?'});
@@ -186,7 +187,7 @@ test('가져온 문서(수정 전)는 템플릿 바꾸기·초기화·다시 가
   await expect.poll(() => summary(page)).toMatchObject({origin: null, title: '가져온 제목'});
 
   // 초기화
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   const reset = page.getByRole('dialog', {name: '초기화할까요?'});
   await expect(reset).toBeVisible();
   await reset.getByRole('button', {name: '취소', exact: true}).click();
@@ -208,19 +209,19 @@ test('실행 취소·다시 실행 뒤에도 같은 규칙이 적용된다(되�
   await expect.poll(() => summary(page)).toMatchObject({origin: null, title: '가져온 제목'});
 
   // 확인하고 교체한 뒤 실행 취소하면 가져온 문서가 돌아오고, 그 문서를 다시 교체하려면 또 확인을 받는다.
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   await page.getByRole('dialog', {name: '초기화할까요?'}).getByRole('button', {name: '초기화', exact: true}).click();
   await expect.poll(() => summary(page).then(s => s?.origin?.template)).toBe('dashboard-overview');
   await page.getByRole('button', {name: '실행 취소'}).click();
   await expect.poll(() => summary(page)).toMatchObject({origin: null, title: '가져온 제목'});
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   await expect(page.getByRole('dialog', {name: '초기화할까요?'})).toBeVisible();
   await page.getByRole('button', {name: '취소', exact: true}).click();
 
   // 다시 실행은 교체된 상태로 가고, 수정 전 템플릿 문서는 확인 없이 바꿀 수 있다.
   await page.getByRole('button', {name: '다시 실행'}).click();
   await expect.poll(() => summary(page).then(s => s?.origin?.template)).toBe('dashboard-overview');
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
@@ -233,7 +234,7 @@ test('미리보기 설정은 문서와 저장값, 확인 규칙에 영향을 주
   await page.getByRole('button', {name: '다크로 보기'}).click();
   await page.waitForTimeout(500);
   expect(await summary(page)).toEqual(before);
-  await page.getByRole('button', {name: '초기화'}).click();
+  await clickToolbar(page, '초기화');
   await expect(page.getByRole('dialog', {name: '초기화할까요?'})).toBeVisible();
 });
 

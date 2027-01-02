@@ -24,3 +24,7 @@ if(committed!==JSON.stringify(buildSpecimenIndex(manifest))+'\n')problems.push('
 if(problems.length)throw Error('specimens invalid: '+problems.slice(0,6).join('; '));
 await cp(join(web,'specimens'),join(out,'specimens'),{recursive:true,filter:src=>!src.endsWith('manifest.json')&&!src.endsWith('index.json')});
 console.log(`sync-static: ${manifest.items.filter(i=>i.status==='generated').length} P1 specimens, ${manifest.items.filter(i=>i.status==='unsupported').length} contextual-only`);
+
+// 시작 화면 페이지 유형 카드 그림(P4). 색인이 가리키는 자산이 모두 있어야 한다.
+const purposes=JSON.parse(await read(join(web,'specimens/purposes/index.json'),'utf8'));
+for(const [id,it] of Object.entries(purposes.items))if(!(await stat(join(web,'specimens/purposes',it.src.split('/').pop())).catch(()=>null)))throw Error(`missing purpose thumb ${id}: ${it.src}`);

@@ -6,8 +6,9 @@ import {Select} from '@/ui';
 import Link from 'next/link';
 import {useState} from 'react';
 import {PURPOSES} from '@/features/platform/labels';
+import type {PurposeSpecimen} from '../purpose-specimens';
 
-export function StartScreen({assembleEnabled = false}: {assembleEnabled?: boolean}) {
+export function StartScreen({assembleEnabled = false, purposeSpecimens = []}: {assembleEnabled?: boolean; purposeSpecimens?: PurposeSpecimen[]}) {
   const api = useStudio();
   const [profile, setProfile] = useState('');
   const [choosingProfile, setChoosingProfile] = useState(false);
@@ -20,7 +21,12 @@ export function StartScreen({assembleEnabled = false}: {assembleEnabled?: boolea
       <h3 id="assembly-start-title" className={styles.startSub}>새 디자인 조립</h3>
       <p className={styles.startLead}>페이지 유형을 고르면 디자인 후보를 비교하고 재료를 바꾼 뒤 HTML·CSS·Blueprint로 내보낼 수 있습니다.</p>
       <ul className={styles.startPurposes} aria-label="페이지 유형으로 조립 시작" data-testid="start-purposes">
-        {PURPOSES.map(p => <li key={p.id}><Link href={`/studio/assemble?purpose=${p.id}&step=direction`} prefetch={false} className={styles.startPurpose}><strong>{p.label}</strong><span>{p.blurb}</span></Link></li>)}
+        {PURPOSES.map(p => {
+          const pic = purposeSpecimens.find(s => s.id === p.id);
+          return <li key={p.id}><Link href={`/studio/assemble?purpose=${p.id}&step=direction`} prefetch={false} className={styles.startPurpose}>
+            {pic ? <span className={styles.startPurposePic} style={{aspectRatio: `${pic.w} / ${pic.h}`}} data-testid="purpose-specimen"><img src={pic.src} width={pic.w} height={pic.h} alt="" loading="lazy" decoding="async" /></span> : null}
+            <strong>{p.label}</strong><span className={styles.startPurposeText}>{p.blurb}</span></Link></li>;
+        })}
       </ul>
       </section> : null}
       <section className={styles.startSection} aria-labelledby="document-start-title">

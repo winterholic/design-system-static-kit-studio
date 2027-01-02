@@ -17,6 +17,7 @@ import type {Diagnostic, NodePath} from './types';
 import {Toolbar} from './components/Toolbar';
 import {StudioModeNav} from './components/StudioModeNav';
 import {StartScreen} from './components/StartScreen';
+import type {PurposeSpecimen} from './purpose-specimens';
 import {Banners} from './components/Banners';
 import {StudioCompileManager} from './compiler';
 import styles from './studio.module.css';
@@ -54,7 +55,7 @@ const isTextTarget = (t: EventTarget | null) => {
 };
 
 /** assembleEnabled: 조립 서비스가 공개되어 /studio/assemble 이 동작할 때만 시작 화면에 조립 진입을 보인다. */
-export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}) {
+export function StudioApp({assembleEnabled = false, purposeSpecimens = [], notice}: {assembleEnabled?: boolean; purposeSpecimens?: PurposeSpecimen[]; notice?: string}) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [coreReady, setCoreReady] = useState(false);
   const [bench, setBench] = useState<Workbench | null>(workbench);
@@ -388,12 +389,13 @@ export function StudioApp({assembleEnabled = false}: {assembleEnabled?: boolean}
   return (
     <StudioContext.Provider value={api}>
       <div className={styles.studio} data-phase={phase} data-pane={view.pane} data-compile-count={compileCount} data-testid="studio-root">
+        {notice ? <p className={styles.storageNote} data-testid="storage-origin-notice">{notice}</p> : null}
         {phase === 'loading' ? <p className={styles.loading} role="status">Studio를 여는 중입니다…</p> : (
           <>
             <div className={styles.modeNavWrap}><StudioModeNav active="document" assembleEnabled={assembleEnabled} /></div>
             <Toolbar />
             <Banners />
-            {phase === 'start' ? <StartScreen assembleEnabled={assembleEnabled} /> : (
+            {phase === 'start' ? <StartScreen assembleEnabled={assembleEnabled} purposeSpecimens={purposeSpecimens} /> : (
               bench ? (
                 <div className={styles.workspace} data-pane={view.pane}>
                   <bench.EditPane />
