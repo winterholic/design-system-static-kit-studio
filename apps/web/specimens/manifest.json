@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0.0",
- "rulesRevision": "mpp-7",
+ "rulesRevision": "mpp-8",
  "items": [
   {
    "ref": "base-component:button-control",
@@ -19,8 +19,8 @@
    "safeInset": 24,
    "asset": "/specimens/fc1e3438aacba927d34c.webp",
    "assetSha256": "fc1e3438aacba927d34c8f1a31a4bb180e56235128e1d17eae4025867d1bcb63",
-   "inputDigest": "fb4ee23a1c375883",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "18ccddd64081ea34",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -40,8 +40,8 @@
    "safeInset": 24,
    "asset": "/specimens/f70fabcfb6bfc968e907.webp",
    "assetSha256": "f70fabcfb6bfc968e907a85606fd4b592b76dfd446b5fcfeae6cb1863f2852b4",
-   "inputDigest": "77b1529bc9d18fe6",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "75bac77bf632e46d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -61,8 +61,8 @@
    "safeInset": 24,
    "asset": "/specimens/cd700698377d2eb34a7b.webp",
    "assetSha256": "cd700698377d2eb34a7baa5f9ac20842e6a7b7c5752553fed3836d8f696e1f30",
-   "inputDigest": "78437eaa3b1e6129",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "b347ffc84953b6cc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -82,8 +82,8 @@
    "safeInset": 24,
    "asset": "/specimens/08583b12a7d8613c16cf.webp",
    "assetSha256": "08583b12a7d8613c16cf1c5e2606f4b1cd99b8cbd7e2f0ab4557e16321fb1972",
-   "inputDigest": "ed31354ee42a8f53",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "89744f293822493c",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -103,8 +103,8 @@
    "safeInset": 24,
    "asset": "/specimens/c47a92e710804e8a44f8.webp",
    "assetSha256": "c47a92e710804e8a44f87188ba62f6295b49eaa061d38608750e18d0684d2f45",
-   "inputDigest": "b6fb9c0325c92693",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "1095142b0964ecfc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -124,8 +124,8 @@
    "safeInset": 24,
    "asset": "/specimens/8e2c283b6fd7f8230375.webp",
    "assetSha256": "8e2c283b6fd7f82303758d2cadc2bfc92719a7b10be10bd14bf3b67e8522d12b",
-   "inputDigest": "91e8c75fc5f12ffc",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "54053c62dc9bcb4f",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -145,8 +145,8 @@
    "safeInset": 24,
    "asset": "/specimens/ce12081743963690bcf4.webp",
    "assetSha256": "ce12081743963690bcf4ec83ff7e2083aa0b5e94ceec951143eabae487ca5d9b",
-   "inputDigest": "2e1a9a1fccd2ca2d",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "6fe99c8db1a57ff6",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -166,8 +166,8 @@
    "safeInset": 24,
    "asset": "/specimens/413a2ee0df3990ef9f37.webp",
    "assetSha256": "413a2ee0df3990ef9f37a340a37298fe4611b99ae43b58310d27a6413226b808",
-   "inputDigest": "b285fc1d5fcd1686",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "00180a062c392939",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -187,8 +187,8 @@
    "safeInset": 24,
    "asset": "/specimens/300faded01c939c6a039.webp",
    "assetSha256": "300faded01c939c6a0394bd4c455c7720620905141eddcfd03059fe51a76cb66",
-   "inputDigest": "1a08fc232a561236",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "0737fedba5eb7f6d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -208,8 +208,8 @@
    "safeInset": 24,
    "asset": "/specimens/439f8f17b7e87c4748df.webp",
    "assetSha256": "439f8f17b7e87c4748dfa969bb1c16ff951993ec63b1bfc95b2d6c6af0f40e8f",
-   "inputDigest": "1a8daa2ff752d6cc",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "dee1488fbd8a573b",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -227,10 +227,10 @@
     "height": 92
    },
    "safeInset": 24,
-   "asset": "/specimens/cbb221002114f08554e6.webp",
-   "assetSha256": "cbb221002114f08554e6b219d1166a07c5905f77c796a4f5ef0914844335b838",
-   "inputDigest": "e75897ec912f52bf",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/059890cc8b2e02443f95.webp",
+   "assetSha256": "059890cc8b2e02443f95da691e7bd69b17d3a7db2ff61f4ef342de37de59e8ea",
+   "inputDigest": "2543148a94fad0dc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -238,7 +238,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:aside 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -246,7 +246,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:bento 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -264,10 +264,10 @@
     "height": 66
    },
    "safeInset": 24,
-   "asset": "/specimens/6c4f0210cb97b9de87c4.webp",
-   "assetSha256": "6c4f0210cb97b9de87c4d48fbddecc8f8c81bef619dd87f2f6881d08dc721ce2",
-   "inputDigest": "f144b18c988e3377",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/ed5918c934600ba541d0.webp",
+   "assetSha256": "ed5918c934600ba541d0dd47f59c0d35111afb6813efb710ff33cf895d718a79",
+   "inputDigest": "d0c1b0dc88bf40dc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -287,8 +287,8 @@
    "safeInset": 24,
    "asset": "/specimens/fc1e3438aacba927d34c.webp",
    "assetSha256": "fc1e3438aacba927d34c8f1a31a4bb180e56235128e1d17eae4025867d1bcb63",
-   "inputDigest": "df298b92cd2b5627",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "978681348813e3a0",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -306,10 +306,10 @@
     "height": 318
    },
    "safeInset": 24,
-   "asset": "/specimens/74490a28c64129ce8e86.webp",
-   "assetSha256": "74490a28c64129ce8e86ceab1a68cbd6bc30d3e9cef91058db5f86f137a1fe19",
-   "inputDigest": "c14f4655e6f33a14",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/946d158a8c5dea6ba715.webp",
+   "assetSha256": "946d158a8c5dea6ba715c3325743e8f841c9ed9f7a03bd6e372f466eb9d480df",
+   "inputDigest": "d9c889727d26144d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -327,10 +327,10 @@
     "height": 673
    },
    "safeInset": 24,
-   "asset": "/specimens/6088d2ba60b077990aac.webp",
-   "assetSha256": "6088d2ba60b077990aac974c908a363497109e284d743c6f535ae673e11cef82",
-   "inputDigest": "477eac58fdf3133c",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/5a2c32abeb1d4d1e88bb.webp",
+   "assetSha256": "5a2c32abeb1d4d1e88bb4c431b84d4cfad1f8fdf3117f4740e5567745da4558f",
+   "inputDigest": "12614aa0d05bcd27",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -350,8 +350,8 @@
    "safeInset": 24,
    "asset": "/specimens/f70fabcfb6bfc968e907.webp",
    "assetSha256": "f70fabcfb6bfc968e907a85606fd4b592b76dfd446b5fcfeae6cb1863f2852b4",
-   "inputDigest": "3ead7704d92210a6",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "fc8b93e8aec86b2d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -369,10 +369,10 @@
     "height": 156
    },
    "safeInset": 24,
-   "asset": "/specimens/74b74635b5fe4bf7eeed.webp",
-   "assetSha256": "74b74635b5fe4bf7eeed8049c35639055951bdb17facd4cfa34630bf6c9dc50a",
-   "inputDigest": "056f83949b59f513",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/eca154edda73a1882323.webp",
+   "assetSha256": "eca154edda73a18823234707b2e36c30e9879ed01bb6f0cde4e3c390b6acfd1e",
+   "inputDigest": "33bac3742f902f82",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -390,10 +390,10 @@
     "height": 554
    },
    "safeInset": 24,
-   "asset": "/specimens/0357dd1cf809730843e3.webp",
-   "assetSha256": "0357dd1cf809730843e352d4fdb16ddadf8402ede9ad3f9ef0d08f0715aff3bf",
-   "inputDigest": "14f3a1ccf21f6f2c",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/71448b4c70bef45f4668.webp",
+   "assetSha256": "71448b4c70bef45f466890539662b37c623c2076721705ee56d7ef9f6ee34549",
+   "inputDigest": "3d040c241fefeea1",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -411,10 +411,10 @@
     "height": 251
    },
    "safeInset": 24,
-   "asset": "/specimens/decf14348778774f845d.webp",
-   "assetSha256": "decf14348778774f845df9ca8201e04a3e7f724359d9bef580a2a470c7a8a706",
-   "inputDigest": "5ee238fed5c4fc45",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/6e30aa096d71445a1dc5.webp",
+   "assetSha256": "6e30aa096d71445a1dc5bb7bc4d09638be62563b31e00d08bb9b420df82ee3fb",
+   "inputDigest": "8a39ed23dea42220",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -432,10 +432,10 @@
     "height": 173
    },
    "safeInset": 24,
-   "asset": "/specimens/463810679d1425a71bcc.webp",
-   "assetSha256": "463810679d1425a71bccbdef52e98b47f185645340cc98a1c7e30ec74522f692",
-   "inputDigest": "0b8628fd0f9c5b2b",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/0cd4e25d37808bd3ee1e.webp",
+   "assetSha256": "0cd4e25d37808bd3ee1e81dc65dddb1ee6a5a21f7a3466c0fe86475169cdec62",
+   "inputDigest": "cdae4b5cd50c21b2",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -455,8 +455,8 @@
    "safeInset": 0,
    "asset": "/specimens/1133db89c7246f6282d3.webp",
    "assetSha256": "1133db89c7246f6282d366602be0ab87b2b89417e041a01adadf2930fa484cda",
-   "inputDigest": "54028cfa964633dd",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "9e91002972dd2bb6",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -476,8 +476,8 @@
    "safeInset": 24,
    "asset": "/specimens/cd700698377d2eb34a7b.webp",
    "assetSha256": "cd700698377d2eb34a7baa5f9ac20842e6a7b7c5752553fed3836d8f696e1f30",
-   "inputDigest": "9ff2dd0759181c20",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "c3b66e580a4ea375",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -495,10 +495,10 @@
     "height": 49
    },
    "safeInset": 24,
-   "asset": "/specimens/1b43eea162b71b221cb5.webp",
-   "assetSha256": "1b43eea162b71b221cb5398cee333a0e5d3f9f7b586feb5b656bf6db15d283a1",
-   "inputDigest": "34ac8ae8f73b890b",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/da10a384249337ba3691.webp",
+   "assetSha256": "da10a384249337ba369101130b1c801aee4c95cf05cdf7080e6fabff0a82a0c3",
+   "inputDigest": "e06d90518cf7a0d4",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -516,10 +516,10 @@
     "height": 454
    },
    "safeInset": 24,
-   "asset": "/specimens/71f4274ece6eb6bf2574.webp",
-   "assetSha256": "71f4274ece6eb6bf2574f62bc36ecac298c3da7b964bc263dc5080ccbe4c07f2",
-   "inputDigest": "72f676192bc8602f",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/69c8e3bc21a32ffc9c3d.webp",
+   "assetSha256": "69c8e3bc21a32ffc9c3dfa940677f6633872face24499fd22155506d5cc8b5bc",
+   "inputDigest": "d6f7437e5daa81ea",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -537,10 +537,10 @@
     "height": 230
    },
    "safeInset": 24,
-   "asset": "/specimens/e4636e20e566ef46a93c.webp",
-   "assetSha256": "e4636e20e566ef46a93ca50be57411aebd03d5ac923c9ff12a0ff0e470a53fd6",
-   "inputDigest": "fdd73d8504a282ad",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/7274651b268a42e966fa.webp",
+   "assetSha256": "7274651b268a42e966fad33391427359f877baa09b7116cd507a5dbc73c31619",
+   "inputDigest": "faa77ed318ee163c",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -558,10 +558,10 @@
     "height": 157
    },
    "safeInset": 0,
-   "asset": "/specimens/16a8bc92e1cba8bb5be1.webp",
-   "assetSha256": "16a8bc92e1cba8bb5be127289f04b8a2f1ea588b7be60c67cb158a4f998ee054",
-   "inputDigest": "e47da88a8c132ceb",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/c6bbbb3d9661bcb6ac49.webp",
+   "assetSha256": "c6bbbb3d9661bcb6ac49a265e6be8cb20ca17a65636cb485d6c64cc6702b43ed",
+   "inputDigest": "cc6d1ce73f92eccc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -581,8 +581,8 @@
    "safeInset": 24,
    "asset": "/specimens/08583b12a7d8613c16cf.webp",
    "assetSha256": "08583b12a7d8613c16cf1c5e2606f4b1cd99b8cbd7e2f0ab4557e16321fb1972",
-   "inputDigest": "5ae7d3cdb4f485b0",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "46755f7d8a94be2f",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -600,10 +600,10 @@
     "height": 92
    },
    "safeInset": 24,
-   "asset": "/specimens/ae2f297dce5ed6442276.webp",
-   "assetSha256": "ae2f297dce5ed64422769df5e36236b9bbb690f2a6757d0b50505716e2e85277",
-   "inputDigest": "e83308d0502b2e43",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/de2b222f303048975741.webp",
+   "assetSha256": "de2b222f303048975741067af4227d195da0596aa94615e0a69517f497344ef7",
+   "inputDigest": "dfa82c6fc4b958e4",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -621,10 +621,10 @@
     "height": 319
    },
    "safeInset": 24,
-   "asset": "/specimens/45c17acf1c6ee7278ff3.webp",
-   "assetSha256": "45c17acf1c6ee7278ff3f8311f8b32033912046db007426ded3910a69c90fca2",
-   "inputDigest": "20b5c7218aee0fd1",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/7038c077d0a966f23f2a.webp",
+   "assetSha256": "7038c077d0a966f23f2a9cba348e6d2f55ddd4e32679a66d8a3572af4ff02876",
+   "inputDigest": "fb65f9cfd0b0e4c2",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -642,10 +642,10 @@
     "height": 318
    },
    "safeInset": 24,
-   "asset": "/specimens/be45a91d41e8890578d5.webp",
-   "assetSha256": "be45a91d41e8890578d5d026147da9aee783db0aecb91d1cb12a7a383eb3709f",
-   "inputDigest": "157102c6ff65e0c2",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/8357af965f15d19736e1.webp",
+   "assetSha256": "8357af965f15d19736e1f384ac0e0a32fb01eb01ae3d851c44a936b6bfb83412",
+   "inputDigest": "746b3a5b487c6913",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -653,7 +653,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:grid 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -673,8 +673,8 @@
    "safeInset": 0,
    "asset": "/specimens/4714a9df9febe6404aef.webp",
    "assetSha256": "4714a9df9febe6404aef0f6437ad263caa62aab80022b3129d6f50dec6c26840",
-   "inputDigest": "36801ac218f2e339",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "32fec8e64d758ab0",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -694,8 +694,8 @@
    "safeInset": 24,
    "asset": "/specimens/c47a92e710804e8a44f8.webp",
    "assetSha256": "c47a92e710804e8a44f87188ba62f6295b49eaa061d38608750e18d0684d2f45",
-   "inputDigest": "b250c1a26fbf51d1",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "f2fb76adbb542ed6",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -713,10 +713,10 @@
     "height": 416
    },
    "safeInset": 24,
-   "asset": "/specimens/32d1ffe37add8f419108.webp",
-   "assetSha256": "32d1ffe37add8f41910814ba283d2cfa047b733a9f4bc0bec820384fbc55b9d6",
-   "inputDigest": "ec71b9b339c8eaf0",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/a66c51f0c4047b954d21.webp",
+   "assetSha256": "a66c51f0c4047b954d216289136ee7c092476c424857964b0758f6890af399bb",
+   "inputDigest": "b7ade4363cf500c9",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -724,7 +724,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:lane 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: kanban 안의 레인"
   },
   {
@@ -742,10 +742,10 @@
     "height": 253
    },
    "safeInset": 24,
-   "asset": "/specimens/3a0806150f0473cdfe34.webp",
-   "assetSha256": "3a0806150f0473cdfe34080ee0de354b8acc979808a159925efc753e8c5ea469",
-   "inputDigest": "5af0871a50324a76",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/4cea7db18b5f41cdd877.webp",
+   "assetSha256": "4cea7db18b5f41cdd87717ca9e20279b06cf2233f87a661bb136dbb06bc38d57",
+   "inputDigest": "53759c6f182dbb55",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -763,10 +763,10 @@
     "height": 214
    },
    "safeInset": 24,
-   "asset": "/specimens/f2745cc877cf6f069c6c.webp",
-   "assetSha256": "f2745cc877cf6f069c6c6b1b859be3f496b58f9a0b65dcbc55e82ab63e6b0c72",
-   "inputDigest": "75dbfab3cd8c4040",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/9b20fd913345fc8cf0f5.webp",
+   "assetSha256": "9b20fd913345fc8cf0f541454284260d65227c8d982dcad3c08b02be1ceedeb0",
+   "inputDigest": "74eec9f4af50a8c1",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -784,10 +784,10 @@
     "height": 123
    },
    "safeInset": 0,
-   "asset": "/specimens/89dc814d4b685cc3a25a.webp",
-   "assetSha256": "89dc814d4b685cc3a25af88e109f952f84ed0d57493b5d88c53bb2d82323bc29",
-   "inputDigest": "7c13d7c98ad9fee7",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/15f3c769ff73505c0ee1.webp",
+   "assetSha256": "15f3c769ff73505c0ee14f3f46af219d7cbd02b52b63e983eb6fad5128e4242d",
+   "inputDigest": "c7503a7bb2a1f372",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -795,7 +795,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:master-detail 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -813,10 +813,10 @@
     "height": 440
    },
    "safeInset": 24,
-   "asset": "/specimens/2d55388894119690d891.webp",
-   "assetSha256": "2d55388894119690d8916b836915a28a9d41dc153af44aa904e9a9c12fdd1b53",
-   "inputDigest": "a02f1ae40469247e",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/1fe4a665e7b678dbd3e1.webp",
+   "assetSha256": "1fe4a665e7b678dbd3e12d7f6c48ee61c3c40a66201e6fbf069ab62f13ab8db4",
+   "inputDigest": "7f91f085def1e31d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -834,10 +834,10 @@
     "height": 209
    },
    "safeInset": 24,
-   "asset": "/specimens/d9dd441a9b37663cf222.webp",
-   "assetSha256": "d9dd441a9b37663cf222ea9f9689d4a83df9618bab05893d9af6c3d872f9c5e5",
-   "inputDigest": "830870c788e9fb55",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/08696f69e78784cfae4d.webp",
+   "assetSha256": "08696f69e78784cfae4d852a2adb68a4a00932896cdb63dfff4ae5f99a0da1c9",
+   "inputDigest": "0e266b23a9cfc15c",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -855,10 +855,10 @@
     "height": 204
    },
    "safeInset": 24,
-   "asset": "/specimens/cfa6e52d2a01d370af6d.webp",
-   "assetSha256": "cfa6e52d2a01d370af6dddbdc2535e85ba1a96d2b47f84443832929b3ad50d6c",
-   "inputDigest": "31d86d15683539a6",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/b5caf002cf03af7052ed.webp",
+   "assetSha256": "b5caf002cf03af7052edd868ba88749aebf988067aa26d5170c465e1030e44af",
+   "inputDigest": "24a602fa84f321b5",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -878,8 +878,8 @@
    "safeInset": 24,
    "asset": "/specimens/8e2c283b6fd7f8230375.webp",
    "assetSha256": "8e2c283b6fd7f82303758d2cadc2bfc92719a7b10be10bd14bf3b67e8522d12b",
-   "inputDigest": "5e1b4bdb98e6d42c",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "deed70bf67e7b17f",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -899,8 +899,8 @@
    "safeInset": 24,
    "asset": "/specimens/ce12081743963690bcf4.webp",
    "assetSha256": "ce12081743963690bcf4ec83ff7e2083aa0b5e94ceec951143eabae487ca5d9b",
-   "inputDigest": "368cb1de9e5155d5",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "bc5d8bd601c10e2e",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -918,10 +918,10 @@
     "height": 132
    },
    "safeInset": 24,
-   "asset": "/specimens/ecef7a6b2ae26daf98c7.webp",
-   "assetSha256": "ecef7a6b2ae26daf98c76d44feaa74fde21c62261e5a1ff89659513aa192c962",
-   "inputDigest": "80549273bc42824b",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/fe33748493e9b914ad11.webp",
+   "assetSha256": "fe33748493e9b914ad115eba87770bfb40d69213a82250a73f9c9d3e46743b60",
+   "inputDigest": "3c1b4602ec7b82de",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -939,10 +939,10 @@
     "height": 121
    },
    "safeInset": 0,
-   "asset": "/specimens/77e5339773e0964b8237.webp",
-   "assetSha256": "77e5339773e0964b8237d7f40b57bbdd5dfaab4b34d4c1a94e15ac6c5166376b",
-   "inputDigest": "f5f8ab12e279536a",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/a33c6bbd8fac98a0dfcb.webp",
+   "assetSha256": "a33c6bbd8fac98a0dfcb95c74888c85798b6eca2d6e247c2786eb0c6d3cf8218",
+   "inputDigest": "48b43599395c1ddf",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -960,10 +960,10 @@
     "height": 88
    },
    "safeInset": 24,
-   "asset": "/specimens/595114a5e89ee7f336c3.webp",
-   "assetSha256": "595114a5e89ee7f336c3e90dac79eb33d2df2594cce65387858340458783523e",
-   "inputDigest": "1a6fe35144cc8254",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/0f1085d2b619e55a6463.webp",
+   "assetSha256": "0f1085d2b619e55a6463bfe5e03f49372b78917d179364871ec0daaf9713bc46",
+   "inputDigest": "4d72ce61243536a7",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -971,7 +971,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:plan 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: pricing 안의 요금제 한 칸"
   },
   {
@@ -989,10 +989,10 @@
     "height": 368
    },
    "safeInset": 0,
-   "asset": "/specimens/65a516743690797bf194.webp",
-   "assetSha256": "65a516743690797bf194d3caea71f3fed0e7124a2dad32c235b445d92c783887",
-   "inputDigest": "683aeef35a68e55b",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/677f339e731e354cf396.webp",
+   "assetSha256": "677f339e731e354cf3964d30f16e26d37441cc070cf4910fd6872bfd170e1932",
+   "inputDigest": "7d2dbb22b4d66152",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1010,10 +1010,10 @@
     "height": 173
    },
    "safeInset": 24,
-   "asset": "/specimens/aaf58a99aa1d33c10d9d.webp",
-   "assetSha256": "aaf58a99aa1d33c10d9d496bc3a8e2ca22c82ea7ecfb605a569119cbff209b32",
-   "inputDigest": "afb380d3b80bc37f",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/d2e6690b990c3ae0ce71.webp",
+   "assetSha256": "d2e6690b990c3ae0ce7102fff43c3b3d65e3512b95e1f3a4319b2e8a7d4bdbf0",
+   "inputDigest": "5302afaa9bcaedfc",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1031,10 +1031,10 @@
     "height": 292
    },
    "safeInset": 24,
-   "asset": "/specimens/1f530b3c6ba7e33e45a3.webp",
-   "assetSha256": "1f530b3c6ba7e33e45a3e80577d504271cc2b18372428f4e641e9c7d7201d649",
-   "inputDigest": "d5bae0c15aeb48e8",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/ddcd4e9be6a3c1c98fce.webp",
+   "assetSha256": "ddcd4e9be6a3c1c98fcec1bc7506fdb35d1a7bdda27a2cbad5f50c96845fb463",
+   "inputDigest": "d046ba8f1413fa3f",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1052,10 +1052,10 @@
     "height": 183
    },
    "safeInset": 24,
-   "asset": "/specimens/6b5b71641f704b23ea67.webp",
-   "assetSha256": "6b5b71641f704b23ea679ad6b329ebf4f0ec95a916ce7302621eecce78ac6aa7",
-   "inputDigest": "ef8ab2c08034acef",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/425057cd22261623a8bd.webp",
+   "assetSha256": "425057cd22261623a8bd4908436b54ab85dd837ea82d3ac39a1199d0bb353db7",
+   "inputDigest": "de1deab8fdb3a77e",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1073,10 +1073,10 @@
     "height": 215
    },
    "safeInset": 24,
-   "asset": "/specimens/beff361ccea2164a743f.webp",
-   "assetSha256": "beff361ccea2164a743f17ce418fa55b979231403151d4c09aca73a2310677eb",
-   "inputDigest": "fd000c1b0a7946a3",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/b92c6db229743b671da4.webp",
+   "assetSha256": "b92c6db229743b671da45de7942155f0af94af0c4afbe1c03ec553ff9a3406e0",
+   "inputDigest": "1879e82a7076b156",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1084,7 +1084,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:reel 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -1102,10 +1102,10 @@
     "height": 306
    },
    "safeInset": 24,
-   "asset": "/specimens/10397acdae5808066c48.webp",
-   "assetSha256": "10397acdae5808066c48ceb97d8bd45173eb8784c66c76d7fbee094c7f97730a",
-   "inputDigest": "73081e937d340409",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/18c6f03de72fb372268c.webp",
+   "assetSha256": "18c6f03de72fb372268c4ef948abfe8540e91b63ad086ecd16b793d19c782421",
+   "inputDigest": "6cb5c64316f7bfa2",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1113,7 +1113,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:section 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -1133,8 +1133,8 @@
    "safeInset": 24,
    "asset": "/specimens/413a2ee0df3990ef9f37.webp",
    "assetSha256": "413a2ee0df3990ef9f37a340a37298fe4611b99ae43b58310d27a6413226b808",
-   "inputDigest": "275027a1fbb66b0e",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "18031adb6bd18251",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1152,10 +1152,10 @@
     "height": 190
    },
    "safeInset": 24,
-   "asset": "/specimens/c8532acbf921e60d5d0b.webp",
-   "assetSha256": "c8532acbf921e60d5d0b5468d0e3fa955715dfcde9dc0e985e198c8d41dd63b1",
-   "inputDigest": "6719cbf43f1882a7",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/d6bf29783feb84ba1d33.webp",
+   "assetSha256": "d6bf29783feb84ba1d338dafb06be0a2863054950d935f9601a6a3cd18e80c03",
+   "inputDigest": "c8e289a1049deff2",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1163,7 +1163,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:split 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -1181,10 +1181,10 @@
     "height": 80
    },
    "safeInset": 24,
-   "asset": "/specimens/6dcd1fc2eded0a6659e9.webp",
-   "assetSha256": "6dcd1fc2eded0a6659e96b000cb3dc95bba71e303c7b24572fb9859fcae51546",
-   "inputDigest": "6259d38b84c0eaac",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/4912fbada66a092c33f4.webp",
+   "assetSha256": "4912fbada66a092c33f41664bfc3dcd157b35899c01d434e482b00cf46dd1dc1",
+   "inputDigest": "1538307d6b9aa1cf",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1202,10 +1202,10 @@
     "height": 144
    },
    "safeInset": 24,
-   "asset": "/specimens/aa8c04313bea55b8cc02.webp",
-   "assetSha256": "aa8c04313bea55b8cc021e6da2b9324013c40569d7c2f181c73e795d70325713",
-   "inputDigest": "dd3f87b6a95b6d40",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/ae982a71ddcd569a9ff0.webp",
+   "assetSha256": "ae982a71ddcd569a9ff0bbf2169d2cbf17e9cca2957c76f8394cae46a1b82263",
+   "inputDigest": "e289ba18c907d823",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1223,10 +1223,10 @@
     "height": 227
    },
    "safeInset": 24,
-   "asset": "/specimens/8790f047138284c78b98.webp",
-   "assetSha256": "8790f047138284c78b980743dff3097aa3cc0607c3f1a400f337c3a8decb4699",
-   "inputDigest": "9f1bc4607f7e5c70",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/c09dec95da757e0063bd.webp",
+   "assetSha256": "c09dec95da757e0063bd45163af0e5a7258b071ef574200ce36e4cb5054a9641",
+   "inputDigest": "897774df5c375c25",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1234,7 +1234,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:tab 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: tabs 안의 탭 패널"
   },
   {
@@ -1252,10 +1252,10 @@
     "height": 306
    },
    "safeInset": 24,
-   "asset": "/specimens/ca663630d039c1ebd279.webp",
-   "assetSha256": "ca663630d039c1ebd2798380d4bfca0278224084f6fb4d14b68d2f395ee0d7ee",
-   "inputDigest": "c4db2bdfd2d98bf1",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/05d09369782fc23cf491.webp",
+   "assetSha256": "05d09369782fc23cf491a50e2e906d425e6dd8519887adf7bf487eaebdcaa9a1",
+   "inputDigest": "87abc5a3009a213a",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1275,8 +1275,8 @@
    "safeInset": 24,
    "asset": "/specimens/300faded01c939c6a039.webp",
    "assetSha256": "300faded01c939c6a0394bd4c455c7720620905141eddcfd03059fe51a76cb66",
-   "inputDigest": "58331604b037f42f",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "96cc4d422bb22094",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1284,7 +1284,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:tabs 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: Layout 앱이 주인인 구조 재료"
   },
   {
@@ -1302,10 +1302,10 @@
     "height": 90
    },
    "safeInset": 24,
-   "asset": "/specimens/fa3fc80c25a92dd43774.webp",
-   "assetSha256": "fa3fc80c25a92dd43774ed0e02e7a67eccb32ea1bae8c2a0433fd75fee28c4b9",
-   "inputDigest": "8695a4de5092bed9",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/bd48d48df5c7b8436899.webp",
+   "assetSha256": "bd48d48df5c7b84368994e640cbb832eff21ccdd888453281c310df08e2c66cc",
+   "inputDigest": "51e719f1c2b90aec",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1313,7 +1313,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:task 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: kanban 레인 안의 작업 카드"
   },
   {
@@ -1331,10 +1331,10 @@
     "height": 246
    },
    "safeInset": 24,
-   "asset": "/specimens/a213df584990beb7651d.webp",
-   "assetSha256": "a213df584990beb7651dae1fdfbc2c088e84e6c09b1bc82dbad2ad03a082389f",
-   "inputDigest": "caac8fe8375a48bc",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/557ba58e4456fc9b00ae.webp",
+   "assetSha256": "557ba58e4456fc9b00aebdc16113abb078660ee8ee2223d645f1fb6ebc246d3c",
+   "inputDigest": "1f5ee3d8a895f0cf",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1352,10 +1352,10 @@
     "height": 211
    },
    "safeInset": 24,
-   "asset": "/specimens/1626bff64f948afc1231.webp",
-   "assetSha256": "1626bff64f948afc1231a68a5d6f0a92c3a2fae4b4fdfff41424752f0a49059c",
-   "inputDigest": "59e9253754867995",
-   "rulesRevision": "mpp-7",
+   "asset": "/specimens/101a81b9b7eb5016ab6a.webp",
+   "assetSha256": "101a81b9b7eb5016ab6a1d71301834452e984aee76c4f7d57990676a9060dd87",
+   "inputDigest": "f2dad20c334a01f2",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1363,7 +1363,7 @@
    "role": "P1",
    "mode": "light",
    "status": "unsupported",
-   "rulesRevision": "mpp-7",
+   "rulesRevision": "mpp-8",
    "reason": "component:toc 는 단독 선택 단위가 아니라 맥락(P3) 전용입니다: anchor 섹션이 2개 이상 있어야 성립하는 목차"
   },
   {
@@ -1383,8 +1383,8 @@
    "safeInset": 24,
    "asset": "/specimens/439f8f17b7e87c4748df.webp",
    "assetSha256": "439f8f17b7e87c4748dfa969bb1c16ff951993ec63b1bfc95b2d6c6af0f40e8f",
-   "inputDigest": "2b2dd1fcfdc38647",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "297a8a3f0eea3ad0",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1404,8 +1404,8 @@
    "safeInset": 24,
    "asset": "/specimens/d36598d566106925c93f.webp",
    "assetSha256": "d36598d566106925c93f2fbf4548a0a54571d98a77e907e31aad8820ba1b9b32",
-   "inputDigest": "e6f34514bb9eef89",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "03e58a9e2ece8142",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1425,8 +1425,8 @@
    "safeInset": 24,
    "asset": "/specimens/a5857d2d34f0eeaa9d63.webp",
    "assetSha256": "a5857d2d34f0eeaa9d6317b1c9ebcb415df9591b6cfde4be0483bc908696ad7c",
-   "inputDigest": "2e7d3ea08cca1c8b",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "22ec9c59a5937758",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1446,8 +1446,8 @@
    "safeInset": 24,
    "asset": "/specimens/7abea6214dd47e41f353.webp",
    "assetSha256": "7abea6214dd47e41f353e14c55f9b6294a5221d0a6292454b5e7a119712c1344",
-   "inputDigest": "db2516a6e0e0a747",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "b11ca1960d697f94",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1467,8 +1467,8 @@
    "safeInset": 24,
    "asset": "/specimens/a61755d42d8d7ff428af.webp",
    "assetSha256": "a61755d42d8d7ff428af5ed2a5b7d0b7c313d8e3bbbfdd411ddaab3c9d93e5ea",
-   "inputDigest": "62287455591e257f",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "ad4311aa5440f364",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1488,8 +1488,8 @@
    "safeInset": 24,
    "asset": "/specimens/4aa8cdee4ff482c9d53e.webp",
    "assetSha256": "4aa8cdee4ff482c9d53e9663c488f45be0a606ed940a767809101bc05d281878",
-   "inputDigest": "83a753d4194955ca",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "c25a5b273771d199",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1509,8 +1509,8 @@
    "safeInset": 24,
    "asset": "/specimens/0a6bcd603fff0e85d113.webp",
    "assetSha256": "0a6bcd603fff0e85d113ca3907662d55a2a70c7ac88244835c2fe31c367090e9",
-   "inputDigest": "28f65ad51cb7aa74",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "2968d934af9925bf",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1530,8 +1530,8 @@
    "safeInset": 24,
    "asset": "/specimens/95e89844aed21a0e673a.webp",
    "assetSha256": "95e89844aed21a0e673a12484c733a8064c191be265d7aab1be56beea02d8694",
-   "inputDigest": "eacd818d869265b6",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "d66a3edb0ae3944d",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1551,8 +1551,8 @@
    "safeInset": 24,
    "asset": "/specimens/7f51af39db69fc82b2d4.webp",
    "assetSha256": "7f51af39db69fc82b2d487eb285404c1dd736a9841c173a204c3803100c5d47a",
-   "inputDigest": "f5cc6ee8c3c1038b",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "c4ac560e582ac428",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1572,8 +1572,8 @@
    "safeInset": 24,
    "asset": "/specimens/b55325d3810fd91a468b.webp",
    "assetSha256": "b55325d3810fd91a468bb5c4eee9752107d7a5f52f3d48021649797cc5fe3b92",
-   "inputDigest": "e91b92eda45d2428",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "b30ca1008906f8db",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1593,8 +1593,8 @@
    "safeInset": 24,
    "asset": "/specimens/9982e03de3d9cef06c0e.webp",
    "assetSha256": "9982e03de3d9cef06c0ec05ebd45862b76e3473352cb7424d711d7d8f937e9e4",
-   "inputDigest": "f4f9a47e83601d12",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "c44bc6085aacbb91",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1614,8 +1614,8 @@
    "safeInset": 24,
    "asset": "/specimens/7175f90e4e7da02ea6fc.webp",
    "assetSha256": "7175f90e4e7da02ea6fc96ede5f006cf2560c2af82fb237d5cda23c5976134af",
-   "inputDigest": "b83510f0d82dcf16",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "c54d0330fcf388b5",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   },
   {
@@ -1635,8 +1635,8 @@
    "safeInset": 24,
    "asset": "/specimens/88f9a4dd0870553d303f.webp",
    "assetSha256": "88f9a4dd0870553d303fda627953696ee16b60aa954f2aa6d268d90c37430d3e",
-   "inputDigest": "1b45c36ee222eac3",
-   "rulesRevision": "mpp-7",
+   "inputDigest": "adef60385cf65a00",
+   "rulesRevision": "mpp-8",
    "status": "generated"
   }
  ]

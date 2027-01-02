@@ -13,7 +13,7 @@
       51607471930
     ]
   },
-  "coreSha256": "01b155318b4a047a655478efe32f5f75b678216eb5bc077afa4830aa425df764",
+  "coreSha256": "be911c6cb442543a9a56190dcd14359f481ffdda3aaa8d6f4d6b7aec27bb372c",
   "acceptance": [
     "All existing specialist pages preserved: agent runs, civic, domains, expression, external/native studies, library, purpose recipes, spatial/timeline/topology/trade/visual/workspaces/study-compare; core editor/assemble state, shares, storage + external-entry handoffs; actual local render/availability/native endpoints, no cross-origin iframe; layout/content workbench links belong Layout"
   ],
@@ -148,10 +148,10 @@
     "note": "vendor/core.tgz was re-packed from Core main (tests 615) with npm pack to add ./compose (checkCompose), harmony R2, table paging/anchors/dateline/fold and chart accuracy changes. coreSha256 above is the digest of the new tarball."
   },
   "coreRelease": {
-    "version": "2.2.6",
-    "commit": "4e7cd4c060c1a0a6c9833bd1c823259af12c502e",
-    "sha256": "01b155318b4a047a655478efe32f5f75b678216eb5bc077afa4830aa425df764",
-    "previousCoreSha256": "763479c1bb7c9cabae3170a55bc64b4251ff4f513f58a368f283374812cf2ce5",
+    "version": "2.2.7",
+    "commit": "ff77a04a7be5b9732faf83700706968abf1fb80f",
+    "sha256": "be911c6cb442543a9a56190dcd14359f481ffdda3aaa8d6f4d6b7aec27bb372c",
+    "previousCoreSha256": "01b155318b4a047a655478efe32f5f75b678216eb5bc077afa4830aa425df764",
     "appliedBy": "core/tools/pin-core.mjs",
     "date": "2027-01-02"
   }
