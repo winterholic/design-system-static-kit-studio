@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/winterholic/design-system-static-kit-core.git",
-  "commit": "e8aa982f5617538f09f705fa3efaefd2e973c717",
-  "tree": "8aef5481b6e43d9e17cc6b3a118adc7c7921b3cb",
+  "commit": "4e7cd4c060c1a0a6c9833bd1c823259af12c502e",
+  "tree": "2d0767fbd503a973b4f9c0e829a86ebbbd01cced",
   "node": "22.24.0",
   "npm": "10.9.9",
-  "version": "2.2.5",
-  "size": 1685608,
-  "sha256": "763479c1bb7c9cabae3170a55bc64b4251ff4f513f58a368f283374812cf2ce5",
-  "integrity": "sha512-XqSxeBQwy3LXgTK9ohDNLtKArJRAkhuEdzWtHWtayxdep18JkBMhtEr9Cqw/lyKETs4c04WhmLpMrjPSFWanxA=="
+  "version": "2.2.6",
+  "size": 1704678,
+  "sha256": "01b155318b4a047a655478efe32f5f75b678216eb5bc077afa4830aa425df764",
+  "integrity": "sha512-hxQssFs/JdiIC9QP6ZwShfdNrz+aTbZo9CGFn4xgKjbalpCF5KpHwCWeGnotKwRofyk+4fcW9ig6YcvJ1BExFA=="
 }
