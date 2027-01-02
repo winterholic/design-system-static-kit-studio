@@ -115,7 +115,7 @@ test('견본이 보여 주는 노드와 삽입되는 노드: 같은 ref 이고, 
     const shown = type === 'page-header' ? bp.tree.children[0] : bp.tree.children.at(-1);
     if (canonicalJson(shown) !== canonicalJson(core.edit.partExample(type, bp.catalogVersion))) differs.push(`${type}:content`);
   }
-  // 새 차이가 생기면 여기서 멈춘다. actions: Core 견본만 3버튼 보강 예제(NODE_FIXTURES)를 쓰고 partExample 은 1버튼이다(Core 요청으로 기록).
+  // 새 차이가 생기면 여기서 멈춘다. Core 2.2.5 부터 견본과 삽입 예제는 같은 원본(partExample)이라 예외가 없다.
   console.log('part-selection: 견본 내용 ≠ 삽입 예제 =', JSON.stringify(differs));
-  assert.deepEqual(differs.filter(d => d.endsWith(':content')).sort(), ['actions:content']);
+  assert.deepEqual(differs.filter(d => d.endsWith(':content')), []);
 });
