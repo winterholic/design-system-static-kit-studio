@@ -8,6 +8,7 @@
 //         --ref components=main --ref typography=main   (형제 저장소에서 쓸 커밋·브랜치)
 //         --reuse-studio-build                           (같은 origin 설정으로 이미 빌드했으면 다시 빌드하지 않음)
 //         --serve                                        (시험을 돌리지 않고 네 서버만 띄워 둔다. Ctrl-C 로 종료. 화면 확인·시험 작성용)
+//   기본으로 @standalone(형제 origin 미설정 확인) 시험은 뺀다. 단독 실행은 `--grep-invert @integration` 으로 돌린다.
 //   예) node scripts/e2e-integration.mjs -- e2e/studio-domain-context.spec.mjs e2e/studio-type-scenario-handoff.spec.mjs
 import {spawn, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -163,6 +164,8 @@ log(`gateway ${gateway}  studio:${ports.studio} components:${ports.components}($
 // ---- 5. 시험 실행
 if (opts.includes('--serve')) { log('--serve: Ctrl-C 로 종료합니다.'); await new Promise(() => {}); }
 // gateway 가 이 프로세스 안에서 돌므로 동기 실행(spawnSync)을 쓰면 요청을 받지 못한다.
-const pw = spawn('npx', ['playwright', 'test', ...pwArgs], {cwd: web, stdio: 'inherit', env: {...env, DSK_TEST_BASE_URL: gateway}});
+// 형제 origin 이 설정돼 있다는 전제와 어긋나는 @standalone 시험(설정 없음을 확인하는 시험)은 단독 실행의 몫이다.
+const grep = pwArgs.some(a => a === '-g' || a.startsWith('--grep')) ? [] : ['--grep-invert', '@standalone'];
+const pw = spawn('npx', ['playwright', 'test', ...pwArgs, ...grep], {cwd: web, stdio: 'inherit', env: {...env, DSK_TEST_BASE_URL: gateway}});
 children.push(pw);
 pw.on('exit', code => { cleanup(); process.exit(code ?? 1); });
