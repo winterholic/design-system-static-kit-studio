@@ -119,3 +119,19 @@ test('좁은 화면(390px)에서도 주 행동은 늘 보이고 나머지는 더
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await expect(await toolbarButton(page, 'JSON 내보내기')).toBeVisible();
 });
+
+test('시작 화면 끝까지 스크롤하면 모든 시작 단추를 사이트 바닥글이 가리지 않는다(고정 높이에 가두지 않음)', async ({page}) => {
+  // 카드 그림 때문에 시작 화면이 길어져도 내용이 바닥글 밑으로 넘치지 않는다. 1280x720 은 가장 흔한 낮은 노트북 화면이다.
+  await page.setViewportSize({width: 1280, height: 720});
+  await page.goto('/studio');
+  const start = page.locator('section[aria-labelledby="document-start-title"]');
+  for (const name of ['기본 템플릿으로 시작', 'JSON 가져오기']) {
+    const button = start.getByRole('button', {name});
+    await button.scrollIntoViewIfNeeded();
+    const covered = await button.evaluate(n => { const r = n.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !(n === top || n.contains(top)); });
+    expect(covered, `${name} 가 다른 요소에 가려짐`).toBe(false);
+  }
+  const box = await page.locator('[data-testid="studio-root"]').boundingBox();
+  const content = await start.boundingBox();
+  expect(content.y + content.height).toBeLessThanOrEqual(box.y + box.height + 1);
+});

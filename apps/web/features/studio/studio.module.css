@@ -103,6 +103,8 @@
 
 @media (min-width: 900px) {
   .studio { height: calc(100dvh - var(--header-height)); min-height: 0; }
+  /* 시작 화면은 작업 영역이 아니라 긴 문서다. 고정 높이에 가두면 카드 그림 아래 내용이 사이트 바닥글 밑으로 넘친다. */
+  .studio[data-phase="start"] { height: auto; min-height: calc(100dvh - var(--header-height)); }
   .workspace { grid-template-columns: minmax(22rem, 26rem) 1fr; overflow: hidden; }
   .workspace[data-pane="edit"] { grid-template-columns: 1fr; }
   .workspace[data-pane="preview"] { grid-template-columns: 1fr; }
